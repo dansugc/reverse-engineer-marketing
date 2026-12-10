@@ -511,7 +511,8 @@ details.ev:target{background:var(--accent-soft);border-radius:8px}
 .btn:hover{text-decoration:none;opacity:.9}
 footer{margin-top:28px;color:var(--muted);font-size:13.5px;text-align:center}
 footer p{margin:4px 0}
-@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}}
+@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}
+.scorecard thead{display:none}.scorecard,.scorecard tbody{display:block}.scorecard tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.scorecard td{border:0;padding:0}.scorecard td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:14px}.scorecard td:nth-child(5){grid-column:1/-1}}
 @media print{
 :root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f2;--border:#ddd;--text:#111;--muted:#555;--faint:#777;--accent:#c2410c;--accent-soft:#fff3ec}
 body{font-size:12pt}.wrap{max-width:none;padding:0}.card{border:0;padding:0;margin-bottom:12pt}.nav,.ev-close,.cta{display:none}
