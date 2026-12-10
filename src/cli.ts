@@ -52,13 +52,13 @@ Keys (all optional): SCRAPECREATORS_API_KEY, ANTHROPIC_API_KEY, REM_OPENAI_BASE_
 async function main(argv: string[]): Promise<number> {
   const args = parseArgs(argv);
   const cmd = args._[0];
-  if (!cmd || args.help) {
-    console.log(HELP);
-    return cmd ? 0 : 1;
-  }
   if (args.version) {
     console.log(VERSION);
     return 0;
+  }
+  if (!cmd || args.help) {
+    console.log(HELP);
+    return cmd || args.help ? 0 : 1;
   }
   if (cmd === "mcp") {
     const { startMcp } = await import("./mcp.js");
