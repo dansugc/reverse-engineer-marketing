@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -19,30 +20,104 @@ export interface FetchedPage {
 /**
  * REM only reads public websites. Block loopback / private / link-local targets so a
  * hostile robots.txt, sitemap or redirect can't point it at the user's machine or LAN
- * (including REM's own local web server). Hostnames that *resolve* to private IPs are
- * not checked here (no DNS pinning); this blocks literal addresses and localhost names.
+ * (including REM's own local web server). This blocks literal addresses and localhost
+ * names; hostnames that *resolve* to private IPs are caught by assertPublicHost.
  */
 export function assertPublicUrl(raw: string): URL {
   const u = new URL(raw);
   if (u.protocol !== "https:" && u.protocol !== "http:") throw new Error(`Blocked non-http URL: ${u.protocol}`);
-  const host = u.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+  // A trailing dot is the same name ("localhost." is localhost).
+  const host = u.hostname.replace(/^\[|\]$/g, "").toLowerCase().replace(/\.+$/, "");
   if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") || !host.includes(".") && !isIP(host)) throw new Error(`Blocked private host: ${host}`);
-  const v = isIP(host);
-  if (v === 4) {
-    const [a, b] = host.split(".").map(Number) as [number, number];
-    if (a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 100 && b >= 64 && b <= 127) || a >= 224)
-      throw new Error(`Blocked private address: ${host}`);
-  } else if (v === 6) {
-    if (host === "::" || host === "::1" || /^f[cd]/.test(host) || /^fe[89ab]/.test(host) || host.startsWith("::ffff:")) throw new Error(`Blocked private address: ${host}`);
-  }
+  if (isPrivateAddress(host)) throw new Error(`Blocked private address: ${host}`);
   return u;
+}
+
+function privateV4(o: number[]): boolean {
+  const [a, b] = o as [number, number];
+  return (
+    a === 0 || // "this network"
+    a === 10 ||
+    a === 127 ||
+    (a === 100 && b >= 64 && b <= 127) || // CGNAT
+    (a === 169 && b === 254) || // link-local, cloud metadata
+    (a === 172 && b >= 16 && b <= 31) ||
+    (a === 192 && b === 168) ||
+    (a === 192 && b === 0 && o[2] === 0) || // IETF protocol assignments
+    (a === 198 && (b === 18 || b === 19)) || // benchmarking, often used on internal networks
+    a >= 224 // multicast, reserved, broadcast
+  );
+}
+
+/** Parse an IPv6 literal (any spelling: "::1", "0:0:0:0:0:0:0:1", "::ffff:127.0.0.1", zone ids) into 8 16-bit groups. */
+function v6Groups(host: string): number[] | null {
+  let h = host.replace(/%.*$/, "").toLowerCase();
+  const v4 = /(\d+\.\d+\.\d+\.\d+)$/.exec(h);
+  if (v4) {
+    const o = v4[1]!.split(".").map(Number);
+    h = `${h.slice(0, v4.index)}${((o[0]! << 8) | o[1]!).toString(16)}:${((o[2]! << 8) | o[3]!).toString(16)}`;
+  }
+  const parts = h.split("::");
+  if (parts.length > 2) return null;
+  const head = parts[0] ? parts[0].split(":") : [];
+  const tail = parts.length === 2 && parts[1] ? parts[1].split(":") : [];
+  const fill = parts.length === 2 ? 8 - head.length - tail.length : 0;
+  if (fill < 0) return null;
+  const groups = [...head, ...Array<string>(fill).fill("0"), ...tail].map(g => parseInt(g, 16));
+  return groups.length === 8 && groups.every(g => Number.isInteger(g) && g >= 0 && g <= 0xffff) ? groups : null;
+}
+
+/** True for loopback / private / link-local / CGNAT / multicast / reserved literals, in any IPv4 or IPv6 spelling. Non-IP strings return false. */
+export function isPrivateAddress(host: string): boolean {
+  const bare = host.replace(/^\[|\]$/g, "");
+  const v = isIP(bare);
+  if (v === 4) return privateV4(bare.split(".").map(Number));
+  if (v !== 6) return false;
+  const g = v6Groups(bare);
+  if (!g) return true; // isIP says IPv6 but we can't read it: refuse rather than guess
+  const embedded = (hi: number, lo: number) => privateV4([hi >> 8, hi & 0xff, lo >> 8, lo & 0xff]);
+  const zeros = (n: number) => g.slice(0, n).every(x => x === 0);
+  if (zeros(8)) return true; // ::
+  if (zeros(7) && g[7] === 1) return true; // ::1
+  if (zeros(5) && g[5] === 0xffff) return true; // IPv4-mapped ::ffff:a.b.c.d (any, as before)
+  if (zeros(6)) return true; // IPv4-compatible ::a.b.c.d (deprecated)
+  // NAT64: DNS64 networks answer 64:ff9b::a.b.c.d for every IPv4-only site, so judge the IPv4 inside.
+  if (g[0] === 0x64 && g[1] === 0xff9b) return g[2] === 1 || embedded(g[6]!, g[7]!); // 64:ff9b:1::/48 is local-use
+  if (g[0] === 0x2002) return embedded(g[1]!, g[2]!); // 6to4 with a private IPv4 inside
+  if (g[0] === 0x100 && g[1] === 0 && g[2] === 0 && g[3] === 0) return true; // 100::/64 discard
+  if ((g[0]! & 0xfe00) === 0xfc00) return true; // fc00::/7 unique local
+  if ((g[0]! & 0xffc0) === 0xfe80) return true; // fe80::/10 link-local
+  if ((g[0]! & 0xffc0) === 0xfec0) return true; // fec0::/10 site-local (deprecated)
+  if ((g[0]! & 0xff00) === 0xff00) return true; // ff00::/8 multicast
+  return false;
+}
+
+/**
+ * Resolve the hostname and refuse it if ANY answer is private. Closes the "public-looking name that
+ * points at 127.0.0.1 / 192.168.x.x" gap. Not a full DNS pin: a name that changes its answer between
+ * this check and the connection (rebinding) can still slip through.
+ */
+export async function assertPublicHost(
+  u: URL,
+  resolve: (host: string) => Promise<{ address: string }[]> = host => lookup(host, { all: true }),
+): Promise<void> {
+  const host = u.hostname.replace(/^\[|\]$/g, "");
+  if (isIP(host)) return;
+  let answers: { address: string }[];
+  try {
+    answers = await resolve(host);
+  } catch {
+    return; // unresolvable: fetch will fail on its own
+  }
+  const bad = answers.find(a => isPrivateAddress(a.address));
+  if (bad) throw new Error(`Blocked: ${host} resolves to private address ${bad.address}`);
 }
 
 /** fetch() with redirects followed by hand so every hop is checked with assertPublicUrl. */
 async function safeFetch(url: string, init: RequestInit & { signal: AbortSignal }): Promise<Response> {
   let current = url;
   for (let hop = 0; hop < 6; hop++) {
-    assertPublicUrl(current);
+    await assertPublicHost(assertPublicUrl(current));
     const res = await fetch(current, { ...init, redirect: "manual" });
     const loc = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
     if (!loc) {

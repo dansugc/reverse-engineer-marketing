@@ -1,6 +1,8 @@
 // Report writers. "claude-code" and "codex" run the locally installed CLIs,
 // so the report is billed to the user's Claude or ChatGPT subscription, not an
 // API key. API keys are stripped from their env so the subscription login wins.
+// "anthropic-api" and "openai-compatible" are billed per token to an API key
+// (or run free on a local model server such as Ollama or LM Studio).
 import { spawn } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -10,7 +12,9 @@ import { synthesize, userPrompt } from "./analyze/synthesize.js";
 import { loadHarness, systemPrompt } from "./harness.js";
 import type { EvidenceBundle } from "./index.js";
 
-export type EngineId = "claude-code" | "codex" | "anthropic-api" | "none";
+/** Every engine, in the order the web app offers them (first available wins when nothing is saved). */
+export const ENGINE_IDS = ["claude-code", "codex", "anthropic-api", "openai-compatible", "none"] as const;
+export type EngineId = (typeof ENGINE_IDS)[number];
 
 export interface EngineInfo {
   id: EngineId;
@@ -22,10 +26,12 @@ export interface EngineInfo {
 export async function detectEngines(): Promise<EngineInfo[]> {
   const [claude, codex] = await Promise.all([version("claude"), version("codex")]);
   const api = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  const oa = openAIConfig();
   return [
     { id: "claude-code", label: "Claude Code", available: Boolean(claude), detail: claude ? `${claude} · uses your Claude subscription` : "not installed (npm i -g @anthropic-ai/claude-code)" },
     { id: "codex", label: "Codex", available: Boolean(codex), detail: codex ? `${codex} · uses your ChatGPT subscription` : "not installed (npm i -g @openai/codex)" },
     { id: "anthropic-api", label: "Anthropic API", available: api, detail: api ? "ANTHROPIC_API_KEY · billed per token" : "set ANTHROPIC_API_KEY" },
+    { id: "openai-compatible", label: "OpenAI-compatible", available: "baseUrl" in oa, detail: "baseUrl" in oa ? `${oa.model} · ${oa.baseUrl.host}` : oa.error },
     { id: "none", label: "Evidence only", available: true, detail: "no AI, raw evidence report" },
   ];
 }
@@ -57,6 +63,7 @@ export async function writeReport(engine: EngineId, bundle: EvidenceBundle, opts
     const res = await synthesize(bundle, { model: opts.model, onText: opts.onText });
     return { markdown: res.markdown, model: res.model };
   }
+  if (engine === "openai-compatible") return openAICompatible(bundle, opts);
   throw new Error(`Engine ${engine} does not write reports`);
 }
 
@@ -67,10 +74,17 @@ function scratchDir(): string {
   return dir;
 }
 
-function envWithout(...keys: string[]): NodeJS.ProcessEnv {
-  const env = { ...process.env };
-  for (const k of keys) delete env[k];
-  return env;
+/**
+ * Keys REM knows about. Subscription CLIs get none of them: Claude Code and Codex use the
+ * user's logged-in plan, and a report writer never needs the others (Codex's read-only
+ * sandbox can still run `env`).
+ */
+export const SECRET_ENV = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "REM_OPENAI_API_KEY", "SCRAPECREATORS_API_KEY"] as const;
+
+export function subprocessEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  const out = { ...env };
+  for (const k of SECRET_ENV) delete out[k];
+  return out;
 }
 
 function claudeCode(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markdown: string; model?: string }> {
@@ -87,7 +101,7 @@ function claudeCode(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markd
   ];
   if (opts.model) args.push("--model", opts.model);
   return new Promise((resolve, reject) => {
-    const p = spawn("claude", args, { cwd: scratchDir(), env: envWithout("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"), signal: opts.signal });
+    const p = spawn("claude", args, { cwd: scratchDir(), env: subprocessEnv(), signal: opts.signal });
     let text = "";
     let model: string | undefined;
     let final: string | undefined;
@@ -137,7 +151,7 @@ function codex(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markdown: 
     "Do not run shell commands or read files: everything you need is above. Reply with only the Markdown report.",
   ].join("\n");
   return new Promise((resolve, reject) => {
-    const p = spawn("codex", args, { cwd: scratchDir(), env: envWithout("OPENAI_API_KEY"), signal: opts.signal });
+    const p = spawn("codex", args, { cwd: scratchDir(), env: subprocessEnv(), signal: opts.signal });
     let last = "";
     let failure: string | undefined;
     let stderr = "";
@@ -169,4 +183,138 @@ function codex(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markdown: 
     });
     p.stdin.end(prompt);
   });
+}
+
+// ---------------------------------------------------------------------------
+// OpenAI-compatible chat completions: OpenRouter, Together, Groq, a local Ollama or
+// LM Studio, or any server that speaks POST {base}/chat/completions with SSE streaming.
+// Plain fetch, no SDK. The key goes only to the configured origin, redirects are never
+// followed, and plain http is allowed only for a model server on this machine.
+
+export interface OpenAIConfig {
+  baseUrl: URL;
+  apiKey: string;
+  model: string;
+  maxTokens?: number;
+}
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/** Validate a base URL the key may be sent to. Throws with a reason a user can act on. */
+export function assertOpenAIBaseUrl(raw: string): URL {
+  let u: URL;
+  try {
+    u = new URL(raw.trim());
+  } catch {
+    throw new Error("REM_OPENAI_BASE_URL is not a valid URL");
+  }
+  if (u.username || u.password) throw new Error("REM_OPENAI_BASE_URL must not contain credentials; put the key in REM_OPENAI_API_KEY");
+  if (u.search || u.hash) throw new Error("REM_OPENAI_BASE_URL must not have a query or fragment");
+  if (u.protocol === "http:" && !LOCAL_HOSTS.has(u.hostname)) throw new Error("REM_OPENAI_BASE_URL must use https (http is only allowed for localhost / 127.0.0.1)");
+  if (u.protocol !== "https:" && u.protocol !== "http:") throw new Error("REM_OPENAI_BASE_URL must use https");
+  u.pathname = u.pathname.replace(/\/+$/, "");
+  return u;
+}
+
+/** The three variables are all required; anything missing or unsafe comes back as an error string for the engine card. */
+export function openAIConfig(env: NodeJS.ProcessEnv = process.env): OpenAIConfig | { error: string } {
+  const base = env.REM_OPENAI_BASE_URL?.trim();
+  const apiKey = env.REM_OPENAI_API_KEY?.trim();
+  const model = env.REM_OPENAI_MODEL?.trim();
+  const missing = [!base && "REM_OPENAI_BASE_URL", !apiKey && "REM_OPENAI_API_KEY", !model && "REM_OPENAI_MODEL"].filter(Boolean);
+  if (missing.length) return { error: `set ${missing.join(", ")}` };
+  try {
+    const max = Number(env.REM_OPENAI_MAX_TOKENS);
+    return { baseUrl: assertOpenAIBaseUrl(base!), apiKey: apiKey!, model: model!, maxTokens: Number.isInteger(max) && max > 0 ? max : undefined };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+export interface OpenAIOptions extends WriteOptions {
+  /** For tests. */
+  fetch?: typeof fetch;
+  env?: NodeJS.ProcessEnv;
+}
+
+export async function openAICompatible(bundle: EvidenceBundle, opts: OpenAIOptions = {}): Promise<{ markdown: string; model?: string }> {
+  const cfg = openAIConfig(opts.env);
+  if (!("baseUrl" in cfg)) throw new Error(`OpenAI-compatible engine is not configured: ${cfg.error}`);
+  const url = new URL(`${cfg.baseUrl.href.replace(/\/+$/, "")}/chat/completions`);
+  // Belt and braces: the request must stay on the configured origin.
+  if (url.origin !== cfg.baseUrl.origin) throw new Error("Refusing to send the key outside REM_OPENAI_BASE_URL");
+  const model = opts.model ?? cfg.model;
+  const redact = (t: string) => t.split(cfg.apiKey).join("[key]");
+  opts.onStatus?.(`${model} on ${cfg.baseUrl.host} is writing…`);
+
+  const res = await (opts.fetch ?? fetch)(url, {
+    method: "POST",
+    // Never follow a redirect: the key must not travel to wherever a Location header points.
+    redirect: "manual",
+    signal: opts.signal,
+    headers: { authorization: `Bearer ${cfg.apiKey}`, "content-type": "application/json", accept: "text/event-stream, application/json" },
+    body: JSON.stringify({
+      model,
+      stream: true,
+      ...(cfg.maxTokens ? { max_tokens: cfg.maxTokens } : {}),
+      messages: [
+        { role: "system", content: systemPrompt(loadHarness()) },
+        { role: "user", content: userPrompt(bundle) },
+      ],
+    }),
+  });
+  if ((res.status >= 300 && res.status < 400) || res.type === "opaqueredirect") throw new Error(`${cfg.baseUrl.host} answered with a redirect (${res.status}); not following it. Check REM_OPENAI_BASE_URL.`);
+  if (!res.ok || !res.body) {
+    const detail = redact((await res.text().catch(() => "")).replace(/\s+/g, " ").trim()).slice(0, 400);
+    throw new Error(`${cfg.baseUrl.host} error ${res.status}${detail ? `: ${detail}` : ""}`);
+  }
+
+  let markdown = "";
+  let usedModel: string | undefined;
+  let finish: string | undefined;
+  const take = (m: any) => {
+    if (m?.error) throw new Error(`${cfg.baseUrl.host} error: ${redact(String(m.error.message ?? JSON.stringify(m.error))).slice(0, 300)}`);
+    if (typeof m?.model === "string" && m.model) usedModel = m.model;
+    const choice = m?.choices?.[0];
+    const text = choice?.delta?.content ?? choice?.message?.content;
+    if (typeof text === "string" && text) {
+      markdown += text;
+      opts.onText?.(text);
+    }
+    if (choice?.finish_reason) finish = choice.finish_reason;
+  };
+
+  if (!/event-stream/i.test(res.headers.get("content-type") ?? "") && /json/i.test(res.headers.get("content-type") ?? "")) {
+    // A server that ignored stream: true and answered in one piece.
+    take(await res.json());
+  } else {
+    const decoder = new TextDecoder();
+    let buf = "";
+    const onLine = (line: string) => {
+      if (!line.startsWith("data:")) return;
+      const data = line.slice(5).trim();
+      if (!data || data === "[DONE]") return;
+      let m: unknown;
+      try {
+        m = JSON.parse(data);
+      } catch {
+        return;
+      }
+      take(m);
+    };
+    for await (const chunk of res.body as unknown as AsyncIterable<Uint8Array>) {
+      buf += decoder.decode(chunk, { stream: true });
+      let nl: number;
+      while ((nl = buf.indexOf("\n")) >= 0) {
+        onLine(buf.slice(0, nl).replace(/\r$/, ""));
+        buf = buf.slice(nl + 1);
+      }
+    }
+    onLine((buf + decoder.decode()).trim());
+  }
+
+  markdown = markdown.trim();
+  if (finish === "content_filter") throw new Error("The model declined to write this report.");
+  if (!markdown) throw new Error(`Empty report from ${cfg.baseUrl.host} (finish_reason: ${finish ?? "none"})`);
+  return { markdown, model: usedModel ?? model };
 }
