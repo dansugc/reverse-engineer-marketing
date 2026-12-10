@@ -4,7 +4,7 @@
 // "anthropic-api" and "openai-compatible" are billed per token to an API key
 // (or run free on a local model server such as Ollama or LM Studio).
 import { spawn } from "node:child_process";
-import { mkdirSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
@@ -97,17 +97,19 @@ async function anthropicAsk(prompt: { system: string; user: string }, opts: Writ
 
 /** A scratch cwd so the CLIs don't pick up a project's CLAUDE.md / AGENTS.md. */
 function scratchDir(): string {
-  const dir = join(tmpdir(), "reverse-engineer-marketing-engine");
-  mkdirSync(dir, { recursive: true });
-  return dir;
+  // A fresh 0700 folder per run: a fixed name in a shared /tmp could be pre-created by another
+  // local user with a CLAUDE.md, AGENTS.md or .claude/settings.json the CLI would load.
+  return mkdtempSync(join(tmpdir(), "rem-engine-"));
 }
+
+const cleanup = (dir: string) => rmSync(dir, { recursive: true, force: true });
 
 /**
  * Keys REM knows about. Subscription CLIs get none of them: Claude Code and Codex use the
  * user's logged-in plan, and a report writer never needs the others (Codex's read-only
  * sandbox can still run `env`).
  */
-export const SECRET_ENV = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "REM_OPENAI_API_KEY", "SCRAPECREATORS_API_KEY"] as const;
+export const SECRET_ENV = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "REM_OPENAI_API_KEY", "SCRAPECREATORS_API_KEY", "SCRAPE_CREATORS_API_KEY"] as const;
 
 export function subprocessEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   const out = { ...env };
@@ -129,7 +131,10 @@ function claudeCode(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markd
   ];
   if (opts.model) args.push("--model", opts.model);
   return new Promise((resolve, reject) => {
-    const p = spawn("claude", args, { cwd: scratchDir(), env: subprocessEnv(), signal: opts.signal });
+    const cwd = scratchDir();
+    const p = spawn("claude", args, { cwd, env: subprocessEnv(), signal: opts.signal });
+    p.on("close", () => cleanup(cwd));
+    p.on("error", () => cleanup(cwd));
     let text = "";
     let model: string | undefined;
     let final: string | undefined;
@@ -179,7 +184,10 @@ function codex(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markdown: 
     opts.prompt ? "Do not run shell commands or read files. Answer from what you know." : "Do not run shell commands or read files: everything you need is above. Reply with only the Markdown report.",
   ].join("\n");
   return new Promise((resolve, reject) => {
-    const p = spawn("codex", args, { cwd: scratchDir(), env: subprocessEnv(), signal: opts.signal });
+    const cwd = scratchDir();
+    const p = spawn("codex", args, { cwd, env: subprocessEnv(), signal: opts.signal });
+    p.on("close", () => cleanup(cwd));
+    p.on("error", () => cleanup(cwd));
     let last = "";
     let failure: string | undefined;
     let stderr = "";
@@ -251,6 +259,9 @@ export function openAIConfig(env: NodeJS.ProcessEnv = process.env): OpenAIConfig
   const model = env.REM_OPENAI_MODEL?.trim();
   const missing = [!base && "REM_OPENAI_BASE_URL", !apiKey && "REM_OPENAI_API_KEY", !model && "REM_OPENAI_MODEL"].filter(Boolean);
   if (missing.length) return { error: `set ${missing.join(", ")}` };
+  // A key with spaces or control characters (a paste with a line break) would make fetch() throw an
+  // error that quotes the whole Authorization header, key included.
+  if (!/^[\x21-\x7e]+$/.test(apiKey!)) return { error: "REM_OPENAI_API_KEY contains spaces or invisible characters; paste it again on one line" };
   try {
     const max = Number(env.REM_OPENAI_MAX_TOKENS);
     return { baseUrl: assertOpenAIBaseUrl(base!), apiKey: apiKey!, model: model!, maxTokens: Number.isInteger(max) && max > 0 ? max : undefined };
@@ -275,22 +286,28 @@ export async function openAICompatible(bundle: EvidenceBundle, opts: OpenAIOptio
   const redact = (t: string) => t.split(cfg.apiKey).join("[key]");
   opts.onStatus?.(`${model} on ${cfg.baseUrl.host} is writing…`);
 
-  const res = await (opts.fetch ?? fetch)(url, {
-    method: "POST",
-    // Never follow a redirect: the key must not travel to wherever a Location header points.
-    redirect: "manual",
-    signal: opts.signal,
-    headers: { authorization: `Bearer ${cfg.apiKey}`, "content-type": "application/json", accept: "text/event-stream, application/json" },
-    body: JSON.stringify({
-      model,
-      stream: true,
-      ...(cfg.maxTokens ? { max_tokens: cfg.maxTokens } : {}),
-      messages: [
-        { role: "system", content: opts.prompt?.system ?? systemPrompt(loadHarness()) },
-        { role: "user", content: opts.prompt?.user ?? userPrompt(bundle) },
-      ],
-    }),
-  });
+  let res: Response;
+  try {
+    res = await (opts.fetch ?? fetch)(url, {
+      method: "POST",
+      // Never follow a redirect: the key must not travel to wherever a Location header points.
+      redirect: "manual",
+      signal: opts.signal,
+      headers: { authorization: `Bearer ${cfg.apiKey}`, "content-type": "application/json", accept: "text/event-stream, application/json" },
+      body: JSON.stringify({
+        model,
+        stream: true,
+        ...(cfg.maxTokens ? { max_tokens: cfg.maxTokens } : {}),
+        messages: [
+          { role: "system", content: opts.prompt?.system ?? systemPrompt(loadHarness()) },
+          { role: "user", content: opts.prompt?.user ?? userPrompt(bundle) },
+        ],
+      }),
+    });
+  } catch (err) {
+    // fetch errors can quote request headers; never let the key through.
+    throw new Error(redact(err instanceof Error ? err.message : String(err)));
+  }
   if ((res.status >= 300 && res.status < 400) || res.type === "opaqueredirect") throw new Error(`${cfg.baseUrl.host} answered with a redirect (${res.status}); not following it. Check REM_OPENAI_BASE_URL.`);
   if (!res.ok || !res.body) {
     const detail = redact((await res.text().catch(() => "")).replace(/\s+/g, " ").trim()).slice(0, 400);

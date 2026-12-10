@@ -37,14 +37,38 @@ export function parseRobots(txt: string): RobotsFacts {
   return { sitemaps, aiBots, disallowCount: groups.reduce((n, g) => n + g.rules.filter(r => r.startsWith("D") && r.length > 1).length, 0) };
 }
 
-export function parseSitemap(xml: string): { urls: { loc: string; lastmod?: string }[]; children: string[] } {
-  const children = /<sitemapindex/i.test(xml) ? [...xml.matchAll(/<sitemap>[\s\S]*?<loc>\s*([^<\s]+)\s*<\/loc>/gi)].map(m => decode(m[1]!)) : [];
-  const urls = children.length
-    ? []
-    : [...xml.matchAll(/<url>([\s\S]*?)<\/url>/gi)].map(m => ({
-        loc: decode(m[1]!.match(/<loc>\s*([^<\s]+)\s*<\/loc>/i)?.[1] ?? ""),
-        lastmod: m[1]!.match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/i)?.[1],
-      })).filter(u => u.loc);
+/**
+ * Linear-time sitemap parser: split on closing tags instead of lazy `<url>[\s\S]*?</url>` matching,
+ * which goes quadratic on unclosed tags (a hostile sitemap could freeze the event loop for hours).
+ */
+export function parseSitemap(xml: string, maxUrls = 50_000): { urls: { loc: string; lastmod?: string }[]; children: string[] } {
+  const LOC = /<loc>\s*([^<\s]+)\s*<\/loc>/i;
+  const LASTMOD = /<lastmod>\s*([^<\s]+)\s*<\/lastmod>/i;
+  // Each element ends at its closing tag; the text after the last one is not an element.
+  const elements = (closing: RegExp, open: string) => {
+    const parts = xml.split(closing);
+    parts.pop();
+    return parts.map(p => {
+      const i = p.toLowerCase().lastIndexOf(open);
+      return i < 0 ? null : p.slice(i);
+    });
+  };
+  const children: string[] = [];
+  if (/<sitemapindex/i.test(xml.slice(0, 5000))) {
+    for (const el of elements(/<\/sitemap>/i, "<sitemap>")) {
+      const loc = el?.match(LOC)?.[1];
+      if (loc) children.push(decode(loc));
+      if (children.length >= 1000) break;
+    }
+  }
+  const urls: { loc: string; lastmod?: string }[] = [];
+  if (!children.length) {
+    for (const el of elements(/<\/url>/i, "<url>")) {
+      const loc = el?.match(LOC)?.[1];
+      if (loc) urls.push({ loc: decode(loc), lastmod: el!.match(LASTMOD)?.[1] });
+      if (urls.length >= maxUrls) break;
+    }
+  }
   return { urls, children };
 }
 
@@ -168,7 +192,7 @@ export async function readSitemaps(
     for (const p of parsed) {
       if (!p) continue;
       queue.push(...p.children.slice(0, 40));
-      urls.push(...p.urls);
+      for (const u of p.urls) urls.push(u); // no spread: a 100k+ array overflows the call stack
     }
   }
   return { urls: urls.slice(0, maxUrls), seen };
@@ -214,10 +238,10 @@ export async function collectSeo(ctx: Ctx): Promise<void> {
   // Sitemaps: robots-declared first, then the usual suspects; follow index files.
   const seen = new Set<string>();
   const urls: { loc: string; lastmod?: string }[] = [];
-  urls.push(...(await readSitemaps(robots?.sitemaps ?? [], { seen })).urls);
+  for (const u of (await readSitemaps(robots?.sitemaps ?? [], { seen })).urls) urls.push(u);
   for (const fallback of ["sitemap.xml", "sitemap_index.xml", "sitemap-index.xml"]) {
     if (urls.length) break;
-    urls.push(...(await readSitemaps([`${origin}/${fallback}`], { seen })).urls);
+    for (const u of (await readSitemaps([`${origin}/${fallback}`], { seen })).urls) urls.push(u);
   }
 
   const analysis = analyzeSitemap(urls);

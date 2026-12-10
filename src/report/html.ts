@@ -77,7 +77,13 @@ const CITE_GROUP = /\[(E\d+(?:\s*[,;]\s*E\d+)*)\]/g;
 
 /** Drop the evidence appendix that renderMarkdown appends under a narrative. */
 export function stripAppendix(md: string): string {
-  return md.split(/\n-{3,}\s*\n+## Evidence\b/)[0]!.trim();
+  // renderMarkdown puts "---", then an optional "Text aimed at AI readers" section (kept), then "## Evidence" (dropped).
+  const m = md.match(/\n-{3,}\s*\n+(?=## (?:Evidence|Text aimed at AI readers)\b)/);
+  if (!m) return md.trim();
+  let tail = md.slice(m.index! + m[0].length);
+  const ev = tail.search(/(?:^|\n)## Evidence\b/);
+  if (ev >= 0) tail = tail.slice(0, ev);
+  return [md.slice(0, m.index).trim(), tail.trim()].filter(Boolean).join("\n\n");
 }
 
 /** Plain text for meta descriptions: no markdown, no citations. */
@@ -120,17 +126,17 @@ interface Ctx {
 }
 
 /** Inline Markdown → HTML. The input is escaped first; only our own tags are emitted. */
-function inline(src: string, ctx: Ctx): string {
-  const slots: string[] = [];
+function inline(src: string, ctx: Ctx, slots: string[] = [], nested = false): string {
   const hold = (html: string) => `\u0000${slots.push(html) - 1}\u0000`;
-  let s = src.replace(/\u0000/g, "");
+  // Only the outer call strips NULs from the source; a nested call (link text) shares the slots and keeps them.
+  let s = nested ? src : src.replace(/\u0000/g, "");
   // code spans
   s = s.replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (_, _t, code) => hold(`<code>${escapeHtml(String(code).trim())}</code>`));
   // [text](url "title")
   s = s.replace(/\[([^\]\n]+)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"]*")?\s*\)/g, (m, text: string, url: string) => {
     if (/^E\d+(\s*[,;]\s*E\d+)*$/.test(text)) return m;
     const href = safeHref(url);
-    return hold(`<a href="${escapeHtml(href)}" rel="noopener noreferrer" target="_blank">${inline(text, ctx)}</a>`);
+    return hold(`<a href="${escapeHtml(href)}" rel="noopener noreferrer" target="_blank">${inline(text, ctx, slots, true)}</a>`);
   });
   // <https://autolinks>
   s = s.replace(/<(https?:\/\/[^\s<>]+)>/g, (_, url: string) => hold(`<a href="${escapeHtml(safeHref(url))}" rel="noopener noreferrer" target="_blank">${escapeHtml(url)}</a>`));

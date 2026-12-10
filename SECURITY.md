@@ -28,7 +28,8 @@ REM runs on your machine and reads public data. Here is what it can and cannot t
 ## Fetching
 
 - Server-side fetches only go to public `http(s)` hosts. Loopback, private, CGNAT, link-local, unique-local, multicast and `.local` addresses are blocked in every spelling (including IPv4-mapped and IPv4-compatible IPv6, and NAT64/6to4 addresses that wrap a private IPv4), and redirects are followed by hand so every hop is checked. Hostnames are resolved before each hop and refused if any answer is a private address. (This is a pre-flight check, not DNS pinning: a name that changes its answer between the check and the connection can still get through.)
-- Same-site key pages only; sitemaps are size-limited; requests time out.
+- Same-site key pages only; requests time out. Response bodies are read as a stream and cut off at a byte limit (decompressed bytes, so a compression bomb can't fill memory); sitemaps are parsed in linear time with a cap on files and URLs.
+- The Claude Code and Codex report writers run in a fresh private temp folder per run, deleted afterwards, so no other local user can plant a `CLAUDE.md`, `AGENTS.md` or settings file for them.
 
 ## Agent setup (`rem setup`)
 

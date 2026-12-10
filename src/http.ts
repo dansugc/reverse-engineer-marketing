@@ -137,9 +137,7 @@ export async function fetchText(
     headers: { "user-agent": UA, accept: "text/html,application/xhtml+xml,application/xml,*/*;q=0.8", ...opts.headers },
     signal: AbortSignal.timeout(opts.timeoutMs ?? 15_000),
   });
-  let body = await res.text();
-  const max = opts.maxBytes ?? 3_000_000;
-  if (body.length > max) body = body.slice(0, max);
+  const body = await readCapped(res, opts.maxBytes ?? 3_000_000);
   return { url, finalUrl: res.url || url, status: res.status, contentType: res.headers.get("content-type") ?? "", body };
 }
 
@@ -151,8 +149,37 @@ export async function fetchJson<T = unknown>(
     headers: { "user-agent": UA, accept: "application/json", ...opts.headers },
     signal: AbortSignal.timeout(opts.timeoutMs ?? 20_000),
   });
-  const json = (await res.json().catch(() => null)) as T | null;
+  let json: T | null = null;
+  try {
+    json = JSON.parse(await readCapped(res, 20_000_000)) as T;
+  } catch {
+    // not JSON, or cut off at the size cap
+  }
   return { status: res.status, json };
+}
+
+/**
+ * Read at most `max` bytes of a response body, then stop the download. fetch() decompresses gzip/br
+ * transparently, so this caps decoded bytes too: a hostile sitemap or a compression bomb can't fill memory.
+ */
+export async function readCapped(res: Response, max: number): Promise<string> {
+  if (!res.body) return "";
+  const reader = res.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let n = 0;
+  try {
+    while (n < max) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const take = value.byteLength > max - n ? value.subarray(0, max - n) : value;
+      chunks.push(take);
+      n += take.byteLength;
+    }
+  } finally {
+    if (n >= max) await reader.cancel().catch(() => {});
+    else reader.releaseLock();
+  }
+  return new TextDecoder().decode(Buffer.concat(chunks, n));
 }
 
 // Small disk cache so agents re-calling tools don't re-spend paid API credits.
