@@ -9,6 +9,8 @@ Format: **cue** → lesson. (Evidence that taught us.) Add lessons when an eval 
 - **Google ads attributed to a different advertiser name** → resellers, affiliates or an agency entity bid on the brand. Flag it.
 - **Programmatic page family (hundreds of /x-vs-y, /templates/, /integrations/ pages)** → SEO is a core engine even if the blog is quiet. Describe the template.
 - **Big sitemap, few fresh URLs** → legacy SEO asset still compounding; new content isn't the engine.
+- **Every sitemap URL "updated" in the last 30–90 days (or on one day)** → almost always a build-time lastmod reset, not a publishing spree. Check `SEO page templates` freshness (pages' own dates); report the page-date number. (Cal AI: 103/103 blog posts "fresh" in the sitemap.)
+- **Thousands of programmatic pages but no top-10 ranking for the head terms checked** → the template exists but isn't winning; say so and don't rate SEO as the engine. Ranking evidence beats URL count.
 - **Founder with 10k+ followers posting weekly** → founder-led distribution; quote what they post about and connect it to launches.
 - **Demo page + visitor-identification tag (RB2B, Warmly, Koala, Clearbit)** → outbound/ABM motion; the website feeds a sales team.
 - **AppsFlyer/Adjust/Branch + App Store app with thousands of ratings** → app install campaigns (Meta/TikTok/Apple Search Ads) are likely even if the ad library shows little.
