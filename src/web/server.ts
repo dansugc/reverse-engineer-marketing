@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readConfig, writeConfig } from "../config.js";
-import { detectEngines, writeReport, type EngineId } from "../engines.js";
+import { detectEngines, ENGINE_IDS, writeReport, type EngineId } from "../engines.js";
 import { AREAS, reverseEngineer, VERSION, type Area, type EvidenceBundle } from "../index.js";
 import { diffRuns } from "../report/diff.js";
 import { CSP as HTML_CSP, htmlFileName, renderHtml } from "../report/html.js";
@@ -154,7 +154,7 @@ export function startWeb(port: number): Promise<string> {
       if (req.method === "POST" && path === "/api/runs") {
         const body = await readBody(req);
         if (typeof body.url !== "string" || !body.url.trim()) return json(res, 400, { error: "url is required" });
-        if (!((await import("../engines.js")).ENGINE_IDS as readonly string[]).includes(body.engine)) return json(res, 400, { error: "bad engine" });
+        if (!(ENGINE_IDS as readonly string[]).includes(body.engine)) return json(res, 400, { error: "bad engine" });
         const job = await startJob(body);
         return json(res, 200, { jobId: job.id });
       }

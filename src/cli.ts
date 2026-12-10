@@ -2,8 +2,8 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { spawn } from "node:child_process";
-import { synthesize } from "./analyze/synthesize.js";
 import { applyConfig } from "./config.js";
+import { detectEngines, ENGINE_IDS, openAIConfig, writeReport, type EngineId } from "./engines.js";
 import { AREAS, reverseEngineer, VERSION, type Area } from "./index.js";
 import { renderHtml } from "./report/html.js";
 import { renderMarkdown } from "./report/markdown.js";
@@ -36,7 +36,9 @@ Options
   --out <dir>               output folder (default ./rem-reports/<domain>-<date>); export: output file
   --only <areas>            comma list: ${AREAS.join(",")}
   --handle <platform=name>  override a discovered handle, e.g. --handle tiktok=notionhq
-  --model <id>              Claude model for the report (default claude-opus-5)
+  --engine <id>             who writes the report: ${ENGINE_IDS.join(", ")}
+                            (default: anthropic-api if ANTHROPIC_API_KEY is set, else openai-compatible if configured)
+  --model <id>              model for the report (default claude-opus-5 on the Anthropic API)
   --max-credits <n>         Scrape Creators budget per run (default 50)
   --port <n>                web app port (default 4321)
   --client <list>           setup: claude_code,codex (default: all detected)
@@ -44,7 +46,7 @@ Options
   --no-open                 don't open the browser for rem web
   -q, --quiet               no progress output
 
-Keys (all optional): SCRAPECREATORS_API_KEY, ANTHROPIC_API_KEY — see .env.example`;
+Keys (all optional): SCRAPECREATORS_API_KEY, ANTHROPIC_API_KEY, REM_OPENAI_BASE_URL + REM_OPENAI_API_KEY + REM_OPENAI_MODEL — see .env.example`;
 
 async function main(argv: string[]): Promise<number> {
   const args = parseArgs(argv);
@@ -84,6 +86,9 @@ async function main(argv: string[]): Promise<number> {
   if (bad?.length) throw new Error(`Unknown area(s): ${bad.join(", ")}. Use: ${AREAS.join(", ")}`);
   const handles = Object.fromEntries(([] as string[]).concat(args.handle ?? []).map(h => h.split("=") as [string, string]).filter(([k, v]) => k && v));
 
+  // Resolve the report writer before collecting, so a bad --engine fails fast.
+  const engine = args["no-ai"] || args.json ? null : await pickEngine(args.engine ? String(args.engine) : undefined);
+
   const t0 = Date.now();
   const bundle = await reverseEngineer(cmd, { only, handles, maxCredits: args["max-credits"] ? Number(args["max-credits"]) : undefined, log });
   log(`✓ ${bundle.evidence.length} evidence items, ${bundle.unknowns.length} unknowns in ${((Date.now() - t0) / 1000).toFixed(1)}s${bundle.credits.scrapecreators != null ? ` (${bundle.credits.scrapecreators} credits)` : ""}`);
@@ -95,17 +100,17 @@ async function main(argv: string[]): Promise<number> {
 
   let narrative: string | undefined;
   if (!args["no-ai"]) {
-    if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) {
-      log("→ writing strategy report with Claude…");
+    if (engine) {
+      log(`→ writing strategy report with ${engine}…`);
       try {
-        const res = await synthesize(bundle, { model: args.model });
+        const res = await writeReport(engine, bundle, { model: args.model });
         narrative = res.markdown;
         const v = validateReport(narrative, bundle);
-        log(`✓ report by ${res.model} (${res.usage.output} output tokens) · validation ${Math.round(v.score * 100)}%${v.ok ? "" : ` — ${v.checks.filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`).join("; ")}`}`);
+        log(`✓ report by ${res.model ?? engine} · validation ${Math.round(v.score * 100)}%${v.ok ? "" : ` — ${v.checks.filter(c => !c.ok).map(c => `${c.name}: ${c.detail}`).join("; ")}`}`);
       } catch (err) {
-        log(`! synthesis failed: ${err instanceof Error ? err.message : err} — writing evidence report instead`);
+        log(`! report failed: ${err instanceof Error ? err.message : err} — writing evidence report instead`);
       }
-    } else log("· ANTHROPIC_API_KEY not set — writing the evidence report (use MCP to let your agent write the strategy)");
+    } else log("· no report writer configured — writing the evidence report. Use --engine claude-code or --engine codex to write it with your subscription, set ANTHROPIC_API_KEY, or use MCP and let your agent write it");
   }
 
   const dir = resolve(args.out ?? join("rem-reports", `${(bundle.target.domain ?? bundle.brand).replace(/[^a-z0-9.-]/gi, "_")}-${bundle.generatedAt.slice(0, 10)}`));
@@ -117,6 +122,20 @@ async function main(argv: string[]): Promise<number> {
   log(`  ${join(dir, "report.html")}  (shareable single-file HTML)`);
   log("\nNeed UGC creatives to run what you just found? → https://dansugc.com/?utm_source=rem&utm_medium=cli&utm_campaign=reverse-engineer-marketing");
   return 0;
+}
+
+/** The engine named by --engine (must be available), else the per-token engine that is configured, else none. */
+async function pickEngine(wanted?: string): Promise<EngineId | null> {
+  if (wanted === "none") return null;
+  if (!wanted) {
+    // No flag: only per-token engines are picked automatically, so env checks are enough (no CLI spawns).
+    if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) return "anthropic-api";
+    return "baseUrl" in openAIConfig() ? "openai-compatible" : null;
+  }
+  if (!(ENGINE_IDS as readonly string[]).includes(wanted)) throw new Error(`Unknown engine "${wanted}". Use: ${ENGINE_IDS.join(", ")}`);
+  const e = (await detectEngines()).find(x => x.id === wanted)!;
+  if (!e.available) throw new Error(`Engine ${wanted} is not available: ${e.detail}`);
+  return e.id;
 }
 
 function openBrowser(url: string): void {
@@ -132,7 +151,9 @@ function doctor(): number {
   console.log(`reverse-engineer-marketing v${VERSION} · node ${process.version}\n`);
   row(true, "free sources", "website, pixels + GTM, SEO/sitemaps, AI-crawler stance, Wayback history, App Store/Play, Hacker News");
   row(sc, "SCRAPECREATORS_API_KEY", sc ? "Meta/Google/LinkedIn ad libraries, TikTok/IG/YouTube/X/LinkedIn stats, founders, Reddit, Product Hunt" : "not set — paid/social/founders become manual-check links (https://scrapecreators.com)");
-  row(ai, "ANTHROPIC_API_KEY", ai ? `written strategy report (${process.env.REM_MODEL ?? "claude-opus-5"})` : "not set — CLI writes the evidence report; via MCP your agent writes the strategy");
+  row(ai, "ANTHROPIC_API_KEY", ai ? `written strategy report (${process.env.REM_MODEL ?? "claude-opus-5"})` : "not set — use --engine claude-code / codex / openai-compatible, or MCP where your agent writes the strategy");
+  const oa = Boolean(process.env.REM_OPENAI_BASE_URL && process.env.REM_OPENAI_API_KEY && process.env.REM_OPENAI_MODEL);
+  row(oa, "REM_OPENAI_*", oa ? `OpenAI-compatible report writer (${process.env.REM_OPENAI_MODEL})` : "not set — optional OpenRouter / Ollama / any OpenAI-compatible report writer");
   return 0;
 }
 
