@@ -58,7 +58,7 @@ export interface EvidenceBundle {
   identity: { logo?: string; logos: LogoCandidate[]; founders: Founder[] };
 }
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 
 export async function reverseEngineer(input: string, opts: RunOptions = {}): Promise<EvidenceBundle> {
   const target = parseTarget(input);
