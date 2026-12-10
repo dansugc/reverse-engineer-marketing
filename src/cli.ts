@@ -5,6 +5,7 @@ import { spawn } from "node:child_process";
 import { synthesize } from "./analyze/synthesize.js";
 import { applyConfig } from "./config.js";
 import { AREAS, reverseEngineer, VERSION, type Area } from "./index.js";
+import { renderHtml } from "./report/html.js";
 import { renderMarkdown } from "./report/markdown.js";
 import { validateReport } from "./report/validate.js";
 
@@ -26,12 +27,13 @@ Usage
   rem doctor                show which sources your keys unlock
   rem setup                 connect REM to Claude Code / Codex (shows the plan, asks first)
   rem diff <domain>         what changed since the previous run (or: rem diff <runA> <runB>)
+  rem export <run> --html   shareable single-file HTML report (run id, domain or evidence.json)
   rem demo                  open a recorded Cal AI teardown in the web app — no keys needed
 
 Options
   --no-ai                   skip the written strategy; evidence report only
   --json                    print the evidence bundle as JSON to stdout
-  --out <dir>               output folder (default ./rem-reports/<domain>-<date>)
+  --out <dir>               output folder (default ./rem-reports/<domain>-<date>); export: output file
   --only <areas>            comma list: ${AREAS.join(",")}
   --handle <platform=name>  override a discovered handle, e.g. --handle tiktok=notionhq
   --model <id>              Claude model for the report (default claude-opus-5)
@@ -73,6 +75,7 @@ async function main(argv: string[]): Promise<number> {
     return setup({ clients: args.client ? String(args.client).split(",") : [], yes: Boolean(args.yes), dryRun: Boolean(args["dry-run"]), json: Boolean(args.json) });
   }
   if (cmd === "diff") return diff(args._.slice(1), Boolean(args.json));
+  if (cmd === "export") return exportRun(args._[1], args.out ? String(args.out) : undefined);
   if (cmd === "demo") return demo(Boolean(args["no-open"]), Number(args.port ?? process.env.REM_PORT ?? 4321));
 
   const log = args.quiet || args.json ? () => {} : (m: string) => console.error(m);
@@ -109,7 +112,9 @@ async function main(argv: string[]): Promise<number> {
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, "evidence.json"), JSON.stringify(bundle, null, 2));
   await writeFile(join(dir, "report.md"), renderMarkdown(bundle, { narrative }));
+  await writeFile(join(dir, "report.html"), renderHtml(bundle, { markdown: narrative }));
   console.log(join(dir, "report.md"));
+  log(`  ${join(dir, "report.html")}  (shareable single-file HTML)`);
   log("\nNeed UGC creatives to run what you just found? → https://dansugc.com/?utm_source=rem&utm_medium=cli&utm_campaign=reverse-engineer-marketing");
   return 0;
 }
@@ -147,6 +152,37 @@ async function diff(refs: string[], asJson: boolean): Promise<number> {
   return 0;
 }
 
+/** `rem export <run-id | domain | evidence.json> [--html] [--out file]`: the shareable HTML report. */
+async function exportRun(ref: string | undefined, out?: string): Promise<number> {
+  if (!ref) throw new Error("usage: rem export <run-id | domain | path/to/evidence.json> --html [--out report.html]");
+  const { readFile } = await import("node:fs/promises");
+  const { dirname } = await import("node:path");
+  const { loadRun, loadReport, runsForDomain } = await import("./runs.js");
+  const { htmlFileName } = await import("./report/html.js");
+  let bundle;
+  let markdown: string | undefined;
+  if (/\.json$/i.test(ref)) {
+    bundle = JSON.parse(await readFile(ref, "utf8"));
+    // A CLI output folder: evidence.json + report.md (only a written report counts, not the raw evidence one).
+    const md = await readFile(join(dirname(ref), "report.md"), "utf8").catch(() => undefined);
+    if (md && !md.includes("Raw evidence report (no AI)")) markdown = md;
+  } else {
+    let id = ref;
+    bundle = await loadRun(ref).catch(() => null);
+    if (!bundle) {
+      const latest = (await runsForDomain(ref))[0];
+      if (!latest) throw new Error(`No saved run for "${ref}". Run \`rem ${ref}\` or \`rem web\` first, or pass an evidence.json path.`);
+      id = latest.id;
+      bundle = await loadRun(id);
+    }
+    markdown = (await loadReport(id))?.markdown;
+  }
+  const file = resolve(out ?? htmlFileName(bundle));
+  await writeFile(file, renderHtml(bundle, { markdown }));
+  console.log(file);
+  return 0;
+}
+
 /** Keyless demo: load the bundled Cal AI run (evidence + written report) and open it in the web app. */
 async function demo(noOpen: boolean, port: number): Promise<number> {
   const { readFile } = await import("node:fs/promises");
@@ -175,7 +211,7 @@ interface Args {
 
 function parseArgs(argv: string[]): Args {
   const out: Args = { _: [] };
-  const flags = new Set(["no-ai", "json", "quiet", "help", "version", "no-open", "yes", "dry-run"]);
+  const flags = new Set(["no-ai", "json", "quiet", "help", "version", "no-open", "yes", "dry-run", "html"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     if (a === "-q") out.quiet = true;
