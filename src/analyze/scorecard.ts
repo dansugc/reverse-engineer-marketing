@@ -98,12 +98,38 @@ export function scorecard(store: EvidenceStore): ChannelScore[] {
   // SEO / GEO ---------------------------------------------------------------
   const sm = store.find("seo", "Sitemap") ?? store.find("seo", "No readable sitemap");
   const top = store.find("seo", "Top Google results");
+  const tpl = store.find("seo", "SEO page templates");
+  const kw = store.find("seo", "SEO keyword map");
+  const rk = store.find("seo", "SEO rankings");
+  const tline = store.find("seo", "SEO timeline");
+  const subs = store.find("seo", "SEO subdomains");
+  const auth = store.find("seo", "SEO authority");
   if (sm) {
     const s = d(sm);
     const fams = (s.sections ?? []).filter((x: any) => x.programmatic).length;
     const total = s.totalUrls ?? 0;
-    const strength = fams && total >= 1000 ? 3 : (s.blogPostsLast90d ?? 0) >= 6 || total >= 300 ? 2 : total >= 30 ? 1 : 0;
-    set("seo", strength ? "active" : "none", strength, `${total} indexed URLs, ${fams} programmatic families, ${s.blogPostsLast90d ?? 0} content updates/90d`, [sm, top]);
+    const updates = s.blogPostsLast90d ?? 0;
+    const fr = d(tpl).freshness;
+    // A mass lastmod reset makes the sitemap's "updated in 90d" count meaningless.
+    const reset = !!fr?.lastmodReset;
+    const subUrls = Number(d(subs).totalUrls ?? 0);
+    const lead = (d(tpl).families ?? [])[0];
+    const size = `${total.toLocaleString("en-US")} indexed URLs${subUrls ? ` (+${subUrls.toLocaleString("en-US")} on subdomains)` : ""}, ${fams} programmatic families${lead?.titlePattern ? ` (lead ${lead.path}: "${lead.titlePattern}")` : ""}`;
+    const fresh = reset ? `sitemap lastmod reset suspected, pages say ${fr.pagesUpdatedLast90d}/${fr.pagesWithDates} updated in 90d` : `${updates} content updates/90d`;
+    const checks: any[] = d(rk).checks ?? [];
+    const ev = [sm, top, tpl, kw, rk, tline, subs, auth];
+    if (checks.length) {
+      // Ranking for the head terms the templates target beats URL count.
+      const ranked = checks.filter(c => typeof c.rank === "number" && c.rank <= 10);
+      const best = [...ranked].sort((a, b) => a.rank - b.rank)[0];
+      const t10 = ranked.length;
+      const strength =
+        t10 >= 4 || (t10 >= 2 && t10 / checks.length >= 0.66) ? 3 : t10 >= 2 ? 2 : t10 === 1 ? (fams && total >= 1000 ? 2 : 1) : fams || total >= 300 || (!reset && updates >= 6) ? 1 : 0;
+      set("seo", strength ? "active" : "none", strength, `top 10 for ${t10}/${checks.length} head terms${best ? ` (best "${best.query}" #${best.rank})` : ""}; ${size}; ${fresh}`, ev);
+    } else {
+      const strength = fams && total >= 1000 ? 3 : (!reset && updates >= 6) || total >= 300 ? 2 : total >= 30 ? 1 : 0;
+      set("seo", strength ? "active" : "none", strength, `${size}; ${fresh}; rankings not checked`, ev);
+    }
   } else set("seo", "unknown", 0, "SEO source failed", []);
 
   const geo = store.find("seo", "AI-search stance");

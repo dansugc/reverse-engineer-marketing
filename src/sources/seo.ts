@@ -1,5 +1,10 @@
 import type { Ctx } from "../context.js";
-import { fetchText } from "../http.js";
+import { clip, fetchJson, fetchText } from "../http.js";
+import { clusterModifiers, deriveHeadTerms } from "./seo-keywords.js";
+import { parseCdx, parseRankings, parseTranco, registrable, seoCompetitors, subdomainCandidates, urlsByHost, type FamilyTimeline, type RankCheck } from "./seo-external.js";
+import { deriveTemplate, freshness, isProgrammatic, pageFamilies, pickFamiliesToSample, sampleUrls, seoPageFacts, type SeoPageFacts } from "./seo-pages.js";
+
+export { isProgrammatic };
 
 const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended", "CCBot", "Applebot-Extended", "Bytespider"];
 
@@ -106,51 +111,113 @@ export function analyzeSitemap(urls: { loc: string; lastmod?: string }[], now = 
   return { totalUrls: urls.length, sections: out, locales: [...locales].slice(0, 30), patterns, blogPostsLast30d: blog30, blogPostsLast90d: blog90 };
 }
 
-/** A big folder whose slugs share a template ("x-vs-y", "best-x-for-y") is programmatic SEO. */
-function isProgrammatic(count: number, slugs: string[]): boolean {
-  if (count < 40) return false;
-  const shapes = new Map<string, number>();
-  for (const slug of slugs) {
-    const shape = slug.replace(/[a-z0-9]+/g, "w").replace(/(w-)+w/g, m => (m.length > 9 ? "w-…-w" : m));
-    shapes.set(shape, (shapes.get(shape) ?? 0) + 1);
-  }
-  const top = Math.max(...shapes.values());
-  return count >= 200 || top / slugs.length > 0.5;
+/** Run fn over items with at most n in flight, keeping order. */
+async function mapLimit<T, R>(items: T[], n: number, fn: (x: T, i: number) => Promise<R>): Promise<R[]> {
+  const out = new Array<R>(items.length);
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(n, items.length) }, async () => {
+      while (next < items.length) {
+        const i = next++;
+        out[i] = await fn(items[i]!, i);
+      }
+    }),
+  );
+  return out;
 }
+
+const hostOf = (u: string): string | null => {
+  try {
+    return new URL(u).hostname.toLowerCase().replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+};
+
+const isText = (r: { status: number; body: string }) => r.status === 200 && !/<html/i.test(r.body.slice(0, 500));
+
+/** Reads sitemaps breadth-first, a few files at a time; follows index files. */
+export async function readSitemaps(
+  start: string[],
+  opts: { maxFiles?: number; maxUrls?: number; timeoutMs?: number; concurrency?: number; seen?: Set<string> } = {},
+): Promise<{ urls: { loc: string; lastmod?: string }[]; seen: Set<string> }> {
+  const maxFiles = opts.maxFiles ?? 25;
+  const maxUrls = opts.maxUrls ?? 50_000;
+  const seen = opts.seen ?? new Set<string>();
+  const urls: { loc: string; lastmod?: string }[] = [];
+  const queue = [...start];
+  while (queue.length && seen.size < maxFiles && urls.length < maxUrls) {
+    const batch: string[] = [];
+    while (queue.length && batch.length < Math.min(opts.concurrency ?? 4, maxFiles - seen.size)) {
+      const sm = queue.shift()!;
+      if (seen.has(sm) || batch.includes(sm)) continue;
+      batch.push(sm);
+    }
+    if (!batch.length) break;
+    for (const b of batch) seen.add(b);
+    const parsed = await Promise.all(
+      batch.map(async sm => {
+        try {
+          const r = await fetchText(sm, { timeoutMs: opts.timeoutMs ?? 15_000, maxBytes: 20_000_000 });
+          return r.status === 200 && /<(urlset|sitemapindex)/i.test(r.body.slice(0, 2000)) ? parseSitemap(r.body) : null;
+        } catch {
+          return null;
+        }
+      }),
+    );
+    for (const p of parsed) {
+      if (!p) continue;
+      queue.push(...p.children.slice(0, 40));
+      urls.push(...p.urls);
+    }
+  }
+  return { urls: urls.slice(0, maxUrls), seen };
+}
+
+interface FetchedSeoPage {
+  url: string;
+  family: string;
+  lastmod?: string;
+  status: number;
+  facts?: SeoPageFacts & { linkHosts: string[] };
+  error?: string;
+}
+
+async function fetchSeoPage(url: string, family: string, lastmod?: string): Promise<FetchedSeoPage> {
+  try {
+    const r = await fetchText(url, { timeoutMs: 8_000, maxBytes: 1_500_000 });
+    if (r.status !== 200 || (r.contentType && !/html/i.test(r.contentType))) return { url, family, lastmod, status: r.status, error: `HTTP ${r.status}` };
+    const facts = seoPageFacts(r.body, r.finalUrl);
+    const linkHosts = [...new Set([...r.body.matchAll(/href=["']https?:\/\/([a-z0-9.-]+)/gi)].map(m => m[1]!.toLowerCase()))].slice(0, 60);
+    return { url, family, lastmod, status: r.status, facts: { ...facts, linkHosts } };
+  } catch (err) {
+    return { url, family, lastmod, status: 0, error: clip(err instanceof Error ? err.message : String(err), 120) };
+  }
+}
+
+const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : 0);
 
 export async function collectSeo(ctx: Ctx): Promise<void> {
   const { target, store } = ctx;
   if (!target.url) throw new Error("no website URL");
   const origin = new URL(target.url).origin;
+  const mainHost = new URL(target.url).hostname.toLowerCase().replace(/^www\./, "");
+  const domain = (target.domain ?? mainHost).replace(/^www\./, "");
 
   const [robotsRes, llmsRes] = await Promise.allSettled([fetchText(`${origin}/robots.txt`, { timeoutMs: 10_000 }), fetchText(`${origin}/llms.txt`, { timeoutMs: 10_000 })]);
-  const robots = robotsRes.status === "fulfilled" && robotsRes.value.status === 200 && !/<html/i.test(robotsRes.value.body.slice(0, 500)) ? parseRobots(robotsRes.value.body) : null;
-  const llms = llmsRes.status === "fulfilled" && llmsRes.value.status === 200 && !/<html/i.test(llmsRes.value.body.slice(0, 500)) ? llmsRes.value.body : null;
+  const robotsBody = robotsRes.status === "fulfilled" && isText(robotsRes.value) ? robotsRes.value.body : null;
+  const robots = robotsBody ? parseRobots(robotsBody) : null;
+  const llms = llmsRes.status === "fulfilled" && isText(llmsRes.value) ? llmsRes.value.body : null;
+  // Homepage in parallel with the sitemap: template baseline + links to subdomains.
+  const homeP = fetchSeoPage(target.url, "/");
 
-  // Sitemaps: robots-declared first, then the usual suspects; follow one index level.
+  // Sitemaps: robots-declared first, then the usual suspects; follow index files.
   const seen = new Set<string>();
   const urls: { loc: string; lastmod?: string }[] = [];
-  const read = async (start: string[]) => {
-    const queue = [...start];
-    while (queue.length && seen.size < 25 && urls.length < 50_000) {
-      const sm = queue.shift()!;
-      if (seen.has(sm)) continue;
-      seen.add(sm);
-      try {
-        const r = await fetchText(sm, { timeoutMs: 15_000, maxBytes: 20_000_000 });
-        if (r.status !== 200 || !/<(urlset|sitemapindex)/i.test(r.body.slice(0, 2000))) continue;
-        const parsed = parseSitemap(r.body);
-        queue.push(...parsed.children.slice(0, 40));
-        urls.push(...parsed.urls);
-      } catch {
-        // try next
-      }
-    }
-  };
-  await read(robots?.sitemaps ?? []);
+  urls.push(...(await readSitemaps(robots?.sitemaps ?? [], { seen })).urls);
   for (const fallback of ["sitemap.xml", "sitemap_index.xml", "sitemap-index.xml"]) {
     if (urls.length) break;
-    await read([`${origin}/${fallback}`]);
+    urls.push(...(await readSitemaps([`${origin}/${fallback}`], { seen })).urls);
   }
 
   const analysis = analyzeSitemap(urls);
@@ -176,4 +243,263 @@ export async function collectSeo(ctx: Ctx): Promise<void> {
     const results = (res?.results ?? []).slice(0, 10).map((r: any) => ({ title: r.title, url: r.url, description: r.description }));
     if (results.length) store.add({ source: "seo", kind: "observation", title: `Top Google results for site:${target.domain}`, url: `https://www.google.com/search?q=site:${target.domain}`, data: results });
   }
+
+  // Deep pass: page templates, keyword map, rankings, timeline, subdomains, authority.
+  const now = Date.now();
+  const onMain = urls.filter(u => hostOf(u.loc) === mainHost);
+  const siteUrls = onMain.length ? onMain : urls;
+  const families = pageFamilies(siteUrls);
+  const toSample = pickFamiliesToSample(families, 5);
+  const brand = ctx.found.brandName ?? target.brand ?? "";
+
+  const samplePages = async (): Promise<FetchedSeoPage[]> => {
+    const jobs = toSample.flatMap((f, i) => sampleUrls(f, i < 3 ? 3 : 2).map(u => ({ url: u.loc, family: f.path, lastmod: u.lastmod })));
+    return mapLimit(jobs, 5, j => fetchSeoPage(j.url, j.family, j.lastmod));
+  };
+  const timelines = async () => {
+    // One CDX call per family (≤5). Prefix scans with collapse are slow on Wayback's side,
+    // so only the two biggest families get the full URL-growth scan; the rest get the
+    // first capture of the folder page (fast exact match).
+    const fams = toSample.filter(f => f.path !== "/(root pages)").slice(0, 5);
+    const LIMIT = 1000;
+    const cdx = "https://web.archive.org/cdx/search/cdx";
+    // Wayback is often slow or 503s: the whole timeline gets a 14s budget.
+    const deadline = Date.now() + 14_000;
+    const one = async (f: (typeof fams)[number], i: number): Promise<FamilyTimeline | { path: string; error: string }> => {
+      const deep = i < 2;
+      const api = deep
+        ? `${cdx}?url=${encodeURIComponent(`${domain}${f.path}/`)}&matchType=prefix&output=json&fl=timestamp,original&collapse=urlkey&filter=statuscode:200&limit=${LIMIT}`
+        : `${cdx}?url=${encodeURIComponent(`${domain}${f.path}`)}&output=json&fl=timestamp,original&filter=statuscode:200&limit=1`;
+      const budget = Math.min(deep ? 14_000 : 6_000, deadline - Date.now());
+      if (budget < 1_500) return { path: f.path, error: "skipped: time budget used up" };
+      try {
+        const { status, json } = await fetchJson<unknown>(api, { timeoutMs: budget });
+        if (status !== 200 || !Array.isArray(json)) return { path: f.path, error: `HTTP ${status}` };
+        const t = parseCdx(json, f.path, deep ? LIMIT : Infinity);
+        return deep ? { ...t, method: "url-prefix scan" } : { ...t, points: [], method: "folder page first capture" };
+      } catch (err) {
+        return { path: f.path, error: /abort|timeout/i.test(String(err)) ? "timed out" : clip(err instanceof Error ? err.message : String(err), 80) };
+      }
+    };
+    // Wayback answers 503 to bursts: two deep scans in parallel, the quick lookups in one lane.
+    const [a, b, rest] = await Promise.all([
+      fams[0] ? one(fams[0], 0) : null,
+      fams[1] ? one(fams[1], 1) : null,
+      (async () => {
+        const out: Awaited<ReturnType<typeof one>>[] = [];
+        for (let i = 2; i < fams.length; i++) out.push(await one(fams[i]!, i));
+        return out;
+      })(),
+    ]);
+    return [a, b, ...rest].filter((x): x is NonNullable<typeof x> => !!x);
+  };
+  const subdomains = async () => {
+    const home = await homeP;
+    const mainByHost = urlsByHost(urls.map(u => u.loc));
+    const refs = [...(robots?.sitemaps ?? []), ...seen, ...[...mainByHost.keys()].map(h => `https://${h}/`), ...(home.facts?.linkHosts ?? []).map(h => `https://${h}/`)];
+    const candidates = subdomainCandidates(domain, mainHost, refs, 8);
+    const hosts: { host: string; urls: number; sitemap?: string; capped?: boolean; source: string }[] = [];
+    const withoutSitemap: string[] = [];
+    await mapLimit(candidates, 4, async ({ host, probed }) => {
+      let r: Awaited<ReturnType<typeof fetchText>> | null = null;
+      try {
+        r = await fetchText(`https://${host}/robots.txt`, { timeoutMs: 5_000 });
+      } catch {
+        r = null;
+      }
+      const sameHost = r ? hostOf(r.finalUrl) === host : false;
+      if (probed && (!r || !sameHost)) return; // no such host, or it redirects to the main site
+      const robotsTxt = r && sameHost && isText(r) && r.body !== robotsBody ? r.body : null;
+      const declared = robotsTxt ? parseRobots(robotsTxt).sitemaps.filter(s => hostOf(s) === host) : [];
+      const sm = await readSitemaps(declared.length ? declared : [`https://${host}/sitemap.xml`], { maxFiles: 6, timeoutMs: 8_000 });
+      const count = Math.max(sm.urls.filter(u => hostOf(u.loc) === host).length, mainByHost.get(host) ?? 0);
+      if (count) hosts.push({ host, urls: count, sitemap: [...sm.seen][0], capped: sm.seen.size >= 6 || undefined, source: probed ? "probe" : "referenced" });
+      else if (robotsTxt) withoutSitemap.push(host);
+    });
+    return { hosts: hosts.sort((a, b) => b.urls - a.urls), withoutSitemap, checked: candidates.map(c => c.host) };
+  };
+  const authority = async (): Promise<{ reg: string; status: number; facts: ReturnType<typeof parseTranco>; error?: string }> => {
+    const reg = registrable(domain);
+    try {
+      const { status, json } = await fetchJson<any>(`https://tranco-list.eu/api/ranks/domain/${encodeURIComponent(reg)}`, { timeoutMs: 8_000 });
+      return { reg, status, facts: status === 200 ? parseTranco(json) : null };
+    } catch (err) {
+      return { reg, status: 0, facts: null, error: clip(err instanceof Error ? err.message : String(err), 80) };
+    }
+  };
+
+  const [sampled, home, timeline, subs, auth] = await Promise.all([samplePages(), homeP, timelines(), subdomains(), authority()]);
+
+  // 1. Page templates ------------------------------------------------------
+  const ok = sampled.filter(p => p.facts);
+  const fresh = freshness(
+    siteUrls.map(u => u.lastmod),
+    ok.map(p => ({ lastmod: p.lastmod, published: p.facts!.published, modified: p.facts!.modified })),
+    now,
+  );
+  const famOut = toSample
+    .map(f => {
+      const pages = ok.filter(p => p.family === f.path);
+      if (!pages.length) return null;
+      const facts = pages.map(p => p.facts!);
+      const good = facts.filter(x => !x.noindex && x.canonicalSelf).length;
+      return {
+        path: f.path,
+        count: f.count,
+        pathPattern: f.pathPattern,
+        programmatic: f.programmatic,
+        titlePattern: deriveTemplate(facts.map(x => x.title)) ?? "",
+        h1Pattern: deriveTemplate(facts.map(x => x.h1)) ?? "",
+        avgWords: avg(facts.map(x => x.words)),
+        schemaTypes: [...new Set(facts.flatMap(x => x.schemaTypes))].slice(0, 8),
+        internalLinksAvg: avg(facts.map(x => x.internalLinks)),
+        externalLinksAvg: avg(facts.map(x => x.externalLinks)),
+        indexable: good * 2 > facts.length,
+        noindexPages: facts.filter(x => x.noindex).length,
+        canonicalElsewhere: facts.filter(x => !x.canonicalSelf).length,
+        hreflangAvg: avg(facts.map(x => x.hreflang)),
+        sampled: pages.map(p => ({
+          url: p.url,
+          title: clip(p.facts!.title, 140),
+          h1: clip(p.facts!.h1, 140),
+          words: p.facts!.words,
+          ...(p.facts!.published ? { published: p.facts!.published } : {}),
+          ...(p.facts!.modified ? { modified: p.facts!.modified } : {}),
+          ...(p.lastmod ? { lastmod: p.lastmod.slice(0, 10) } : {}),
+          ...(p.facts!.canonicalSelf ? {} : { canonical: p.facts!.canonical }),
+          ...(p.facts!.noindex ? { noindex: true } : {}),
+        })),
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => !!x);
+  const failed = sampled.filter(p => !p.facts);
+  for (const f of toSample.filter(f => !famOut.some(o => o.path === f.path))) {
+    const why = failed.find(p => p.family === f.path)?.error ?? "not fetched";
+    store.unknown({ channel: "seo", reason: `Page template for ${f.path} (${f.count} URLs) not read: ${why}`, manualCheck: sampleUrls(f, 1)[0]?.loc });
+  }
+  const hf = home.facts;
+  if (famOut.length || hf) {
+    const lead = famOut[0];
+    const bits = [
+      `${famOut.length} ${famOut.length === 1 ? "family" : "families"} sampled (${ok.length} pages)`,
+      lead ? `${lead.path} "${clip(lead.titlePattern, 60)}" ×${lead.count.toLocaleString("en-US")}` : "",
+      fresh.pagesWithDates ? `pages say ${fresh.pagesUpdatedLast90d}/${fresh.pagesWithDates} updated in 90d` : "no page dates",
+      fresh.lastmodReset ? "sitemap lastmod reset suspected" : "",
+    ].filter(Boolean);
+    store.add({
+      source: "seo",
+      kind: "derivation",
+      title: `SEO page templates: ${bits.join("; ")}`,
+      url: lead?.sampled[0]?.url ?? target.url,
+      data: {
+        families: famOut,
+        freshness: fresh,
+        programmaticFamilies: families.filter(f => f.programmatic).length,
+        pagesWithDates: fresh.pagesWithDates,
+        pagesUpdatedLast90d: fresh.pagesUpdatedLast90d,
+        homepage: hf
+          ? { url: target.url, title: hf.title, h1: hf.h1, words: hf.words, schemaTypes: hf.schemaTypes, canonicalSelf: hf.canonicalSelf, noindex: hf.noindex, hreflang: hf.hreflang, internalLinks: hf.internalLinks }
+          : null,
+        pagesFetched: ok.length,
+        pagesFailed: failed.length,
+      },
+    });
+  } else if (toSample.length || home.error) {
+    store.unknown({ channel: "seo", reason: `SEO page templates: pages could not be read (${home.error ?? failed[0]?.error ?? "blocked"})`, manualCheck: target.url });
+  }
+
+  // 2. Keyword map ----------------------------------------------------------
+  const titles = ok.map(p => p.facts!.title).filter(Boolean);
+  const modifiers = clusterModifiers(siteUrls.slice(0, 20_000).map(u => u.loc), titles, brand).slice(0, 15);
+  const headTerms = deriveHeadTerms(
+    famOut.map(f => ({ path: f.path, pathPattern: f.pathPattern, programmatic: f.programmatic, count: f.count, sampled: f.sampled.map(s => ({ url: s.url, title: s.title })) })),
+    modifiers,
+    brand,
+  );
+  if (modifiers.length || headTerms.length) {
+    store.add({
+      source: "seo",
+      kind: "derivation",
+      title: `SEO keyword map: ${headTerms.length} head terms${modifiers.length ? `; top modifiers ${modifiers.slice(0, 3).map(m => `${m.modifier} (${m.count.toLocaleString("en-US")})`).join(", ")}` : ""}`,
+      data: { modifiers, headTerms, urlsScanned: Math.min(siteUrls.length, 20_000) },
+    });
+  } else if (urls.length) store.unknown({ channel: "seo", reason: "SEO keyword map: no modifiers or head terms found in sitemap slugs and sampled titles" });
+
+  // 3. Rankings (paid, bounded) ----------------------------------------------
+  const terms = headTerms.slice(0, 6);
+  const google = (q: string) => `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+  let n = 0;
+  if (ctx.sc) {
+    n = terms.length;
+    while (n > 0 && !ctx.sc.can(n)) n--;
+  }
+  const checks: RankCheck[] = [];
+  if (n > 0) {
+    const res = await Promise.all(terms.slice(0, n).map(q => ctx.sc!.get<any>("/v1/google/search", { query: q }).then(r => ({ q, r }), () => ({ q, r: null }))));
+    for (const { q, r } of res) {
+      const c = r ? parseRankings(r, q, domain) : null;
+      if (c && c.resultsChecked) checks.push(c);
+      else store.unknown({ channel: "seo", reason: `Google ranking for "${q}" not checked: search call failed or returned no results`, manualCheck: google(q) });
+    }
+  }
+  for (const q of terms.slice(n)) {
+    store.unknown({ channel: "seo", reason: `Google ranking for "${q}" not checked: ${ctx.sc ? "Scrape Creators credit budget reached" : "no SCRAPECREATORS_API_KEY"}`, manualCheck: google(q) });
+  }
+  if (checks.length) {
+    const top10 = checks.filter(c => c.rank != null && c.rank <= 10).length;
+    const top3 = checks.filter(c => c.rank != null && c.rank <= 3).length;
+    const best = checks.filter(c => c.rank != null).sort((a, b) => a.rank! - b.rank!)[0];
+    const competitors = seoCompetitors(checks);
+    store.add({
+      source: "seo",
+      kind: "observation",
+      title: `SEO rankings: top 10 for ${top10}/${checks.length} head terms${best ? ` (best: "${clip(best.query, 50)}" #${best.rank})` : ""}${competitors.length ? `; competitors ${competitors.slice(0, 3).map(c => c.domain).join(", ")}` : ""}`,
+      url: google(checks[0]!.query),
+      data: { checks, checked: checks.length, top10, top3, competitors },
+    });
+  }
+
+  // 4. Timeline ---------------------------------------------------------------
+  const tl = timeline.filter((t): t is FamilyTimeline => !("error" in t) && t.uniqueUrls > 0);
+  for (const t of timeline) {
+    if ("error" in t) store.unknown({ channel: "seo", reason: `Wayback timeline for ${t.path} not available (${t.error})`, manualCheck: `https://web.archive.org/web/*/${domain}${t.path}/*` });
+    else if (!t.uniqueUrls) store.unknown({ channel: "seo", reason: `Wayback has no archived URLs under ${t.path}`, manualCheck: `https://web.archive.org/web/*/${domain}${t.path}/*` });
+  }
+  if (tl.length) {
+    store.add({
+      source: "seo",
+      kind: "observation",
+      title: `SEO timeline: ${tl.map(t => `${t.path} first archived ${t.firstSeen?.slice(0, 7) ?? "?"}`).join(", ")} (Wayback)`,
+      url: `https://web.archive.org/web/*/${domain}${tl[0]!.path}/*`,
+      data: { families: tl },
+    });
+  }
+
+  // 5. Subdomains ---------------------------------------------------------------
+  store.add({
+    source: "seo",
+    kind: "observation",
+    title: subs.hosts.length
+      ? `SEO subdomains: ${subs.hosts.map(h => `${h.host} (${h.urls.toLocaleString("en-US")} URLs)`).join(", ")}`
+      : `SEO subdomains: none with a readable sitemap (checked ${subs.checked.length} hosts)`,
+    url: subs.hosts[0]?.sitemap,
+    data: { hosts: subs.hosts, withoutSitemap: subs.withoutSitemap, checked: subs.checked, totalUrls: subs.hosts.reduce((s, h) => s + h.urls, 0) },
+  });
+
+  // 6. Authority (Tranco popularity rank) ----------------------------------------
+  const tr = auth.facts;
+  if (tr) {
+    store.add({
+      source: "seo",
+      kind: "observation",
+      title: tr.inTop1M
+        ? `SEO authority: Tranco rank #${tr.rank!.toLocaleString("en-US")} on ${tr.date}${tr.rankThen && tr.rankThen !== tr.rank ? ` (was #${tr.rankThen.toLocaleString("en-US")} on ${tr.dateThen})` : ""}`
+        : `SEO authority: ${auth.reg} not in the Tranco top 1M`,
+      url: `https://tranco-list.eu/api/ranks/domain/${auth.reg}`,
+      data: { source: "tranco", domain: auth.reg, ...tr, note: "Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger." },
+    });
+  } else {
+    store.unknown({ channel: "seo", reason: `Tranco popularity rank not available (${auth.error ?? `HTTP ${auth.status}`})`, manualCheck: `https://tranco-list.eu/api/ranks/domain/${auth.reg}` });
+  }
 }
+
