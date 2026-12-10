@@ -7,7 +7,9 @@ npx tsx scripts/build-site.ts                         # rebuild site/ (reproduci
 REM_SITE_URL=https://rem.example.com npx tsx scripts/build-site.ts   # different base URL (canonical, sitemap)
 ```
 
-Output: `index.html` (landing page + list of teardowns), `teardowns/<domain>/index.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, `.nojekyll`. The base URL defaults to `https://dansugc.github.io/reverse-engineer-marketing` (`BASE_URL` at the top of the script).
+Output: `index.html` (landing page + list of teardowns), `teardowns/<domain>/index.html`, `sitemap.xml`, `robots.txt`, `llms.txt`, `.nojekyll`. The base URL defaults to `https://dansugc.github.io/reverse-engineer-marketing` (`BASE_URL` at the top of the script). Each teardown's canonical copy is `https://dansugc.com/teardowns/<domain>` (`CANONICAL_BASE`, override with `REM_CANONICAL_URL`): teardown pages carry that canonical tag and a "Read it on dansugc.com" banner, the gallery cards and `llms.txt` link there, and `sitemap.xml` lists only the landing page.
+
+The dansugc.com pages are rendered by the site repo from `examples/` (its `scripts/import-rem-teardowns.ts`), so a new teardown here goes live there after that import.
 
 ## Adding teardowns
 
@@ -35,4 +37,4 @@ Then in the repo: Settings → Pages → Source: "Deploy from a branch", branch 
 
 **B. GitHub Actions** (deploy on push to `main`): add a workflow that checks out the repo, runs `npm ci && npx tsx scripts/build-site.ts`, then uses `actions/upload-pages-artifact` with `path: site` and `actions/deploy-pages`. Set Settings → Pages → Source: "GitHub Actions". Since `site/` is committed, the build step is optional; it just guarantees the pages match `examples/`.
 
-After the first deploy: submit `https://dansugc.github.io/reverse-engineer-marketing/sitemap.xml` in Google Search Console, and link the gallery from the README and the repo's "Website" field.
+Rebuild and push `gh-pages` after changing `examples/` or this script, so the live mirror carries the current canonical tags.

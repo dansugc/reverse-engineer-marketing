@@ -32,7 +32,7 @@ One report per company, as Markdown, a shareable single-file HTML page, and the 
 - **A playbook to copy**: hooks, offers, page templates and channels, grounded in what they actually run.
 - **Unknowns**: what wasn't checkable and the URL to check it by hand.
 
-See a live teardown: **[How Cal AI does marketing](https://dansugc.github.io/reverse-engineer-marketing/teardowns/calai.app/)** ([all teardowns](https://dansugc.github.io/reverse-engineer-marketing/), or the [Markdown version](examples/calai.app.md)).
+See a live teardown: **[How Cal AI does marketing](https://dansugc.com/teardowns/calai.app)** ([all teardowns](https://dansugc.com/teardowns), or the [Markdown version](examples/calai.app.md)).
 
 ## Quick start
 
@@ -153,7 +153,7 @@ You get the deltas: Meta ads in the library and live now, ads launched, Apple Se
 
 ## Teardown gallery
 
-[dansugc.github.io/reverse-engineer-marketing](https://dansugc.github.io/reverse-engineer-marketing/) publishes REM runs as static pages. `scripts/batch-teardowns.ts` runs a list of domains with your own keys, `scripts/build-site.ts` rebuilds `site/`. See [site/README.md](site/README.md).
+Published REM runs live at [dansugc.com/teardowns](https://dansugc.com/teardowns). The [GitHub Pages gallery](https://dansugc.github.io/reverse-engineer-marketing/) is a mirror whose pages point there with a canonical tag. `scripts/batch-teardowns.ts` runs a list of domains with your own keys, `scripts/build-site.ts` rebuilds `site/`. See [site/README.md](site/README.md).
 
 ## Use it from your agent (MCP)
 

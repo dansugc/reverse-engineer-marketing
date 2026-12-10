@@ -4,6 +4,10 @@
 //
 //   npx tsx scripts/build-site.ts            (REM_SITE_URL overrides the base URL)
 //
+// Each teardown's canonical home is dansugc.com/teardowns/<domain> (REM_CANONICAL_URL overrides): the
+// GitHub Pages copy carries a canonical tag and a link there, and the sitemap / llms.txt list the
+// dansugc.com URLs, so search ranking goes to one page instead of two.
+//
 // Output is reproducible: no build timestamps, dates come from each run's
 // generatedAt, and teardowns are sorted by domain. site/README.md is hand-written
 // and never touched.
@@ -15,6 +19,8 @@ import { DANSUGC_URL, escapeHtml, jsonForScript, REPO_URL, renderHtml, safeImg, 
 import { channelLabel } from "../src/report/markdown.js";
 
 export const BASE_URL = (process.env.REM_SITE_URL ?? "https://dansugc.github.io/reverse-engineer-marketing").replace(/\/+$/, "");
+/** Where each teardown is canonically published: `${CANONICAL_BASE}/<domain>`. */
+export const CANONICAL_BASE = (process.env.REM_CANONICAL_URL ?? "https://dansugc.com/teardowns").replace(/\/+$/, "");
 const EXAMPLES = "examples";
 const OUT = "site";
 const SITE_UTM = DANSUGC_URL.replace("utm_medium=html_export", "utm_medium=site");
@@ -26,7 +32,10 @@ interface Teardown {
   markdown?: string;
   title: string;
   description: string;
+  /** The GitHub Pages copy. */
   url: string;
+  /** The canonical copy on dansugc.com. */
+  canonical: string;
   month: string;
 }
 
@@ -54,6 +63,7 @@ function load(): Teardown[] {
         title: `How ${bundle.brand} does marketing: ads, SEO, social (${month})`,
         description: summarize(bundle, markdown, 160),
         url: `${BASE_URL}/teardowns/${slug}/`,
+        canonical: `${CANONICAL_BASE}/${slug}`,
       };
     })
     .sort((a, b) => a.domain.localeCompare(b.domain));
@@ -68,8 +78,8 @@ function teardownPage(t: Teardown): string {
     description: t.description,
     datePublished: t.bundle.generatedAt,
     dateModified: t.bundle.generatedAt,
-    mainEntityOfPage: t.url,
-    url: t.url,
+    mainEntityOfPage: t.canonical,
+    url: t.canonical,
     ...(logo ? { image: logo } : {}),
     about: { "@type": "Organization", name: t.bundle.brand, ...(t.bundle.target?.url ? { url: t.bundle.target.url } : {}) },
     author: { "@type": "Organization", name: "REM (Reverse Engineer Marketing)", url: REPO_URL },
@@ -79,9 +89,14 @@ function teardownPage(t: Teardown): string {
     markdown: t.markdown,
     title: t.title,
     description: t.description,
-    canonical: t.url,
+    canonical: t.canonical,
     jsonLd,
     nav: { href: "../../", label: "All teardowns" },
+    notice: {
+      text: "This teardown now lives on dansugc.com, with its evidence and FAQ.",
+      href: t.canonical,
+      label: "Read it on dansugc.com",
+    },
     cta: {
       title: "Run this teardown on any company",
       body: "REM is free and open source. One command pulls ads, SEO, social, founders and funnel from public sources: npx reverse-engineer-marketing <url>",
@@ -142,7 +157,7 @@ function indexPage(list: Teardown[]): string {
     .map(t => {
       const logo = safeImg(t.bundle.identity?.logo);
       const top = engines(t.bundle.scorecard).slice(0, 3);
-      return `<a class="card" href="teardowns/${escapeHtml(t.slug)}/"><div class="brand">${
+      return `<a class="card" href="${escapeHtml(t.canonical)}"><div class="brand">${
         logo ? `<img src="${escapeHtml(logo)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">` : `<span class="ini">${escapeHtml(t.bundle.brand.slice(0, 2).toUpperCase())}</span>`
       }<div><h3>How does ${escapeHtml(t.bundle.brand)} market itself?</h3><small>${escapeHtml(t.domain)} · ${escapeHtml(t.month)}</small></div></div><p>${escapeHtml(t.description)}</p>${
         top.length ? `<div class="tags">${top.map(c => `<span>${escapeHtml(channelLabel(c.channel))}</span>`).join("")}</div>` : ""
@@ -179,7 +194,7 @@ function indexPage(list: Teardown[]): string {
 <p class="note">Works without API keys for website, pixels, SEO, AI-crawler stance, Wayback history and app stores. A Scrape Creators key adds ad libraries, social stats and founders (about 25 to 50 credits per company).</p>
 
 <h2>Teardowns</h2>
-<p class="note" style="margin-bottom:14px">Real REM runs, published as-is with their evidence. Each page shows the channel scorecard, the written playbook and every source.</p>
+<p class="note" style="margin-bottom:14px">Real REM runs, published as-is with their evidence on <a href="${escapeHtml(CANONICAL_BASE)}">dansugc.com/teardowns</a>. Each page shows the written playbook, the channel scorecard and every source.</p>
 ${list.length ? `<div class="grid">${cards}</div>` : `<p class="note">No teardowns yet.</p>`}
 
 <h2>A competitor marketing analysis tool that shows its work</h2>
@@ -213,8 +228,8 @@ function sitemap(list: Teardown[]): string {
   const latest = list.map(t => t.bundle.generatedAt).sort().at(-1);
   const urls = [
     { loc: `${BASE_URL}/`, lastmod: latest?.slice(0, 10) },
-    ...list.map(t => ({ loc: t.url, lastmod: t.bundle.generatedAt.slice(0, 10) })),
   ];
+  // Teardown pages are canonical on dansugc.com (and listed in its sitemap), so they're left out here.
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${escapeHtml(u.loc)}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ""}</url>`).join("\n")}
@@ -231,7 +246,7 @@ Install: \`npx reverse-engineer-marketing <url>\` (Node 22+). Source: ${REPO_URL
 
 ## Teardowns
 
-${list.map(t => `- [${t.title}](${t.url}): ${t.description}`).join("\n")}
+${list.map(t => `- [${t.title}](${t.canonical}): ${t.description}`).join("\n")}
 
 ## Docs
 
@@ -255,7 +270,7 @@ function main(): void {
   writeFileSync(join(OUT, "llms.txt"), llms(list));
   writeFileSync(join(OUT, ".nojekyll"), "");
   console.log(`Built ${list.length} teardown${list.length === 1 ? "" : "s"} into ${OUT}/ for ${BASE_URL}`);
-  for (const t of list) console.log(`  ${t.url}`);
+  for (const t of list) console.log(`  ${t.url} (canonical: ${t.canonical})`);
 }
 
 main();
