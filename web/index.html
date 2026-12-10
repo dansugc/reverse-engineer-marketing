@@ -119,7 +119,10 @@ h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.04; letter-spacing: -1.6p
 .examples button:hover { color: var(--text); border-color: var(--faint); }
 
 .label { font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--faint); font-weight: 600; margin: 0 0 10px; }
-.engines { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 28px; }
+.engines { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.geo-opt { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 28px; color: var(--muted); font-size: 13.5px; cursor: pointer; }
+.geo-opt input { margin-top: 3px; accent-color: currentColor; }
+.geo-opt[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .engine {
   text-align: left; padding: 12px 14px; border-radius: 12px; cursor: pointer;
   background: var(--surface); border: 1px solid var(--border);
@@ -430,6 +433,7 @@ dialog p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
 
   <p class="label">Who writes the report</p>
   <div class="engines" id="engines" role="radiogroup"></div>
+  <label class="geo-opt" id="geoOpt"><input type="checkbox" id="geoCheck"><span>Also ask this engine 4 buyer questions ("best apps for …") and check whether it names the company: a quick AI-search visibility check.</span></label>
 
   <div class="banner" id="keyBanner" hidden>
     <span>Without a Scrape Creators key you still get website, pixels, SEO, history and app data. Add one to unlock ad libraries, social stats and founders.</span>
@@ -594,6 +598,7 @@ function renderEngines() {
       <strong>${e.available ? '<span class="dot on"></span>' : '<span class="dot"></span>'}${esc(e.label)}</strong>
       <span>${esc(e.detail)}</span>
     </button>`).join("");
+  syncGeo();
 }
 
 $("#engines").addEventListener("click", e => {
@@ -602,7 +607,18 @@ $("#engines").addEventListener("click", e => {
   engine = b.dataset.engine;
   store("rem.engine", engine);
   document.querySelectorAll("[data-engine]").forEach(x => x.setAttribute("aria-checked", String(x === b)));
+  syncGeo();
 });
+
+// The GEO check needs an engine that can answer questions; "Evidence only" can't.
+function syncGeo() {
+  const off = engine === "none";
+  $("#geoCheck").disabled = off;
+  $("#geoOpt").setAttribute("aria-disabled", String(off));
+  $("#geoCheck").checked = !off && load("rem.geo") === "1";
+}
+function geoWanted() { return engine !== "none" && $("#geoCheck").checked; }
+$("#geoCheck").addEventListener("change", e => store("rem.geo", e.target.checked ? "1" : "0"));
 
 async function renderRecent() {
   const runs = await api("/api/runs").catch(() => []);
@@ -624,7 +640,7 @@ $("#form").addEventListener("submit", async e => {
   if (!url) return $("#url").focus();
   $("#go").disabled = true;
   try {
-    const { jobId } = await api("/api/runs", { method: "POST", body: JSON.stringify({ url, engine }) });
+    const { jobId } = await api("/api/runs", { method: "POST", body: JSON.stringify({ url, engine, geoCheck: geoWanted() }) });
     location.hash = `#/job/${jobId}`;
   } catch (err) { toast(err.message); }
   finally { $("#go").disabled = false; }
@@ -973,7 +989,7 @@ async function openRun(runId) {
 }
 
 async function rerun(url) {
-  const { jobId } = await api("/api/runs", { method: "POST", body: JSON.stringify({ url, engine }) });
+  const { jobId } = await api("/api/runs", { method: "POST", body: JSON.stringify({ url, engine, geoCheck: geoWanted() }) });
   location.hash = `#/job/${jobId}`;
 }
 
@@ -1006,7 +1022,7 @@ function seoItems(b) {
   const take = prefix => { const i = seo.findIndex(e => String(e.title || "").startsWith(prefix)); return i < 0 ? null : seo.splice(i, 1)[0]; };
   return {
     templates: take("SEO page templates"), keywords: take("SEO keyword map"), rankings: take("SEO rankings"), timeline: take("SEO timeline"),
-    subdomains: take("SEO subdomains"), sitemap: take("Sitemap"), ai: take("AI-search stance"), serp: take("Top Google results"), rest: seo,
+    subdomains: take("SEO subdomains"), sitemap: take("Sitemap"), ai: take("AI-search stance"), geo: take("GEO answer check"), serp: take("Top Google results"), rest: seo,
   };
 }
 
@@ -1137,6 +1153,14 @@ function renderSeo() {
     const label = v => v === "blocked" ? '<span class="mini bad">blocked</span>' : v === "allowed" ? '<span class="mini ok">allowed</span>' : v === "partial" ? '<span class="mini warn">partial</span>' : `<span class="mini">${v === "unspecified" ? "not set" : esc(v)}</span>`;
     parts.push(block("AI crawlers", x.ai, `<div class="callout" style="margin-bottom:10px"><span class="ic">${llms ? "✓" : "–"}</span><div><b>${llms ? "llms.txt present" : "No llms.txt"}</b><p>${llmsUrl ? `<a href="${esc(safeUrl(llmsUrl))}" target="_blank" rel="noreferrer">${esc(llmsUrl)}</a>` : llms ? "Found at the site root." : "Nothing at /llms.txt when checked."}</p></div></div>
       ${bots.length ? `<div class="bots">${bots.map(([k, v]) => `<div class="bot"><span class="mono" style="font-size:12px">${esc(k)}</span>${label(v)}</div>`).join("")}</div>` : ""}`, "robots.txt rules per AI bot"));
+  }
+
+  // GEO answer check: did an assistant name them?
+  const geoQs = arr(x.geo?.data?.questions);
+  if (geoQs.length) {
+    const g = x.geo.data;
+    parts.push(block("AI answers", x.geo, `<div class="tablewrap"><table class="tbl"><thead><tr><th>Buyer question</th><th>Named?</th><th>Answer</th></tr></thead><tbody>${geoQs.map(q => `<tr><td>${esc(q?.q)}</td><td>${q?.error ? '<span class="mini warn">error</span>' : q?.cited ? '<span class="mini ok">yes</span>' : '<span class="mini bad">no</span>'}</td><td style="color:var(--muted);font-size:12.5px">${esc(q?.error || q?.excerpt || "")}${arr(q?.competitorsMentioned).length ? `<div style="margin-top:4px">${arr(q.competitorsMentioned).map(d => `<span class="comp">${esc(d)}</span>`).join("")}</div>` : ""}</td></tr>`).join("")}</tbody></table></div>
+      ${g?.note ? `<p style="color:var(--faint);font-size:12px;margin:8px 0 0">${esc(g.note)}</p>` : ""}`, `${esc(String(g?.engine ?? ""))} named them in ${num(g?.cited) ?? 0} of ${num(g?.asked) ?? geoQs.length}`));
   }
 
   // Top Google results

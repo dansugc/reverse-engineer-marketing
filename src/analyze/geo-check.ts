@@ -112,7 +112,8 @@ export async function runGeoCheck(bundle: Bundle, ask: (q: string) => Promise<st
     let answer = "";
     let error: string | undefined;
     try {
-      answer = String((await ask(q)) ?? "");
+      // Plain text for matching and the excerpt: drop Markdown emphasis and code marks.
+      answer = String((await ask(q)) ?? "").replace(/\*\*|__|`/g, "");
     } catch (err) {
       error = clip(err instanceof Error ? err.message : String(err), 160);
     }

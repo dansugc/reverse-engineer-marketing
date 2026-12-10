@@ -3,7 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { readConfig, writeConfig } from "../config.js";
-import { detectEngines, ENGINE_IDS, writeReport, type EngineId } from "../engines.js";
+import { askEngine, detectEngines, ENGINE_IDS, writeReport, type EngineId } from "../engines.js";
 import { AREAS, reverseEngineer, VERSION, type Area, type EvidenceBundle } from "../index.js";
 import { diffRuns } from "../report/diff.js";
 import { CSP as HTML_CSP, htmlFileName, renderHtml } from "../report/html.js";
@@ -53,7 +53,7 @@ function bundleView(b: EvidenceBundle) {
   };
 }
 
-async function startJob(body: { url: string; engine: EngineId; model?: string; only?: Area[]; handles?: Record<string, string> }): Promise<Job> {
+async function startJob(body: { url: string; engine: EngineId; model?: string; only?: Area[]; handles?: Record<string, string>; geoCheck?: boolean }): Promise<Job> {
   const job: Job = { id: randomUUID().slice(0, 8), events: [], listeners: new Set(), done: false, abort: new AbortController() };
   jobs.set(job.id, job);
   void (async () => {
@@ -64,6 +64,7 @@ async function startJob(body: { url: string; engine: EngineId; model?: string; o
         handles: body.handles,
         log: msg => emit(job, { type: "log", msg }),
         onStage: (stage, state, detail) => emit(job, { type: "stage", stage, state, detail }),
+        geoCheck: body.geoCheck === true && body.engine !== "none" ? { engine: body.engine, ask: q => askEngine(body.engine, q, { model: body.model || undefined, signal: job.abort.signal }) } : undefined,
       });
       const { id } = await saveRun(bundle);
       job.runId = id;
