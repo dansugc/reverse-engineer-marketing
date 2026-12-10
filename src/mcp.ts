@@ -7,7 +7,7 @@ import { AREAS, reverseEngineer, VERSION, type EvidenceBundle } from "./index.js
 import { renderMarkdown, scorecardTable } from "./report/markdown.js";
 import { validateReport } from "./report/validate.js";
 import { loadRun as loadSavedRun, saveRun } from "./runs.js";
-import { fence, injectionWarning, scanInjection } from "./untrusted.js";
+import { aiTextNotice, fence, scanAiText } from "./untrusted.js";
 
 async function loadRun(id: string): Promise<EvidenceBundle> {
   try {
@@ -19,7 +19,7 @@ async function loadRun(id: string): Promise<EvidenceBundle> {
 
 const text = (t: string) => ({ content: [{ type: "text" as const, text: t }] });
 /** Tool results that carry collected text: fenced as data, with a warning if something in the run looks like an injection attempt. */
-const collected = (t: string, bundle?: EvidenceBundle) => text([bundle ? injectionWarning(scanInjection(bundle)) : "", fence(t)].filter(Boolean).join("\n\n"));
+const collected = (t: string, bundle?: EvidenceBundle) => text([bundle ? aiTextNotice(scanAiText(bundle)) : "", fence(t)].filter(Boolean).join("\n\n"));
 
 export function createServer(): McpServer {
   const server = new McpServer({ name: "reverse-engineer-marketing", version: VERSION });
@@ -45,7 +45,7 @@ export function createServer(): McpServer {
           `# Evidence collected (run_id: ${id})`,
           `${bundle.evidence.length} evidence items · ${(bundle.content ?? []).length} posts/videos/ads (get_content) · ${bundle.unknowns.length} unknowns · ${bundle.credits.scrapecreators ?? 0} Scrape Creators credits · harness v${bundle.harness.version} (${bundle.harness.sha}) · full bundle: ${path}`,
           "",
-          injectionWarning(scanInjection(bundle)),
+          aiTextNotice(scanAiText(bundle)),
           fence(
             [
               `Company: ${bundle.brand}`,

@@ -1,7 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { loadHarness, systemPrompt } from "../harness.js";
 import type { EvidenceBundle } from "../index.js";
-import { fence, injectionWarning, scanInjection } from "../untrusted.js";
+import { aiTextNotice, fence, scanAiText } from "../untrusted.js";
 
 export const DEFAULT_MODEL = "claude-opus-5";
 
@@ -61,7 +61,7 @@ export function userPrompt(bundle: EvidenceBundle): string {
     `Reverse engineer the marketing of ${bundle.target.domain ?? bundle.target.input}.`,
     `Today is ${bundle.generatedAt.slice(0, 10)}.`,
     "Here is the evidence bundle. Write the report in the required format, citing evidence ids for every fact.",
-    injectionWarning(scanInjection(bundle)),
+    aiTextNotice(scanAiText(bundle)),
     fence(["```json", JSON.stringify(compact, null, 1), "```"].join("\n")),
   ]
     .filter(Boolean)

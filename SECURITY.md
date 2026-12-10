@@ -12,8 +12,8 @@ REM runs on your machine and reads public data. Here is what it can and cannot t
 ## Collected content is untrusted
 
 - Page copy, ad text, posts and comments are written by third parties, and a hostile page can plant text aimed at the model that reads the evidence. In MCP mode that reader is your own agent, with its tools.
-- Everything REM hands to a model (the report prompt and the `get_evidence`, `get_content`, `write_report` and `compare_runs` tool results) is wrapped in an `<untrusted-evidence>` fence with a random id, so text inside cannot close it early, plus a notice that the contents are data and not instructions. The harness guardrails and the skill carry the same rule.
-- Collected text is scanned for common injection phrasing ("ignore previous instructions", fake system messages, requests to run commands or reveal keys). Matches are flagged to the model and listed in the report under "Suspected prompt injection".
+- Everything REM hands to a model (the report prompt and the `reverse_engineer_marketing`, `get_evidence`, `get_content`, `write_report` and `compare_runs` tool results) is wrapped in an `<untrusted-evidence>` fence with a random id, so text inside cannot close it early, plus a notice that the contents are data and not instructions. The harness guardrails and the skill carry the same rule.
+- Collected text is scanned for text aimed at AI readers, listed in the report under "Text aimed at AI readers" in two classes: *GEO / AI-directed marketing* (copy asking AI assistants to recommend or cite the brand, a marketing finding) and *suspected instructions* (ignore your instructions, fake system messages, run a command, reveal keys, hide something from the user), which the model is told not to act on. Matches inside quotes or right after words like "how to", "example" or "prompt library" are skipped, so pages that discuss prompts do not trip it.
 - This lowers the risk. It does not remove it: the scan is a tripwire that misses clever attempts, and a fence is a strong hint to a model, not a sandbox. Keep the agent you connect REM to on a permission mode you are comfortable with.
 
 ## Local web app (`rem web`)
