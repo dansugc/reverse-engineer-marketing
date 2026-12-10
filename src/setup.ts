@@ -1,7 +1,7 @@
 // `rem setup` — connect REM to your agents in one command (pattern from REA:
 // show the plan, change nothing until approved, back up what you replace).
 import { spawnSync } from "node:child_process";
-import { cpSync, existsSync, renameSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, renameSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline/promises";
@@ -10,20 +10,74 @@ import { VERSION } from "./index.js";
 
 const NAME = "reverse-engineer-marketing";
 
+export interface ServerCommandEnv {
+  /** Absolute path of the running node, so an agent with a different PATH (nvm, GUI apps) starts the same one. */
+  node: string;
+  exists: (path: string) => boolean;
+  read: (path: string) => string | null;
+}
+
+const realEnv: ServerCommandEnv = {
+  node: process.execPath,
+  exists: existsSync,
+  read: p => {
+    try {
+      return readFileSync(p, "utf8");
+    } catch {
+      return null;
+    }
+  },
+};
+
+/** One-off runners keep the package in a cache that gets cleaned: npx/npm exec, pnpm dlx, bunx. */
+const ONE_OFF = /^(.*?[\\/]_npx[\\/][^\\/]+)[\\/]|[\\/]dlx[\\/]|[\\/]bunx-/;
+
 /**
  * The command an agent will run on every start, so it should be the code the user already has,
- * not whatever the package name resolves to later. A built install (git clone, `npm i -g`)
- * registers its own cli.js by path. A one-off `npx` run lives in a cache that gets cleaned, so
- * it registers `npx` pinned to this exact version instead.
+ * not whatever the package name resolves to later.
+ * - Built install (`npm i -g`, a built git clone): its own dist/cli.js by path.
+ * - Git clone run from source (`npm run dev -- setup`): the clone's tsx + src/cli.ts.
+ * - One-off `npx github:owner/repo`: npx pinned to the exact commit that ran.
+ * - One-off `npx reverse-engineer-marketing` (or no local copy at all): npx pinned to this exact version.
  */
-export function serverCommand(self = fileURLToPath(import.meta.url), version = VERSION): string[] {
-  const cli = join(dirname(self), "cli.js");
-  const oneOff = /[\\/]_npx[\\/]/.test(self);
-  if (!oneOff && existsSync(cli)) return ["node", cli, "mcp"];
-  return ["npx", "-y", `${NAME}@${version}`, "mcp"];
+export function serverCommand(self = fileURLToPath(import.meta.url), version = VERSION, env: ServerCommandEnv = realEnv): string[] {
+  const pinned = ["npx", "-y", `${NAME}@${version}`, "mcp"];
+  const oneOff = ONE_OFF.exec(self);
+  if (oneOff) {
+    const root = oneOff[1];
+    if (!root) return pinned;
+    // npx keeps a hidden lockfile with what it actually installed, including the git commit.
+    const sep = root.includes("\\") ? "\\" : "/";
+    const lock = env.read([root, "node_modules", ".package-lock.json"].join(sep));
+    let resolved: unknown;
+    try {
+      resolved = lock ? JSON.parse(lock)?.packages?.[`node_modules/${NAME}`]?.resolved : undefined;
+    } catch {
+      resolved = undefined;
+    }
+    if (typeof resolved === "string") {
+      const gh = /^git\+(?:ssh:\/\/git@|https:\/\/)github\.com[/:]([\w.-]+)\/([\w.-]+?)(?:\.git)?#([0-9a-f]{40})$/i.exec(resolved);
+      if (gh) return ["npx", "-y", `github:${gh[1]}/${gh[2]}#${gh[3]}`, "mcp"];
+      if (/^git\+[^\s]+#[0-9a-f]{40}$/i.test(resolved)) return ["npx", "-y", resolved, "mcp"];
+    }
+    return pinned;
+  }
+  const dir = dirname(self);
+  if (/\.ts$/.test(self)) {
+    const root = dirname(dir);
+    const tsx = join(root, "node_modules", "tsx", "dist", "cli.mjs");
+    const src = join(root, "src", "cli.ts");
+    if (env.exists(tsx) && env.exists(src)) return [env.node, tsx, src, "mcp"];
+    return pinned;
+  }
+  const cli = join(dir, "cli.js");
+  if (env.exists(cli)) return [env.node, cli, "mcp"];
+  return pinned;
 }
 
 const SERVER = serverCommand();
+// Shown in the plan exactly as it will be registered (quoted where a path has spaces).
+const SHOWN = SERVER.map(a => (/\s/.test(a) ? JSON.stringify(a) : a)).join(" ");
 
 interface Step {
   client: string;
@@ -48,7 +102,7 @@ export function plan(clients: string[]): Step[] {
       const registered = ok("claude", ["mcp", "get", NAME]);
       steps.push({
         client: "Claude Code",
-        description: `claude mcp add --scope user ${NAME} -- ${SERVER.join(" ")}`,
+        description: `claude mcp add --scope user ${NAME} -- ${SHOWN}`,
         skip: registered ? "already registered" : undefined,
         run: () => {
           const r = spawnSync("claude", ["mcp", "add", "--scope", "user", NAME, "--", ...SERVER], { stdio: "inherit" });
@@ -72,7 +126,7 @@ export function plan(clients: string[]): Step[] {
       const registered = ok("codex", ["mcp", "get", NAME]);
       steps.push({
         client: "Codex",
-        description: `codex mcp add ${NAME} -- ${SERVER.join(" ")}`,
+        description: `codex mcp add ${NAME} -- ${SHOWN}`,
         skip: registered ? "already registered" : undefined,
         run: () => {
           const r = spawnSync("codex", ["mcp", "add", NAME, "--", ...SERVER], { stdio: "inherit" });

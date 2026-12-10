@@ -19,12 +19,17 @@ REM runs on your machine and reads public data. Here is what it can and cannot t
 
 ## Fetching
 
-- Server-side fetches only go to public `http(s)` hosts. Loopback, private, link-local and `.local` addresses are blocked, and redirects are followed by hand so every hop is checked. Hostnames are resolved before each hop and refused if any answer is a private address. (This is a pre-flight check, not DNS pinning: a name that changes its answer between the check and the connection can still get through.)
+- Server-side fetches only go to public `http(s)` hosts. Loopback, private, CGNAT, link-local, unique-local, multicast and `.local` addresses are blocked in every spelling (including IPv4-mapped and IPv4-compatible IPv6, and NAT64/6to4 addresses that wrap a private IPv4), and redirects are followed by hand so every hop is checked. Hostnames are resolved before each hop and refused if any answer is a private address. (This is a pre-flight check, not DNS pinning: a name that changes its answer between the check and the connection can still get through.)
 - Same-site key pages only; sitemaps are size-limited; requests time out.
 
 ## Agent setup (`rem setup`)
 
-- The MCP command it registers is run by your agent on every start, so it points at code you already have: a built install (git clone or `npm i -g`) registers its own `cli.js` by path. A one-off `npx` run registers `npx` pinned to the exact version you ran, never a floating "latest".
+- The MCP command it registers is run by your agent on every start, so it points at code you already have, and the plan prints it in full before anything changes:
+  - a built install (`npm i -g`, or a git clone after `npm run build`) registers its own `dist/cli.js` by path, with the absolute path of the `node` that ran setup;
+  - a git clone run from source (`npm run dev -- setup`) registers the clone's `tsx` and `src/cli.ts`;
+  - a one-off `npx reverse-engineer-marketing setup` registers `npx -y reverse-engineer-marketing@<that exact version>`, never a floating "latest";
+  - a one-off `npx github:owner/repo setup` registers `npx -y github:owner/repo#<that exact commit>`.
+- To pick up a new release, run `rem setup` again after upgrading.
 
 ## Reporting a vulnerability
 
