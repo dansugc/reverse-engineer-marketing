@@ -8,3 +8,7 @@ rem-reports/
 
 # promo video project (rendered mp4 is copied to docs/)
 promo/
+
+# Claude Code agent worktrees and local settings
+.claude/worktrees/
+.claude/settings.local.json
