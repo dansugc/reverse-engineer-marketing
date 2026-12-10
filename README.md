@@ -52,14 +52,18 @@ That works with **no API keys**: website, tracking pixels (including pixels hidd
 
 ```bash
 export SCRAPECREATORS_API_KEY=...   # ad libraries, social stats, founders, Reddit (~25–50 credits per run)
-export ANTHROPIC_API_KEY=...        # the written strategy report from the CLI (or use the web app / MCP with your plan)
+export ANTHROPIC_API_KEY=...        # the written strategy report from the CLI
 npx reverse-engineer-marketing calai.app
+
+# no API key? write it with your Claude Code or Codex subscription instead
+npx reverse-engineer-marketing calai.app --engine claude-code
 ```
 
 Output goes to `./rem-reports/<domain>-<date>/`: `report.md`, `report.html` (shareable, self-contained) and `evidence.json` (the raw evidence bundle). App Store and Google Play links work too: `rem https://apps.apple.com/us/app/…/id123`.
 
 ```
-rem <url> [--no-ai] [--json] [--only paid,social,seo] [--handle tiktok=name] [--out dir]
+rem <url> [--engine claude-code|codex|anthropic-api|openai-compatible] [--geo-check]
+          [--no-ai] [--json] [--only paid,social,seo] [--handle tiktok=name] [--out dir]
 rem web                    # local web app (Claude Code / Codex subscription)
 rem demo                   # recorded Cal AI teardown in the web app, no keys
 rem diff <domain>          # what changed since the last run
@@ -92,7 +96,7 @@ The rail shows the brand logo, the founders (photo, role, LinkedIn/X audience, c
 | OpenAI-compatible | `REM_OPENAI_BASE_URL`, `REM_OPENAI_API_KEY`, `REM_OPENAI_MODEL` (OpenRouter, local Ollama, any `/v1/chat/completions` server) | per token at your provider, free locally |
 | Evidence only | no AI | free |
 
-Subscription engines run the CLI you're already logged into. REM strips `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` from their environment so your plan is used, not an API key, and runs them in a scratch folder with your MCP servers and hooks disabled. The server listens on `127.0.0.1` only and rejects other hosts and origins. Your Scrape Creators key (top-right pill) is saved to `~/.config/reverse-engineer-marketing/config.json` (mode 600).
+Subscription engines run the CLI you're already logged into. REM strips every API key it knows about (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `OPENAI_API_KEY`, `REM_OPENAI_API_KEY`, `SCRAPECREATORS_API_KEY`) from their environment so your plan is used, not an API key, and runs them in a scratch folder with your MCP servers and hooks disabled. The server listens on `127.0.0.1` only and rejects other hosts and origins. Your Scrape Creators key (top-right pill) is saved to `~/.config/reverse-engineer-marketing/config.json` (mode 600).
 
 ## What it finds
 
@@ -122,10 +126,12 @@ The SEO tab (and the `seo` evidence your agent gets over MCP) answers "how does 
 - **Page templates**: each programmatic family (`/integrations/{app}/{app}`, `/compare/{a}-vs-{b}`, `/templates/{slug}`) with its page count, title and H1 pattern, average words, schema types, internal links per page, whether it's indexable, and sampled pages with publish/update dates.
 - **Freshness**: sitemap lastmod vs the dates on the pages themselves, with a warning when sitemap dates look reset on every deploy.
 - **Keyword map**: the modifiers their URLs target (`integration`, `template`, `vs`, `alternative`, `how to`…) with counts and examples, plus head terms.
-- **Rankings**: spot checks of the queries those templates target: their rank (or "not in top N") and which competitor domains rank around them.
-- **Growth timeline**: URLs per family over time from archived sitemaps, drawn as a small chart per family, with when each family first appeared.
-- **Subdomains**: help centers, communities and locale hosts that show up in search.
+- **Rankings**: up to 6 head terms those templates target, checked on Google: their rank (or "not in top N") and which competitor domains rank around them. Needs a Scrape Creators key (~1 credit per query); without one, each query is listed as an unknown with a link to check by hand.
+- **Growth timeline**: when each family first appeared in the Wayback Machine and how many of its URLs were archived per year, drawn as a small chart per family.
+- **Subdomains**: blog, docs, help, community and learn hosts with their own sitemaps, and how many URLs each has.
+- **Authority**: the domain's [Tranco](https://tranco-list.eu) rank over the last weeks (free, no key).
 - **AI crawlers**: llms.txt and the robots.txt rule for each AI bot (GPTBot, ClaudeBot, PerplexityBot, Google-Extended…).
+- **AI answers (optional)**: `--geo-check` (or the checkbox in the web app) asks your report engine 4 buyer questions ("What are the best calorie tracking apps?") and records whether it names the company and which competitors it names instead. One model, no web search: a proxy for AI-assistant visibility, not a measurement.
 
 Older runs that only have the sitemap summary still render (sections, URL patterns, cadence); re-run the company for the rest.
 
@@ -153,7 +159,7 @@ You get the deltas: Meta ads in the library and live now, ads launched, Apple Se
 
 REM is an MCP server, so Claude Code, Codex, Cursor, or any MCP client can run it. With MCP you don't need an Anthropic key: your agent writes the report itself.
 
-One command, with a plan you approve first (it backs up anything it replaces):
+One command, with a plan you approve first (it backs up anything it replaces). It registers the exact version you ran, so re-run it after upgrading:
 
 ```bash
 npx reverse-engineer-marketing setup        # detects Claude Code / Codex, shows the plan, asks
