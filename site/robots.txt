@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dansugc.github.io/reverse-engineer-marketing/sitemap.xml

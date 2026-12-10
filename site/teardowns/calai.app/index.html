@@ -1,0 +1,1252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'sha256-8t+VH6UR8eHmZaWdvzr8hW+NtH9AnfSMwPdQTF1S15U='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How Cal AI does marketing: ads, SEO, social (October 2026)</title>
+<meta name="description" content="An always-on Meta video machine (692 active ads, all video, almost all linking straight to the App Store) sells a 3-day free trial behind a photo-to-calories…">
+<link rel="canonical" href="https://dansugc.github.io/reverse-engineer-marketing/teardowns/calai.app/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Cal AI does marketing: ads, SEO, social (October 2026)">
+<meta property="og:description" content="An always-on Meta video machine (692 active ads, all video, almost all linking straight to the App Store) sells a 3-day free trial behind a photo-to-calories…">
+<meta property="og:url" content="https://dansugc.github.io/reverse-engineer-marketing/teardowns/calai.app/">
+<meta property="og:image" content="https://media.licdn.com/dms/image/v2/D560BAQHEQeB7troyag/company-logo_200_200/company-logo_200_200/0/1720641863077/cal_ai_app_logo?e=2147483647&amp;v=beta&amp;t=QCEJ0gcadrdMzR0YAwl1GyaF93bdJN-jBRSn6bCt0wg">
+<meta property="og:site_name" content="REM: Reverse Engineer Marketing">
+<meta property="article:published_time" content="2026-10-18T14:28:50.309Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Cal AI does marketing: ads, SEO, social (October 2026)">
+<meta name="twitter:description" content="An always-on Meta video machine (692 active ads, all video, almost all linking straight to the App Store) sells a 3-day free trial behind a photo-to-calories…">
+<meta name="twitter:image" content="https://media.licdn.com/dms/image/v2/D560BAQHEQeB7troyag/company-logo_200_200/company-logo_200_200/0/1720641863077/cal_ai_app_logo?e=2147483647&amp;v=beta&amp;t=QCEJ0gcadrdMzR0YAwl1GyaF93bdJN-jBRSn6bCt0wg">
+<meta name="generator" content="reverse-engineer-marketing 0.1.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Cal AI does marketing: ads, SEO, social (October 2026)","description":"An always-on Meta video machine (692 active ads, all video, almost all linking straight to the App Store) sells a 3-day free trial behind a photo-to-calories…","datePublished":"2026-10-18T14:28:50.309Z","dateModified":"2026-10-18T14:28:50.309Z","mainEntityOfPage":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/calai.app/","url":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/calai.app/","image":"https://media.licdn.com/dms/image/v2/D560BAQHEQeB7troyag/company-logo_200_200/company-logo_200_200/0/1720641863077/cal_ai_app_logo?e=2147483647\u0026v=beta\u0026t=QCEJ0gcadrdMzR0YAwl1GyaF93bdJN-jBRSn6bCt0wg","about":{"@type":"Organization","name":"Cal AI","url":"https://calai.app"},"author":{"@type":"Organization","name":"REM (Reverse Engineer Marketing)","url":"https://github.com/dansugc/reverse-engineer-marketing"},"publisher":{"@type":"Organization","name":"DansUGC","url":"https://dansugc.com"}}</script>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--surface-2:#f1f1ee;--border:#e4e4df;--text:#171717;--muted:#6b6b66;--faint:#9a9a94;--accent:#ff4f00;--accent-soft:#fff0e8;--ok:#15803d;--warn:#b45309;--radius:14px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0c;--surface:#161615;--surface-2:#1d1d1b;--border:#2a2a27;--text:#ededea;--muted:#a3a39d;--faint:#6f6f69;--accent:#ff6a24;--accent-soft:#2a1608;--ok:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+.nav{font-size:14px;margin-bottom:18px;display:inline-block}
+header.hero{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.logo,.logo-fallback{width:56px;height:56px;border-radius:14px;flex:none;object-fit:contain;background:var(--surface-2);border:1px solid var(--border)}
+.logo-fallback{display:grid;place-items:center;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.logo-fallback[hidden],.logo[hidden]{display:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.summary{font-size:18px;color:color-mix(in srgb,var(--text) 85%,var(--muted));margin:18px 0 22px;max-width:760px;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.stats span{font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 11px}
+.stats b{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3.5vw,36px);margin:0 0 18px}
+.card>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:22px;letter-spacing:-.5px;margin:36px 0 12px;padding-top:20px;border-top:1px solid var(--border)}
+h3{font-size:17px;margin:26px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+.report>:first-child{margin-top:0;padding-top:0;border-top:0}
+.report p,.report li{color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+ul,ol{padding-left:22px}li{margin:5px 0}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+pre{background:var(--surface-2);padding:14px;border-radius:10px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.table{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.muted{color:var(--muted);font-size:14px}
+.status{font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-active{color:var(--ok)}.s-likely{color:var(--accent)}.s-dormant{color:var(--warn)}.s-none,.s-unknown{color:var(--faint)}
+.bars{display:inline-flex;gap:3px}.bars i{width:14px;height:6px;border-radius:3px;background:var(--border)}.bars i.on{background:var(--accent)}
+.cites{white-space:nowrap}
+.cite{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:600 11.5px/18px ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:1px;text-decoration:none}
+.cite:hover{text-decoration:none;filter:brightness(.95)}.cite[aria-expanded=true]{background:var(--accent);color:#fff}
+.cite:focus-visible,.ev summary:focus-visible,.ev-close:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ev-inline{margin:10px 0 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:var(--bg);padding:12px 14px}
+.ev-head{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:6px}
+.ev-close{margin-left:auto;flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.ev-inline pre{max-height:320px}
+.ev-meta{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+details.ev{border-top:1px solid var(--border)}
+details.ev summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;font-size:14px;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"▸";color:var(--faint);width:10px;flex:none}
+details.ev[open] summary::before{content:"▾"}
+details.ev .ev-body{padding:0 0 14px 20px}
+details.ev:target{background:var(--accent-soft);border-radius:8px}
+.eid{font:600 12px/22px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);flex:none;min-width:34px}
+.et{min-width:0}
+.unknowns li{margin:8px 0}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.post{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);background:var(--bg);padding:0 0 12px}
+.post:hover{text-decoration:none;border-color:var(--faint)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface-2)}
+.post>span,.post>b{padding:0 12px}.post .pl{font-size:12px;color:var(--muted);padding-top:10px}.post b{font-size:14px;line-height:1.35}
+.post .tx{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.post .st{font-size:12px;color:var(--faint)}
+.cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));margin:0 0 18px}
+.cta b{display:block}.cta span{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{text-decoration:none;opacity:.9}
+footer{margin-top:28px;color:var(--muted);font-size:13.5px;text-align:center}
+footer p{margin:4px 0}
+@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}
+.scorecard thead{display:none}.scorecard,.scorecard tbody{display:block}.scorecard tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.scorecard td{border:0;padding:0}.scorecard td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:14px}.scorecard td:nth-child(5){grid-column:1/-1}}
+@media print{
+:root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f2;--border:#ddd;--text:#111;--muted:#555;--faint:#777;--accent:#c2410c;--accent-soft:#fff3ec}
+body{font-size:12pt}.wrap{max-width:none;padding:0}.card{border:0;padding:0;margin-bottom:12pt}.nav,.ev-close,.cta{display:none}
+details.ev{break-inside:avoid}pre{white-space:pre-wrap;max-height:none}a{color:inherit}.report a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#777;word-break:break-all}
+h2{break-after:avoid}.posts{display:none}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="nav" href="../../">← All teardowns</a>
+<header class="hero"><img class="logo" src="https://media.licdn.com/dms/image/v2/D560BAQHEQeB7troyag/company-logo_200_200/company-logo_200_200/0/1720641863077/cal_ai_app_logo?e=2147483647&amp;v=beta&amp;t=QCEJ0gcadrdMzR0YAwl1GyaF93bdJN-jBRSn6bCt0wg" data-next="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1f/e3/4e/1fe34eb7-a155-17c2-596a-c1d28658df42/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg https://scontent-ord5-1.cdninstagram.com/v/t51.82787-19/584615366_17922275679195562_4674348776676832940_n.jpg?_nc_cat=1&amp;ig_cache_key=GMaF2CKq0Wz7Nqw-AKy2GlZyn95AbmNDAQAB0j-ccb7-5&amp;ccb=7-5&amp;_nc_sid=669407&amp;efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&amp;_nc_ohc=-HpbyQ92gbUQ7kNvwHCyyKx&amp;_nc_oc=AdoCrVrMOObIoxbA9iVvCrswGvG-MPk16Uq7EgjFR3-ftJaybXlpsxpLdPHs4p6ltBA&amp;_nc_zt=24&amp;_nc_ht=scontent-ord5-1.cdninstagram.com&amp;_nc_gid=51EdXySyhCUDcUqe39Muug&amp;_nc_ss=78a8c&amp;oh=00_AQNsvONoVoIjaHs7lUaBLXqO4LL36c8rzzhn0JsJSNPzLg&amp;oe=6ADA9FC9 https://www.calai.app/opengraph.jpg https://www.google.com/s2/favicons?sz=128&amp;domain=calai.app" alt="Cal AI logo" width="56" height="56" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>CA</span><div><h1>How Cal AI does marketing</h1><p class="sub">calai.app · teardown from 2026-10-18 · public evidence only</p></div></header>
+<p class="summary">An always-on Meta video machine (692 active ads, all video, almost all linking straight to the App Store) sells a 3-day free trial behind a photo-to-calories hook, on top of a very large App Store base (371K ratings) and influencer-led social proof.</p>
+<div class="stats"><span><b>23</b> evidence items</span><span><b>4</b> unknowns</span><span>Likely engines: <b>Paid · Meta, Organic · Instagram, App stores, SEO</b></span><span>Harness <b>v2</b></span></div>
+<section class="card" id="scorecard"><h2>Channel scorecard</h2><p class="muted">Deterministic, no AI: what was observed per channel, with the evidence behind each row.</p><div class="table"><table class="scorecard"><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td><b>Paid · Meta</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>692 active now, 894 in library, 1 new in 30d; longest ran 185d</td><td class="cites"><a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a></td></tr><tr><td><b>Organic · Instagram</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>384K followers, 0.8 posts/wk, median 279 likes</td><td class="cites"><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></td></tr><tr><td><b>App stores</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>App Store: Cal AI - Calorie Tracker — 371,236 ratings, 4.80★; Google Play: Cal AI - Food Calorie Tracker — 1M+ downloads</td><td class="cites"><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a></td></tr><tr><td><b>SEO</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></td><td>127 indexed URLs, 0 programmatic families, 103 content updates/90d</td><td class="cites"><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td><b>Community</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></td><td>11 threads naming Cal AI across 11 subreddits, 1 comparison threads, 2 organic mentions in comments; 8 Reddit threads rank on Google</td><td class="cites"><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a></td></tr><tr><td><b>Paid · Google</b></td><td><span class="status s-dormant">dormant</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>~1 ads, 0 shown in last 30d</td><td class="cites"><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a></td></tr><tr><td><b>Organic · TikTok</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>6 followers, 37 videos, 1.8 posts/wk, median 433 views (recent)</td><td class="cites"><a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a></td></tr><tr><td><b>Paid · LinkedIn</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No ads found and no pixel</td><td class="cites"><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td><b>Organic · LinkedIn page</b></td><td><span class="status s-dormant">dormant</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>? followers, 0 posts in last 30d (sample)</td><td class="cites"><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td><b>AI search (GEO)</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>no llms.txt</td><td class="cites"><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></td></tr><tr><td><b>Founder-led</b></td><td><span class="status s-dormant">dormant</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>Zach Yadegari (Founder) · 24,154 LI followers · X 86,570; Henry Langmack (Founder) · 1,184 LI followers · X 5,709; I&#39;s Teen (Founder); Babak Hassibi (Founder)</td><td class="cites"><a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a></td></tr><tr><td><b>Reddit marketing</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>0 brand/founder posts+replies</td><td class="cites"><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td><b>Launches (HN / PH)</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No Hacker News submissions of the domain</td><td class="cites"><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></td></tr><tr><td><b>Affiliate / referral</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No affiliate program found</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>Sales-led motion</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>Self-serve only</td><td class="cites"><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr></tbody></table></div></section>
+<section class="card report" id="report"><h2 id="tl-dr">TL;DR</h2>
+<ul><li><strong>Meta video at scale is the engine.</strong> The library holds 894 ads, 692 of them active, and every ad in the sample of 61 is video <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. The longest-running ads ran 184–185 days (Apr 14 → Oct 15/16, 2026), with up to 12 variants each <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. Nobody pays that long for losers, so these are the proven winners.</li><li><strong>One promise, repeated everywhere.</strong> &quot;Track your calories as easy as taking a picture of your food&quot; is the ad copy <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>, the homepage H1 is &quot;Track your calories with just a picture&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>, and the Play Store listing says &quot;snap a photo &amp; track calories easily&quot; <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. Each touchpoint repeats the same single product mechanic, so the promise reads as one clear idea.</li><li><strong>Offer: a 3-day free trial in front of a hard paywall.</strong> The homepage CTA is &quot;Claim My Free Trial&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>. The current top ad headline is &quot;Limited Time Free Trial 👉&quot; <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. Per the App Store listing, scan results &quot;REQUIRE A SUBSCRIPTION&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. Onboarding asks lifestyle questions before the first scan <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>, which is a quiz-style plan builder.</li><li><strong>Scale proof feeds conversion.</strong> The app has 371,236 App Store ratings at 4.80★ <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a> and 1M+ Play downloads <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. The homepage claims &quot;5M users&quot; and &quot;Over 100k 5-star ratings&quot; and leads with &quot;Used by your favorite fitness influencers 👀&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>The machine is likely in harvest mode.</strong> Only 1 ad launched in the last 30 days <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. The 185-day winners ended Oct 15–16, 2026 <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. The founder posted on 2026-09-15 about &quot;what&#39;s next after selling Cal AI&quot; <a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>. A r/technology thread reports a MyFitnessPal acquisition <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li></ul>
+<h2 id="channel-scorecard">Channel scorecard</h2>
+<div class="table"><table><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td>Paid Meta</td><td>active</td><td>3</td><td>894 ads in library, 692 active. 100% video in the sample of 61. Winners ran 184–185d with 10–12 variants. 60/61 sampled ads link directly to the App Store. Launch rate has dropped to 1 in 30d</td><td><a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a></td></tr><tr><td>App Store / Play</td><td>active</td><td>3</td><td>371,236 ratings, 4.80★, released 2024-04-08, updated 2026-10-13. Play shows 1M+ installs</td><td><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>, <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a></td></tr><tr><td>Organic Instagram</td><td>active</td><td>3</td><td>384K followers but 0.8 posts/wk and a median of 279 likes (~0.08% engagement). Best reel: 128,940 views</td><td><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></td></tr><tr><td>SEO</td><td>active</td><td>2</td><td>127 URLs, of which 103 are blog posts, all marked fresh in 30d. No programmatic families</td><td><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>, <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td>Community (Reddit)</td><td>active</td><td>2</td><td>11 threads across 11 subreddits. 8 Reddit threads rank on Google for &quot;Cal AI&quot;. Sentiment is mixed</td><td><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>, <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a></td></tr><tr><td>Organic TikTok (@getcalai)</td><td>active</td><td>1</td><td>6 followers, 37 videos, 1.8/wk, median 433 views, last post 24 days ago</td><td><a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a></td></tr><tr><td>Paid Google</td><td>dormant</td><td>1</td><td>1 video ad from &quot;Addressable Media LLC&quot; (not Cal AI), shown Oct 17–20, 2025</td><td><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a></td></tr><tr><td>Founder-led</td><td>dormant</td><td>0</td><td>Zach Yadegari has 86,570 X and 24,154 LinkedIn followers, but his recent LinkedIn post is about his new company</td><td><a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a></td></tr><tr><td>Paid LinkedIn</td><td>none</td><td>0</td><td>Library checked: no ads, no pixel</td><td><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>, <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Reddit marketing</td><td>none</td><td>0</td><td>0 brand or founder posts/replies found</td><td><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td>GEO</td><td>none</td><td>0</td><td>No llms.txt, and no AI bots blocked</td><td><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></td></tr><tr><td>Launches (HN)</td><td>none</td><td>0</td><td>No HN submissions of the domain</td><td><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></td></tr></tbody></table></div>
+<h2 id="the-engine">The engine</h2>
+<p><strong>Loop:</strong> Meta video ad → App Store page → lifestyle-questions onboarding → paywall with 3-day trial → subscription.</p>
+<ul><li><strong>Traffic goes straight to the store.</strong> 60 of the 61 sampled ads land on <code>itunes.apple.com/app/id6480417616</code>, and 1 lands on an AppsFlyer link <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. The website is not the funnel. It carries no ad pixels and only GA4 <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>, its meta description is just &quot;Download Today&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>, and its job is to convert people who were already convinced by ads or influencers.</li><li><strong>Probably the app does the attribution.</strong> The AppsFlyer landing link <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a> suggests an install-attribution SDK lives in the app rather than on the site.</li><li><strong>Two offer framings run side by side:</strong><ul><li>Feature/&quot;Download&quot; ads (&quot;AI Counts Your Food For You&quot;, &quot;Calorie Tracking Made Easy&quot;).</li><li>Offer/&quot;Learn more&quot; ads (&quot;Limited Time Free Trial 👉&quot;) that carry a <code>?trybe=</code> token on the store link <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>.</li><li>Likely the free-trial framing is the newer winner. All of the longest-running <em>active</em> ads use it, starting 2026-06-03 <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>.</li></ul></li><li><strong>Conversion stack:</strong><ul><li>Plan-building questions come first <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>The paywall gates results <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>A 3-day trial is the entry offer <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li>Web payment surfaces also exist: forms.calai.app &quot;Input your payment details for Cal AI&quot; <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a> and /shop/checkout <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Probably these are web-checkout paths that sit beside in-app purchase.</li></ul></li><li><strong>Retention signals:</strong><ul><li>A Groups feature (&quot;stay connected with friends&quot;) <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li>A survey-entry sweepstakes <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li>Frequent releases (version 26.41.0, updated 5 days ago) <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li></ul></li><li><strong>Trust and complaint handling.</strong> As of 2026-10-03 the homepage added &quot;Request a refund from Apple&quot; and &quot;Request your Google Play refund&quot; CTAs <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Likely this deflects refund complaints and chargebacks from aggressive trial-to-paid conversion.</li></ul>
+<h2 id="paid">Paid</h2>
+<p><strong>Meta (the engine) <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a></strong></p>
+<ul><li><strong>Volume:</strong> 894 ads in library and 692 active. In the sample, 30 of 61 are active.</li><li><strong>Velocity:</strong> only 1 new ad in the last 30 days, started 2026-09-25.</li><li><strong>Launches come in batches.</strong> In the sample there are clusters starting 2026-04-14, 2026-07-29 and 2026-09-08, rather than a steady weekly flow. Likely they ship creative in waves and let the algorithm pick.</li><li><strong>Proven winners (longest running):</strong><ul><li>&quot;Calorie Tracking Made Easy&quot;: <em>&quot;Track your calories as easy as taking a picture of your food&quot;</em>. Ran 185d, 12 variants, CTA Download.</li><li>&quot;AI Counts Your Food For You&quot;: <em>&quot;AI can now count your calories—just from a photo. Cal AI turns your camera into a smart tracker… without wasting time on manual logging.&quot;</em> Ran 184d, 12 variants, CTA Download.</li><li>&quot;Limited Time Free Trial 👉&quot; (same body). Active for 137d (since 2026-06-03), 8 variants, CTA Learn more. It is also the most-shown ad.</li></ul></li><li><strong>Angles:</strong><ul><li>Effortlessness/speed: &quot;as easy as taking a picture&quot;.</li><li>Novelty of the tech: &quot;AI can now…&quot;.</li><li>Time saving versus manual logging.</li><li>Offer urgency: &quot;Limited Time Free Trial&quot;.</li><li>There are no testimonial or discount angles in the sample&#39;s copy. The video content itself was not visible, and copy is near-identical across ads, so likely the testing happens in the video creative, not the text.</li></ul></li><li><strong>Formats:</strong> VIDEO is 61/61.</li><li><strong>Placements:</strong> FB 61, IG 61, Threads 61, Messenger 47, Audience Network 13.</li><li><strong>CTAs:</strong> Learn more 36, Download 25.</li><li><strong>UTMs:</strong> none. Instead there are <code>trybe=</code> tokens (bc4fafc1, 20dea1a6, d6d6bc5c, 04e6282d) shared across ad groups. Probably these are a creative or campaign identifier; the tool behind them is not identified.</li><li><strong>Target:</strong> consumer weight-loss and fitness users, served broadly.</li></ul>
+<p><strong>Google <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>:</strong> 1 video ad shown Oct 17–20, 2025 by <strong>&quot;Addressable Media LLC&quot;</strong>, not Cal AI. That is an agency, affiliate or reseller entity bidding with Cal AI&#39;s domain. Nothing has run in the last 30 days.</p>
+<p><strong>LinkedIn <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>:</strong> checked and empty, which fits a consumer app.</p>
+<p><strong>TikTok / Reddit ads:</strong> unknown; see Unknowns. A r/workout thread from Mar 2025 says <em>&quot;I&#39;m seeing a bunch of ads from this app&quot;</em> <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>, which confirms heavy ad exposure but not which platform it came from.</p>
+<h2 id="organic-social">Organic social</h2>
+<p><strong>Instagram @calai.app <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></strong></p>
+<ul><li><strong>Size vs activity:</strong> 384,077 followers, but only 0.8 posts/week and a median of 279 likes.</li><li><strong>Format mix:</strong> 9 reels and 3 images in the sample.</li><li><strong>Top posts:</strong><ul><li>&quot;Download Cal AI today! The future of calorie tracking 🎯&quot;: three image posts on 2025-02-25 (3,565, 3,551 and 1,638 likes).</li><li>&quot;Sorry if I let you down 😞&quot;: reel, 128,940 views, 1,654 likes.</li><li>&quot;Let&#39;s use Cal AI to track the macros in my post gym meal 💪&quot;: reel, 63,611 views.</li></ul></li><li><strong>Inference:</strong> a follower count this large with engagement this low is likely accumulated through ads (the IG account is the Meta ad identity <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>) and influencer collaborations (&quot;Used by your favorite fitness influencers&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>), not built by the feed. Organic IG is a trust asset, not a growth driver.</li></ul>
+<p><strong>TikTok @getcalai <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a></strong></p>
+<ul><li><strong>Reach:</strong> 6 followers, 37 videos, 1.8 posts/week, median 433 views. The best video is &quot;Can AI detect this crispy meal?&quot; at 4,654 views.</li><li><strong>Hook templates:</strong><ul><li>Food-vs-food: &quot;🍗 KFC vs McDonald&#39;s 🍔 Which Has More Calories?! 😳&quot;.</li><li>Shock number: &quot;420 Calories in ONE Coffee?! ☕😳 Scan It With AI&quot;.</li><li>&quot;Can AI really detect shawarma calories?&quot;.</li></ul></li><li><strong>Inference:</strong> with only 6 followers, this is probably not Cal AI&#39;s main TikTok presence. The site links it, but any reach on TikTok likely runs through creator and influencer accounts not captured here.</li><li><strong>Ad reuse:</strong> no overlap found between organic hooks and Meta ad copy <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a><a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>.</li></ul>
+<p><strong>X:</strong> @calai_app is referenced in a co-founder&#39;s bio <a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>, but it was not analyzed.</p>
+<h2 id="seo-ai-search">SEO &amp; AI search</h2>
+<ul><li><strong>Size:</strong> 127 URLs. /blog has 103 posts, there are 19 root pages, and there are no locales <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Programmatic families:</strong> none <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Freshness:</strong> all 103 blog posts are marked as updated in the last 30 days <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Probably this is a bulk publish or a sitemap lastmod reset, not a steady cadence; confirm against post dates.</li><li><strong>Blog template:</strong> answers to calorie and weight-loss questions such as <code>/blog/15,000-steps-calories/</code>, <code>/blog/500-calorie-meals-for-weight-loss/</code> and <code>/blog/active-vs-resting-calories/</code> <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Live titles include &quot;Why Am I Gaining Weight in a Calorie Deficit?&quot; <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li><strong>Pattern counts:</strong> 24 comparison, 4 alternatives, 13 how-to, 8 listicles <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Likely many &quot;vs&quot; posts are nutrition comparisons (active vs total calories), not competitor pages.</li><li><strong>Money pages (top site: results):</strong> homepage, payment forms, privacy, accessibility, FAQ, ToS, sweepstakes, blog, groups, login <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>. Google mostly ranks brand and utility pages. SEO is supporting, not an engine.</li><li><strong>AI search:</strong> no llms.txt and no AI bots blocked <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. That is passive allowance, not active courting.</li></ul>
+<h2 id="founders-people">Founders &amp; people</h2>
+<ul><li><strong>Zach Yadegari (high confidence)</strong> <a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>:<ul><li><strong>Role:</strong> Founder/CEO. Confirmed by LinkedIn headline &quot;CEO of Cal AI&quot; and multiple snippets, including a Superwall case study.</li><li><strong>Audience:</strong> 24,154 LinkedIn followers and 86,570 X followers. His X bio reads &quot;(acquired) @yourpersona&quot;.</li><li><strong>Activity:</strong> 20 recent X posts were counted; topics were not captured.</li><li><strong>LinkedIn:</strong> rarely posts. The latest post (2026-09-15) reads <em>&quot;Everyone&#39;s been asking what&#39;s next after selling Cal AI. Introducing Persona.&quot;</em></li><li><strong>Inference:</strong> his audience now routes to his next company, not Cal AI.</li></ul></li><li><strong>Henry Langmack (medium–high)</strong> <a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>:<ul><li><strong>Role:</strong> named as founder or CTO in three snippets. His X bio, &quot;Exited @calai_app&quot;, independently corroborates this.</li><li><strong>Audience:</strong> 5,709 X and 1,184 LinkedIn followers. No recent posts.</li></ul></li><li><strong>Discarded:</strong><ul><li>&quot;I&#39;s Teen&quot; is a text-parsing artifact.</li><li>Babak Hassibi rests on a single Instagram &quot;popular&quot; page <a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>. That match is weak and is not presented as a founder.</li></ul></li><li><strong>Team size:</strong> LinkedIn lists 54 employees on profile, versus a &quot;2-10&quot; size band <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>.</li></ul>
+<h2 id="reddit">Reddit</h2>
+<ul><li><strong>Deliberate Reddit marketing:</strong> none found. There are 0 brand or founder posts and replies, and no owned subreddit <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li><strong>Positive organic signal:</strong> in the &quot;Tested MyFitnessPal, Cal AI, and meetaugust…&quot; comparison thread (r/Myfitnesspal), a user wrote: <em>&quot;I decided on Cal AI because it was the quickest calorie tracker I&#39;ve ever used. It isn&#39;t 100% accurate…&quot;</em> <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Recurring objection:</strong> accuracy. Examples include &quot;Do NOT use Cal AI to track calories&quot; (r/caloriecount, 20 points) <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a> and &quot;Are image-based calorie apps like Cal AI accurate?&quot;, which ranks on Google <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>Reputation hit:</strong> &quot;CalAI just got pulled from the App Store…&quot; (Apr 2026) appears in r/CoachingSoftware and r/fitmeals, and the r/fitmeals copy ranks on Google <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. The app is live and was updated 2026-10-13 <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>, so the removal was resolved.</li><li><strong>Founder-story threads:</strong><ul><li>&quot;How Cal AI hit $50M ARR and got acquired by MyFitnessPal&quot; (r/DigitalMarketing). This is a third-party claim, unverified <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>&quot;How did Cal AI do it?&quot; (r/startups) <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li></ul></li><li><strong>Competitors piggyback.</strong> A &quot;Myfitfix&quot; reply pitches itself as &quot;like CALAI but…&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Reddit SEO is mixed.</strong> Of the 8 threads ranking on Google, several focus on accuracy and the App Store removal <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li></ul>
+<h2 id="community-launches">Community &amp; launches</h2>
+<ul><li><strong>Hacker News:</strong> no submissions <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Product Hunt / Discord / ambassadors:</strong> none visible.</li><li><strong>In-app community:</strong> the Groups feature <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li><strong>Influencer channel:</strong> the homepage section &quot;Used by your favorite fitness influencers 👀&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a> signals one. Likely this is the TikTok reach channel, since the brand account itself barely has reach <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>. Probably paid creator deals, but terms are not visible.</li></ul>
+<h2 id="funnel-monetization">Funnel &amp; monetization</h2>
+<ul><li><strong>Entry offer:</strong> 3-day free trial. There is no free plan and no public pricing page <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>Paywall:</strong> gates the core value, food scanning results <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. Likely this paywall runs on Superwall, given a Superwall case study on Cal AI <a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>.</li><li><strong>Motion:</strong> pure self-serve consumer. There is no sales path <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>Checkout:</strong> web payment forms plus /shop checkout exist alongside in-app purchase <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li><strong>Lifecycle/email:</strong> unknown; only GA4 is client-side <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. The sweepstakes collects survey entries <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li><strong>Affiliate program:</strong> none found <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Social proof:</strong><ul><li>&quot;5M users&quot;, &quot;Over 100k 5-star ratings&quot;, &quot;Thousands of users talk about us&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li>IG bio: &quot;Over 5 million happy users&quot; <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li></ul></li><li><strong>Refund deflection:</strong> refund links sit on the homepage <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li></ul>
+<h2 id="positioning-over-time">Positioning over time <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></h2>
+<ul><li><strong>2022-04:</strong> the domain hosted &quot;Distraction free calendar&quot; with a &quot;Join the Waitlist&quot; CTA. This was a different product on the same domain, and likely the founders reused it.</li><li><strong>2024-10:</strong> the calorie pivot is live with &quot;Track your calories with just a picture.&quot; and a &quot;Download&quot; CTA. The app was first released 2024-04-08 <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>2025-10:</strong> the CTA changed to &quot;Claim My Free Trial&quot;. This was the shift from install-first to trial-first, mirrored later by the &quot;Limited Time Free Trial 👉&quot; ads <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>.</li><li><strong>2026-10:</strong> refund CTAs were added <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Likely this is reputation and complaint management after scale, the App Store removal and the acquisition <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>What stayed constant:</strong> the H1 has held since 2024, so the core promise never changed.</li></ul>
+<h2 id="steal-this-playbook">Steal this playbook</h2>
+<ol><li><strong>Pick one physical &quot;magic moment&quot; and make it the only promise.</strong> For Cal AI it is &quot;take a picture → get calories&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. Use that exact line in ad body, H1 and store subtitle.</li><li><strong>Run all-video Meta ads straight to the App Store.</strong> Do not build a landing page; Cal AI sends 60 of 61 sampled ads to the store <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. Use FB+IG+Threads placements.</li><li><strong>Ship creative in batches.</strong> Launch 3–5 concepts × 8–12 variants each, mirroring the 10–12-variant winners <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>. Keep body copy fixed and test the video. Kill anything that hasn&#39;t earned 60+ days of run time; scale what has.</li><li><strong>Test two framings in parallel.</strong><ul><li>Feature + &quot;Download&quot; CTA (&quot;AI Counts Your Food For You&quot;).</li><li>Offer + &quot;Learn more&quot; CTA (&quot;Limited Time Free Trial 👉&quot;).</li><li>Cal AI&#39;s offer framing became the longest-running active ad <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>.</li></ul></li><li><strong>Put a 3-day trial behind a hard paywall, after a plan-building questionnaire.</strong> Gate the result, not the feature <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. Add web checkout as a second payment path <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li><strong>Buy influencer social proof and show it on the homepage.</strong> Add a &quot;Used by your favorite fitness influencers&quot; strip, and repeat the user count and rating count in bio, site and ads <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li><strong>Fill the blog with 100 answer posts on your category&#39;s FAQ queries.</strong> Use the shape &quot;X steps calories&quot; or &quot;why am I gaining weight in a deficit&quot; <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>. Allow AI crawlers and add llms.txt, which Cal AI skipped <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li><strong>Own the accuracy objection on Reddit.</strong> Cal AI has no presence there <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a> while accuracy threads rank on Google <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. Reply 2–3×/week in r/loseit, r/caloriecount and r/Myfitnesspal with disclosure, and publish an honest accuracy page.</li><li><strong>Pre-empt refund rage.</strong> Link refund instructions prominently once trial volume scales <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li></ol>
+<h2 id="unknowns-how-to-check">Unknowns &amp; how to check</h2>
+<ul><li><strong>Video creatives on Meta</strong> (UGC vs studio, hooks inside the video). Only text fields were captured, so watch the long-runners directly: <a href="https://www.facebook.com/ads/library?id=1303607675011510" rel="noopener noreferrer" target="_blank">https://www.facebook.com/ads/library?id=1303607675011510</a> and <a href="https://www.facebook.com/ads/library?id=2922821464729858" rel="noopener noreferrer" target="_blank">https://www.facebook.com/ads/library?id=2922821464729858</a></li><li><strong>TikTok ads:</strong> no global ad library exists. Check <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Cal%20AI" rel="noopener noreferrer" target="_blank">https://library.tiktok.com/ads?region=all&amp;adv_name=Cal%20AI</a> and TikTok Creative Center.</li><li><strong>Influencer and creator roster:</strong> the homepage claims it <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>, but no accounts were captured. Search TikTok and IG for &quot;#calai&quot; and &quot;Cal AI&quot; creator posts, and review the homepage influencer section.</li><li><strong>Reddit ads:</strong> the ad library is gone and no pixel was detected <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. Search <a href="https://www.reddit.com/search/?q=Cal%20AI" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=Cal%20AI</a> for promoted posts.</li><li><strong>X (@calai_app) and YouTube:</strong> not linked from the site, so not analyzed. Check <a href="https://x.com/calai_app" rel="noopener noreferrer" target="_blank">https://x.com/calai_app</a> and YouTube search.</li><li><strong>Apple Search Ads:</strong> not observable. Search category terms (&quot;calorie counter&quot;) in the App Store for sponsored slots.</li><li><strong>Pricing and paywall design:</strong> no pricing page exists <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>. Install the app and screenshot onboarding and the paywall.</li><li><strong>&quot;Addressable Media LLC&quot; Google ad:</strong> the relationship to Cal AI is unknown. See <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=calai.app" rel="noopener noreferrer" target="_blank">https://adstransparency.google.com/?region=anywhere&amp;domain=calai.app</a></li><li><strong>Post-acquisition strategy:</strong> the drop in launch rate and the ending of the 185-day winners <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a> may mean scaling down. Re-check the Meta library in 30 days.</li><li><strong>Revenue figures</strong> ($50M ARR in a Reddit title, other figures in third-party URLs <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>) are unverified claims and should not be relied on.</li></ul></section>
+<aside class="cta"><div><b>Run this teardown on any company</b><span>REM is free and open source. One command pulls ads, SEO, social, founders and funnel from public sources: npx reverse-engineer-marketing &lt;url&gt;</span></div><a class="btn" href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">Get REM on GitHub</a></aside>
+
+<section class="card" id="unknowns"><h2>Unknowns &amp; how to check</h2><p class="muted">Not checked, blocked or unavailable. Unknown never means "they don't do it".</p><ul class="unknowns"><li><b>Paid · TikTok</b> TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking) <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Cal%20AI" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Reddit</b> Reddit&#39;s ad library was shut down; Reddit pixel presence (tracking) is the only signal <a href="https://www.reddit.com/search/?q=Cal%20AI" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · YouTube</b> No account linked from the website (they may still have one)</li><li><b>Organic · X</b> No account linked from the website (they may still have one)</li></ul></section>
+<section class="card" id="evidence"><h2>Evidence</h2><p class="muted">Every item is an observation (seen at a URL or API) or a derivation (computed from observations).</p><h3>Website, offer &amp; funnel</h3><details class="ev" id="ev-E1"><summary><span class="eid">E1</span><span class="et">Homepage positioning: &quot;Meet Cal AI Track your calories with just a picture&quot;</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-10-18 · <a href="https://calai.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;title&quot;: &quot;Cal AI | Download Today&quot;,
+  &quot;metaDescription&quot;: &quot;Download Today&quot;,
+  &quot;h1&quot;: [
+    &quot;Meet Cal AI Track your calories with just a picture&quot;
+  ],
+  &quot;h2&quot;: [
+    &quot;Used by your favorite fitness influencers 👀&quot;,
+    &quot;What does Cal AI include?&quot;,
+    &quot;Why choose Cal AI?&quot;,
+    &quot;Dark Mode for a sleek tracking experience! 🌙✨&quot;,
+    &quot;Thousands of users talk about us&quot;,
+    &quot;Frequently asked questions&quot;,
+    &quot;Over 100k 5-star ratings&quot;,
+    &quot;CLAIM YOUR 3-DAY FREE TRIAL&quot;
+  ],
+  &quot;ctas&quot;: [
+    &quot;Request a refund from Apple&quot;,
+    &quot;Request your Google Play refund&quot;,
+    &quot;Claim My Free Trial&quot;
+  ],
+  &quot;lang&quot;: &quot;en&quot;,
+  &quot;wordCount&quot;: 1344,
+  &quot;socialProof&quot;: [
+    &quot;5M users with ⭐ 4&quot;
+  ],
+  &quot;jsonLdTypes&quot;: []
+}</pre></div></details><details class="ev" id="ev-E2"><summary><span class="eid">E2</span><span class="et">Linked channels: linkedin, instagram, tiktok</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-10-18 · <a href="https://calai.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;socials&quot;: {
+    &quot;linkedin&quot;: &quot;cal-ai-app&quot;,
+    &quot;instagram&quot;: &quot;calai.app&quot;,
+    &quot;tiktok&quot;: &quot;getcalai&quot;
+  },
+  &quot;people&quot;: [],
+  &quot;appStoreIds&quot;: [
+    &quot;6480417616&quot;
+  ],
+  &quot;playIds&quot;: [
+    &quot;com.viraldevelopment.calai&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E3"><summary><span class="eid">E3</span><span class="et">No ad pixels detected on homepage (or loaded server-side)</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-10-18 · <a href="https://calai.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;pixels&quot;: [],
+  &quot;gtmContainersScanned&quot;: []
+}</pre></div></details><details class="ev" id="ev-E4"><summary><span class="eid">E4</span><span class="et">Marketing stack: Google Analytics 4</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-10-18 · <a href="https://calai.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;byCategory&quot;: {
+    &quot;analytics&quot;: [
+      &quot;Google Analytics 4 (G-3DR33124SR)&quot;
+    ]
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: &quot;ga4&quot;,
+      &quot;name&quot;: &quot;Google Analytics 4&quot;,
+      &quot;category&quot;: &quot;analytics&quot;,
+      &quot;ids&quot;: [
+        &quot;G-3DR33124SR&quot;
+      ],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E5"><summary><span class="eid">E5</span><span class="et">Key pages found: blog</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-10-18 · <a href="https://calai.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;blog&quot;: &quot;https://calai.app/blog&quot;
+}</pre></div></details><details class="ev" id="ev-E6"><summary><span class="eid">E6</span><span class="et">Monetization: 3-day trial</span></summary><div class="ev-body"><p class="ev-meta">website · derived 2026-10-18 · <a href="https://calai.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;prices&quot;: [],
+  &quot;freePlan&quot;: false,
+  &quot;freeTrial&quot;: true,
+  &quot;trialDays&quot;: 3,
+  &quot;moneyBack&quot;: false,
+  &quot;contactSales&quot;: false,
+  &quot;perSeat&quot;: false,
+  &quot;annualDiscount&quot;: false,
+  &quot;lifetimeDeal&quot;: false,
+  &quot;usageBased&quot;: false,
+  &quot;pricingPageFound&quot;: false
+}</pre></div></details><h3>Paid</h3><details class="ev" id="ev-E7"><summary><span class="eid">E7</span><span class="et">Google ads: ~1 ads pointing at calai.app (0 shown in last 30d), formats video</span></summary><div class="ev-body"><p class="ev-meta">google_ads · observed 2026-10-18 · <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=calai.app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;domain&quot;: &quot;calai.app&quot;,
+  &quot;estimate&quot;: 1,
+  &quot;formats&quot;: {
+    &quot;video&quot;: 1
+  },
+  &quot;advertisers&quot;: {
+    &quot;Addressable Media LLC&quot;: 1
+  },
+  &quot;shownLast30d&quot;: 0,
+  &quot;sample&quot;: [
+    {
+      &quot;advertiser&quot;: &quot;Addressable Media LLC&quot;,
+      &quot;format&quot;: &quot;video&quot;,
+      &quot;firstShown&quot;: &quot;2025-10-17&quot;,
+      &quot;lastShown&quot;: &quot;2025-10-20&quot;,
+      &quot;url&quot;: &quot;https://adstransparency.google.com/advertiser/AR08770828289406140417/creative/CR03716696592938434561&quot;,
+      &quot;image&quot;: null
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E8"><summary><span class="eid">E8</span><span class="et">LinkedIn ads: none found for advertiser &quot;Cal AI&quot;</span></summary><div class="ev-body"><p class="ev-meta">linkedin_ads · observed 2026-10-18 · <a href="https://www.linkedin.com/ad-library/search?accountOwner=Cal%20AI" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;otherAdvertisersMatched&quot;: []
+}</pre></div></details><details class="ev" id="ev-E22"><summary><span class="eid">E22</span><span class="et">Meta ads: 894 ads in library, 692 active now, 1 launched in last 30d (sample of 61)</span></summary><div class="ev-body"><p class="ev-meta">meta_ads · observed 2026-10-18 · <a href="https://www.facebook.com/ads/library/?active_status=all&amp;ad_type=all&amp;country=ALL&amp;view_all_page_id=311353912066626" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;page&quot;: {
+    &quot;id&quot;: &quot;311353912066626&quot;,
+    &quot;name&quot;: &quot;Cal AI&quot;,
+    &quot;likes&quot;: 2895,
+    &quot;igUsername&quot;: &quot;calai.app&quot;,
+    &quot;igFollowers&quot;: 384077
+  },
+  &quot;totalInLibrary&quot;: 894,
+  &quot;activeNow&quot;: 692,
+  &quot;sampled&quot;: 61,
+  &quot;activeInSample&quot;: 30,
+  &quot;lastRan&quot;: &quot;2026-10-18&quot;,
+  &quot;launchedLast30d&quot;: 1,
+  &quot;formats&quot;: {
+    &quot;VIDEO&quot;: 61
+  },
+  &quot;ctas&quot;: {
+    &quot;Learn more&quot;: 36,
+    &quot;Download&quot;: 25
+  },
+  &quot;platforms&quot;: {
+    &quot;FACEBOOK&quot;: 61,
+    &quot;INSTAGRAM&quot;: 61,
+    &quot;THREADS&quot;: 61,
+    &quot;MESSENGER&quot;: 47,
+    &quot;AUDIENCE_NETWORK&quot;: 13
+  },
+  &quot;landingPages&quot;: {
+    &quot;itunes.apple.com/app/id6480417616&quot;: 60,
+    &quot;app.appsflyer.com/id6480417616&quot;: 1
+  },
+  &quot;utmCampaigns&quot;: {},
+  &quot;longestRunning&quot;: [
+    {
+      &quot;runningDays&quot;: 185,
+      &quot;active&quot;: false,
+      &quot;started&quot;: &quot;2026-04-14&quot;,
+      &quot;ended&quot;: &quot;2026-10-16&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 12,
+      &quot;title&quot;: &quot;Calorie Tracking Made Easy&quot;,
+      &quot;body&quot;: &quot;Track your calories as easy as taking a picture of your food&quot;,
+      &quot;cta&quot;: &quot;Download&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480417616&quot;,
+      &quot;hasVideo&quot;: true,
+      &quot;url&quot;: &quot;https://www.facebook.com/ads/library?id=1303607675011510&quot;
+    },
+    {
+      &quot;runningDays&quot;: 185,
+      &quot;active&quot;: false,
+      &quot;started&quot;: &quot;2026-04-14&quot;,
+      &quot;ended&quot;: &quot;2026-10-16&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 10,
+      &quot;title&quot;: &quot;Calorie Tracking Made Easy&quot;,
+      &quot;body&quot;: &quot;Track your calories as easy as taking a picture of your food&quot;,
+      &quot;cta&quot;: &quot;Download&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480417616&quot;,
+      &quot;hasVideo&quot;: true,
+      &quot;url&quot;: &quot;https://www.facebook.com/ads/library?id=1205578701472396&quot;
+    },
+    {
+      &quot;runningDays&quot;: 184,
+      &quot;active&quot;: false,
+      &quot;started&quot;: &quot;2026-04-14&quot;,
+      &quot;ended&quot;: &quot;2026-10-15&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 12,
+      &quot;title&quot;: &quot;AI Counts Your Food For You&quot;,
+      &quot;body&quot;: &quot;AI can now count your calories—just from a photo. Cal AI turns your camera into a smart tracker, giving you instant nutritional breakdowns so you can hit your goals without wasting time on manual logging.&quot;,
+      &quot;cta&quot;: &quot;Download&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480417616&quot;,
+      &quot;hasVideo&quot;: true,
+      &quot;url&quot;: &quot;https://www.facebook.com/ads/library?id=940685895393764&quot;
+    },
+    {
+      &quot;runningDays&quot;: 184,
+      &quot;active&quot;: false,
+      &quot;started&quot;: &quot;2026-04-14&quot;,
+      &quot;ended&quot;: &quot;2026-10-15&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 1,
+      &quot;title&quot;: &quot;Calorie Tracking Made Easy&quot;,
+      &quot;body&quot;: &quot;Track your calories as easy as taking a picture of your food&quot;,
+      &quot;cta&quot;: &quot;Download&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480417616&quot;,
+      &quot;hasVideo&quot;: true,
+      &quot;url&quot;: &quot;https://www.facebook.com/ads/library?id=1427384048700638&quot;
+    },
+    {
+      &quot;runningDays&quot;: 184,
+      &quot;active&quot;: false,
+      &quot;started&quot;: &quot;2026-04-14&quot;,
+      &quot;ended&quot;: &quot;2026-10-15&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 1,
+      &quot;title&quot;: &quot;AI Counts Your Food for You&quot;,
+      &quot;body&quot;: &quot;AI can now count your calories—just from a photo. Cal AI turns your camera into a smart tracker, giving you instant nutritional breakdowns so you can hit your goals without wasting time on manual logging.&quot;,
+      &quot;cta&quot;: &quot;Download&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480417616&quot;,
+      &quot;hasVideo&quot;: true,
+      &quot;url&quot;: &quot;https://www.facebook.com/ads/library?id=2021491678798871&quot;
+    },
+    {
+      &quot;runningDays&quot;: 137,
+      &quot;active&quot;: true,
+      &quot;started&quot;: &quot;2026-06-03&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 8,
+      &quot;title&quot;: &quot;Limited Time Free Trial 👉&quot;,
+      &quot;body&quot;: &quot;AI can now count your calories—just from a photo. Cal AI turns your camera into a smart tracker, giving you instant nutritional breakdowns so you can hit your goals without wasting time on manual logging.&quot;,
+      &quot;cta&quot;: &quot;Learn more&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480417616?trybe=bc4fafc1&quot;,
+      &quot;hasVideo&quot;: true,
+      &quot;url&quot;: &quot;https://www.facebook.com/ads/library?id=2922821464729858&quot;
+    },
+    {
+      &quot;runningDays&quot;: 81,
+      &quot;active&quot;: true,
+      &quot;started&quot;: &quot;2026-07-29&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 9,
+      &quot;title&quot;: &quot;Limited Time Free Trial 👉&quot;,
+      &quot;body&quot;: &quot;AI can now count your calories—just from a photo. Cal AI turns your camera into a smart tracker, giving you instant nutritional breakdowns so you can hit your goals without wasting time on manual logging.&quot;,
+      &quot;cta&quot;: &quot;Learn more&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480417616?trybe=20dea1a6&quot;,
+      &quot;hasVideo&quot;: true,
+      &quot;url&quot;: &quot;https://www.facebook.com/ads/library?id=1566040661829164&quot;
+    },
+    {
+      &quot;runningDays&quot;: 81,
+      &quot;active&quot;: true,
+      &quot;started&quot;: &quot;2026-07-29&quot;,
+      &quot;format&quot;: &quot;VIDEO&quot;,
+      &quot;variants&quot;: 1,
+      &quot;title&quot;: &quot;AI Counts Your Food for You&quot;,
+      &quot;body&quot;: &quot;AI can now count your calories—just from a photo. Cal AI turns your camera into a smart tracker, giving you instant nutritional breakdowns so you can hit your goals without wasting time on manual logging.&quot;,
+      &quot;cta&quot;: &quot;Download&quot;,
+      &quot;landing&quot;: &quot;http://itunes.apple.com/app/id6480
+… (clipped, 15,957 chars in evidence.json)</pre></div></details><h3>Organic social</h3><details class="ev" id="ev-E19"><summary><span class="eid">E19</span><span class="et">LinkedIn Cal AI: ? followers, 54 employees on LinkedIn, founded ?</span></summary><div class="ev-body"><p class="ev-meta">linkedin · observed 2026-10-18 · <a href="https://www.linkedin.com/company/cal-ai-app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;followers&quot;: null,
+  &quot;employees&quot;: 54,
+  &quot;size&quot;: &quot;2-10 employees&quot;,
+  &quot;founded&quot;: null,
+  &quot;hq&quot;: &quot;&quot;,
+  &quot;industry&quot;: &quot;Technology, Information and Internet&quot;,
+  &quot;funding&quot;: {
+    &quot;numberOfRounds&quot;: null,
+    &quot;lastRound&quot;: {
+      &quot;type&quot;: &quot;&quot;,
+      &quot;date&quot;: null,
+      &quot;amount&quot;: &quot;&quot;
+    },
+    &quot;investors&quot;: []
+  },
+  &quot;similarPages&quot;: [
+    &quot;Totally Science&quot;,
+    &quot;MyFitnessPal&quot;,
+    &quot;10x&quot;,
+    &quot;Umax&quot;,
+    &quot;o11 (YC W26)&quot;,
+    &quot;Founders Arm&quot;,
+    &quot;CodeWords&quot;,
+    &quot;Solvely.ai&quot;,
+    &quot;fal&quot;,
+    &quot;OpenArt AI&quot;
+  ],
+  &quot;employeeSample&quot;: [
+    {
+      &quot;name&quot;: &quot;Chintan Patel&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;link&quot;: &quot;https://in.linkedin.com/in/chintan100&quot;,
+      &quot;image&quot;: &quot;https://media.licdn.com/dms/image/v2/D4D03AQHyQuZJMmPUZw/profile-displayphoto-shrink_100_100/profile-displayphoto-shrink_100_100/0/1700487382997?e=2147483647&amp;v=beta&amp;t=iLsRBWprmzyUioP8e4UGRmgIZnRw_PWUcpzT4XtrZC8&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Jeremy Kaminsky&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;link&quot;: &quot;https://www.linkedin.com/in/jeremykaminsky&quot;,
+      &quot;image&quot;: &quot;https://media.licdn.com/dms/image/v2/D4E03AQH3TH2U01Rnkw/profile-displayphoto-scale_100_100/B4EZ.543H9KsAY-/0/1785530122996?e=2147483647&amp;v=beta&amp;t=lKIq8y4VXqXTU_U1GuhrUYqZaK8v_s6UYmYwwG4JOOw&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Daniel Heintzman&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;link&quot;: &quot;https://www.linkedin.com/in/danielheintzman&quot;,
+      &quot;image&quot;: &quot;https://media.licdn.com/dms/image/v2/D4E03AQGvRWNzypeHFw/profile-displayphoto-scale_100_100/B4EZ5GO.0QHEAc-/0/1779294793854?e=2147483647&amp;v=beta&amp;t=xSKWl6sA0xPyWAh-wLlF4VyRz2hTST0jgnQDz3uQq1I&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Jake Castillo&quot;,
+      &quot;title&quot;: &quot;&quot;,
+      &quot;link&quot;: &quot;https://www.linkedin.com/in/jake-castillo&quot;,
+      &quot;image&quot;: &quot;https://media.licdn.com/dms/image/v2/D5603AQGvoyqXNhsSdg/profile-displayphoto-scale_100_100/B56Z4db78VHMAY-/0/1778610324090?e=2147483647&amp;v=beta&amp;t=km7wByTzDJv-xluRuzmMD6ClU-8U170TidtWqWjtO_A&quot;
+    }
+  ],
+  &quot;recentPosts&quot;: []
+}</pre></div></details><details class="ev" id="ev-E20"><summary><span class="eid">E20</span><span class="et">Instagram @calai.app: 384K followers, 0.8 posts/wk, median 279 likes</span></summary><div class="ev-body"><p class="ev-meta">instagram · derived 2026-10-18 · <a href="https://www.instagram.com/calai.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;followers&quot;: 384077,
+  &quot;bio&quot;: &quot;🎯 Fast, simple, and accurate\n⭐️ Over 5 million happy users&quot;,
+  &quot;postsPerWeek&quot;: 0.8,
+  &quot;formatMix&quot;: {
+    &quot;image&quot;: 3,
+    &quot;reel&quot;: 9
+  },
+  &quot;medianLikes&quot;: 279,
+  &quot;engagementRate&quot;: 0.08,
+  &quot;topPosts&quot;: [
+    {
+      &quot;id&quot;: &quot;3575419389736531353&quot;,
+      &quot;type&quot;: &quot;image&quot;,
+      &quot;likes&quot;: 3565,
+      &quot;comments&quot;: 134,
+      &quot;views&quot;: null,
+      &quot;created&quot;: 1740443227,
+      &quot;hook&quot;: &quot;Download Cal AI today! The future of calorie tracking 🎯&quot;,
+      &quot;url&quot;: &quot;https://www.instagram.com/p/DGecP3YSjWZ/&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3575419123901651887&quot;,
+      &quot;type&quot;: &quot;image&quot;,
+      &quot;likes&quot;: 3551,
+      &quot;comments&quot;: 190,
+      &quot;views&quot;: null,
+      &quot;created&quot;: 1740443195,
+      &quot;hook&quot;: &quot;Download Cal AI today! The future of calorie tracking 🎯&quot;,
+      &quot;url&quot;: &quot;https://www.instagram.com/p/DGecL_zS9uv/&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3653504243115403042&quot;,
+      &quot;type&quot;: &quot;reel&quot;,
+      &quot;likes&quot;: 1654,
+      &quot;comments&quot;: 141,
+      &quot;views&quot;: 128940,
+      &quot;created&quot;: 1749751711,
+      &quot;hook&quot;: &quot;Sorry if I let you down 😞&quot;,
+      &quot;url&quot;: &quot;https://www.instagram.com/p/DKz2sCERqci/&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3575419593906945011&quot;,
+      &quot;type&quot;: &quot;image&quot;,
+      &quot;likes&quot;: 1638,
+      &quot;comments&quot;: 46,
+      &quot;views&quot;: null,
+      &quot;created&quot;: 1740443251,
+      &quot;hook&quot;: &quot;Download Cal AI today! The future of calorie tracking 🎯&quot;,
+      &quot;url&quot;: &quot;https://www.instagram.com/p/DGecS1hy3vz/&quot;
+    },
+    {
+      &quot;id&quot;: &quot;3602023408019455697&quot;,
+      &quot;type&quot;: &quot;reel&quot;,
+      &quot;likes&quot;: 349,
+      &quot;comments&quot;: 13,
+      &quot;views&quot;: 63611,
+      &quot;created&quot;: 1743614709,
+      &quot;hook&quot;: &quot;Let’s use Cal AI to track the macros in my post gym meal 💪 #protein #macros #gymmotivation #workout&quot;,
+      &quot;url&quot;: &quot;https://www.instagram.com/p/DH89TSLpD7R/&quot;
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E21"><summary><span class="eid">E21</span><span class="et">TikTok @getcalai: 6 followers, 37 videos, 1.8 posts/wk, median 433 views (recent)</span></summary><div class="ev-body"><p class="ev-meta">tiktok · derived 2026-10-18 · <a href="https://www.tiktok.com/@getcalai" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;handleSource&quot;: &quot;linked from website&quot;,
+  &quot;followers&quot;: 6,
+  &quot;totalLikes&quot;: 146,
+  &quot;videos&quot;: 37,
+  &quot;bio&quot;: &quot;AI calorie scanner 🍱\nTrack calories &amp; macros 👇\nhttps://tinyurl.com/5s7tj7yu&quot;,
+  &quot;postsPerWeek&quot;: 1.8,
+  &quot;medianViewsRecent&quot;: 433,
+  &quot;lastPostDaysAgo&quot;: 24,
+  &quot;sparkAdsInRecent&quot;: 0,
+  &quot;topVideos&quot;: [
+    {
+      &quot;id&quot;: &quot;7644213418035006742&quot;,
+      &quot;views&quot;: 4654,
+      &quot;likes&quot;: 82,
+      &quot;comments&quot;: 0,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 2,
+      &quot;created&quot;: 1779807140,
+      &quot;hook&quot;: &quot;Can AI detect this crispy meal? #calories #ai #fitness&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7644213418035006742&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7647884188024098070&quot;,
+      &quot;views&quot;: 904,
+      &quot;likes&quot;: 3,
+      &quot;comments&quot;: 0,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 0,
+      &quot;created&quot;: 1780661809,
+      &quot;hook&quot;: &quot;🍔Scanned My KFC Meal...😱 1200 Caloties?! #calories #weightloss #fitness #nutrition #kfc&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7647884188024098070&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7674187731307613462&quot;,
+      &quot;views&quot;: 862,
+      &quot;likes&quot;: 3,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 0,
+      &quot;created&quot;: 1786786075,
+      &quot;hook&quot;: &quot;🍝 PASTA vs BURGER 🍔 Which Has More Calories?! 😳 #PastaVsBurger #CalorieCheck #FoodTok #FitnessTok #CalAI&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7674187731307613462&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7674564734724607254&quot;,
+      &quot;views&quot;: 843,
+      &quot;likes&quot;: 3,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 2,
+      &quot;created&quot;: 1786873856,
+      &quot;hook&quot;: &quot;🍗 KFC vs McDonald’s 🍔 Which Has More Calories?! 😳 #CalAI #CalorieComparison #FoodTok #nutritiontok&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7674564734724607254&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7646032640717393174&quot;,
+      &quot;views&quot;: 841,
+      &quot;likes&quot;: 3,
+      &quot;comments&quot;: 0,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 1,
+      &quot;created&quot;: 1780230709,
+      &quot;hook&quot;: &quot;Want to lose weight? Start with this McDonald&#39;s meal #weightlosstransformation #mcdonaldsccsing #ai&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7646032640717393174&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7642613436160953622&quot;,
+      &quot;views&quot;: 833,
+      &quot;likes&quot;: 4,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 1,
+      &quot;created&quot;: 1779434618,
+      &quot;hook&quot;: &quot;Can AI really detect shawarma calories? #ai #fitness #calories #gym #weightloss #food&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7642613436160953622&quot;
+    }
+  ],
+  &quot;recentVideos&quot;: [
+    {
+      &quot;id&quot;: &quot;7689047958762867990&quot;,
+      &quot;views&quot;: 578,
+      &quot;likes&quot;: 6,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 0,
+      &quot;created&quot;: 1790245991,
+      &quot;hook&quot;: &quot;AI Missed an Ingredient… So I Added This 👀🍗 #CalAI #CalorieTracker #FoodTracking #AITools #fitnesstok&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7689047958762867990&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7685041217838517526&quot;,
+      &quot;views&quot;: 115,
+      &quot;likes&quot;: 1,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 0,
+      &quot;created&quot;: 1789313099,
+      &quot;hook&quot;: &quot;I Made My AI Calorie Tracker Smarter 🤖🍗 #CalAI #CalorieTracker #AITools #FoodTracking #fitnesstok&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7685041217838517526&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7680182465251560726&quot;,
+      &quot;views&quot;: 681,
+      &quot;likes&quot;: 2,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 1,
+      &quot;created&quot;: 1788181836,
+      &quot;hook&quot;: &quot;I Added New AI Features to My Calorie Tracker 🤖🍗 #CalAI #CalorieTracker #AI #FitnessApp #MacroTracking&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7680182465251560726&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7678659478056619286&quot;,
+      &quot;views&quot;: 255,
+      &quot;likes&quot;: 1,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 0,
+      &quot;created&quot;: 1787827234,
+      &quot;hook&quot;: &quot;🥩 Steak: GOOD or BAD for the Gym? 💪👀 #GymTok #Steak #HighProtein #Fitness #CalAI&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7678659478056619286&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7678274363619167510&quot;,
+      &quot;views&quot;: 803,
+      &quot;likes&quot;: 1,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 0,
+      &quot;created&quot;: 1787737568,
+      &quot;hook&quot;: &quot;420 Calories in ONE Coffee?! ☕😳 Scan It With AI #CalAI #CalorieTracker #AIFoodScanner #coffee #Fitness&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7678274363619167510&quot;
+    },
+    {
+      &quot;id&quot;: &quot;7677189371405126934&quot;,
+      &quot;views&quot;: 846,
+      &quot;likes&quot;: 2,
+      &quot;comments&quot;: 1,
+      &quot;shares&quot;: 0,
+      &quot;saves&quot;: 0,
+      &quot;created&quot;: 1787484952,
+      &quot;hook&quot;: &quot;🍗 KFC vs Pasta 🍝 Which Has More Calories?! 😳 #KFC #Pasta #CalorieComparison #CalorieTracker #CalAI&quot;,
+      &quot;isAd&quot;: false,
+      &quot;url&quot;: &quot;https://www.tiktok.com/@getcalai/video/7677189371405126934&quot;
+    }
+  ]
+}</pre></div></details><h3>SEO &amp; AI search</h3><details class="ev" id="ev-E10"><summary><span class="eid">E10</span><span class="et">Sitemap: 127 URLs, 0 programmatic page families, 103 content updates in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-10-18 · <a href="http://calai.app/sitemap-index.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;totalUrls&quot;: 127,
+  &quot;sections&quot;: [
+    {
+      &quot;path&quot;: &quot;/blog&quot;,
+      &quot;count&quot;: 103,
+      &quot;examples&quot;: [
+        &quot;/blog/15,000-steps-calories/&quot;,
+        &quot;/blog/500-calorie-meals-for-weight-loss/&quot;,
+        &quot;/blog/active-calories-vs-total-calories/&quot;,
+        &quot;/blog/active-vs-resting-calories/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 103
+    },
+    {
+      &quot;path&quot;: &quot;/(root pages)&quot;,
+      &quot;count&quot;: 19,
+      &quot;examples&quot;: [
+        &quot;/access/&quot;,
+        &quot;/accessibility-android/&quot;,
+        &quot;/accessibility/&quot;,
+        &quot;/account/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 19
+    },
+    {
+      &quot;path&quot;: &quot;/shop&quot;,
+      &quot;count&quot;: 2,
+      &quot;examples&quot;: [
+        &quot;/shop/checkout/&quot;,
+        &quot;/shop/order-complete/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 2
+    },
+    {
+      &quot;path&quot;: &quot;/&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/ios&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/ios/login/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/jobs&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/jobs/ios-dev/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 1
+    }
+  ],
+  &quot;locales&quot;: [],
+  &quot;patterns&quot;: {
+    &quot;comparison&quot;: 24,
+    &quot;alternatives&quot;: 4,
+    &quot;integrations&quot;: 0,
+    &quot;templates&quot;: 0,
+    &quot;tools&quot;: 0,
+    &quot;glossary&quot;: 0,
+    &quot;useCases&quot;: 0,
+    &quot;locations&quot;: 0,
+    &quot;howTo&quot;: 13,
+    &quot;listicles&quot;: 8
+  },
+  &quot;blogPostsLast30d&quot;: 103,
+  &quot;blogPostsLast90d&quot;: 103,
+  &quot;sitemapsRead&quot;: [
+    &quot;http://calai.app/sitemap-index.xml&quot;,
+    &quot;https://www.calai.app/sitemap-0.xml&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E11"><summary><span class="eid">E11</span><span class="et">AI-search stance: no llms.txt; no AI bots blocked</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-10-18 · <a href="https://calai.app/robots.txt" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;robots&quot;: {
+    &quot;sitemaps&quot;: [
+      &quot;http://calai.app/sitemap-index.xml&quot;
+    ],
+    &quot;aiBots&quot;: {
+      &quot;GPTBot&quot;: &quot;unspecified&quot;,
+      &quot;OAI-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;ChatGPT-User&quot;: &quot;unspecified&quot;,
+      &quot;ClaudeBot&quot;: &quot;unspecified&quot;,
+      &quot;Claude-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;PerplexityBot&quot;: &quot;unspecified&quot;,
+      &quot;Google-Extended&quot;: &quot;unspecified&quot;,
+      &quot;CCBot&quot;: &quot;unspecified&quot;,
+      &quot;Applebot-Extended&quot;: &quot;unspecified&quot;,
+      &quot;Bytespider&quot;: &quot;unspecified&quot;
+    },
+    &quot;disallowCount&quot;: 0
+  },
+  &quot;llmsTxt&quot;: null
+}</pre></div></details><details class="ev" id="ev-E12"><summary><span class="eid">E12</span><span class="et">Top Google results for site:calai.app</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-10-18 · <a href="https://www.google.com/search?q=site:calai.app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;title&quot;: &quot;Cal AI | Download Today&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/&quot;,
+    &quot;description&quot;: &quot;Meet Cal AI, the AI-powered app for easy calorie tracking. Snap a photo, scan a barcode, or describe your meal and get instant calorie and nutrient info.&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Cal AI Payment Forms&quot;,
+    &quot;url&quot;: &quot;https://forms.calai.app/&quot;,
+    &quot;description&quot;: &quot;Input your payment details for Cal AI.&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Privacy Notice - Cal AI&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/privacy&quot;,
+    &quot;description&quot;: &quot;May 21, 2026 ... Residents of the State of California have the right to request information from Cal AI regarding other companies to whom the company has ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Accessibility Statement for Cal AI – Calorie Tracker (iOS App)&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/access&quot;,
+    &quot;description&quot;: &quot;App Platform and Accessibility Integration. Cal AI is built natively for Apple iOS and is optimized for use on iPhones. Our development team has taken ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;FAQ - Cal AI&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/faq&quot;,
+    &quot;description&quot;: &quot;My steps aren&#39;t showing up in CalAI · iPhone / Apple Health: In CalAI, swipe right on the calories screen → tap \&quot;Connect with Apple Health.\&quot; · Android / Google ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Terms of Service - Cal AI&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/tos&quot;,
+    &quot;description&quot;: &quot;Nov 28, 2025 ... Company, We, Us, or Ourmeans Cal AI, Inc., a Delaware corporation, with a mailing address at 160 W. Camino Real #594, Boca Raton, FL 33432, ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Sweepstakes Official Rules - Cal AI&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/sweepstakes&quot;,
+    &quot;description&quot;: &quot;Participants shall receive one automatic entry after they successfully complete and submit a survey. Or, to enter without submitting a survey, you may email ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Blog | Cal AI&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/blog&quot;,
+    &quot;description&quot;: &quot;Our Blog · Is the Zone Diet Healthy? · Can You Drink Protein Shakes While Intermittent Fasting · Why Am I Gaining Weight in a Calorie Deficit? · How Long Does ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Groups | Cal AI&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/groups&quot;,
+    &quot;description&quot;: &quot;Healthy habits feel easier when you do them with friends. Join groups and stay connected with friends to support one another in maintaining consistent ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Login - Cal AI&quot;,
+    &quot;url&quot;: &quot;https://www.calai.app/login&quot;,
+    &quot;description&quot;: &quot;Welcome back. Sign in to your Cal AI account. Continue with Google Continue with Apple. Download Cal AI. Google Play. Legal. Privacy Policy · Terms of use ...&quot;
+  }
+]</pre></div></details><h3>Founders &amp; people</h3><details class="ev" id="ev-E23"><summary><span class="eid">E23</span><span class="et">Founders/leaders: Zach Yadegari (Founder) · 24,154 LI followers · X 86,570; Henry Langmack (Founder) · 1,184 LI followers · X 5,709; I&#39;s Teen (Founder); Babak Hassibi (Founder)</span></summary><div class="ev-body"><p class="ev-meta">founders · observed 2026-10-18 · <a href="https://www.google.com/search?q=%22Cal%20AI%22%20founder" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;name&quot;: &quot;Zach Yadegari&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 4,
+    &quot;sources&quot;: [
+      &quot;linkedin_search&quot;,
+      &quot;google_snippet&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.linkedin.com/in/zachyadegari&quot;,
+      &quot;https://superwall.com/case-studies/cal-ai&quot;,
+      &quot;https://www.productmarketfit.tech/p/18-years-old-and-12m-arr-how-two&quot;,
+      &quot;https://www.instagram.com/p/DeR9mPZkcTP/&quot;,
+      &quot;https://creatordb.app/creatorstats/zachyadegari/&quot;,
+      &quot;https://mealthinker.com/blog/myfitnesspal-acquires-cal-ai&quot;,
+      &quot;https://www.instagram.com/reel/DVggpeZCZo5/?hl=en&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;,
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/zachyadegari&quot;,
+    &quot;photo&quot;: &quot;https://media.licdn.com/dms/image/v2/D4E03AQFbsGHpn7dpfg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1724109021488?e=2147483647&amp;v=beta&amp;t=fk4Jce53obwQbix0f7YjWKw4EZfSpJpufqeD6g54ogU&quot;,
+    &quot;linkedinFollowers&quot;: 24154,
+    &quot;location&quot;: &quot;Roslyn, New York, United States&quot;,
+    &quot;recentPosts&quot;: [
+      {
+        &quot;date&quot;: &quot;2026-09-15&quot;,
+        &quot;title&quot;: &quot;Everyone’s been asking what’s next after selling Cal AI. Introducing Persona. Others couldn’t figure out the interface, we did. https://lnkd.in/g8tWckHX&quot;,
+        &quot;url&quot;: &quot;https://www.linkedin.com/posts/zachyadegari_everyones-been-asking-whats-next-after-activity-7505660761181085696-dD4y&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2025-05-26&quot;,
+        &quot;title&quot;: &quot;Had a blast at MAU Vegas&quot;,
+        &quot;url&quot;: &quot;https://www.linkedin.com/posts/zachyadegari_had-a-blast-at-mau-vegas-activity-7332860587728642050-ZayX&quot;
+      },
+      {
+        &quot;date&quot;: &quot;2023-08-02&quot;,
+        &quot;title&quot;: &quot;Late post but came up in my camera roll and decided it’s worth uploading. Also first post. Had a lot of fun and met a lot of cool people at Techstars, June 202…&quot;,
+        &quot;url&quot;: &quot;https://www.linkedin.com/posts/zachyadegari_late-post-but-came-up-in-my-camera-roll-and-activity-7092603878667358208-iCNg&quot;
+      }
+    ],
+    &quot;articles&quot;: [],
+    &quot;postsRecently&quot;: false,
+    &quot;x&quot;: {
+      &quot;handle&quot;: &quot;zach_yadegari&quot;,
+      &quot;followers&quot;: 86570,
+      &quot;bio&quot;: &quot;19. Forbes 30u30. https://t.co/kzOxNGZoSP (acquired) @yourpersona ✡️&quot;,
+      &quot;url&quot;: &quot;https://x.com/zach_yadegari&quot;
+    },
+    &quot;recentXPostCount&quot;: 20
+  },
+  {
+    &quot;name&quot;: &quot;Henry Langmack&quot;,
+    &quot;confidence&quot;: &quot;medium&quot;,
+    &quot;score&quot;: 2,
+    &quot;sources&quot;: [
+      &quot;google_snippet&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://superwall.com/case-studies/cal-ai&quot;,
+      &quot;https://www.productmarketfit.tech/p/18-years-old-and-12m-arr-how-two&quot;,
+      &quot;https://mealthinker.com/blog/myfitnesspal-acquires-cal-ai&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;,
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/henrylangmack&quot;,
+    &quot;photo&quot;: &quot;https://media.licdn.com/dms/image/v2/D4E03AQEeuRfJQx-gNQ/profile-displayphoto-scale_200_200/B4EZsGLp3uGcAY-/0/1765335280707?e=2147483647&amp;v=beta&amp;t=kTcYdvg1X2VP9a22HPPUS4VVGJUHYWg1VYEtChTa8r4&quot;,
+    &quot;linkedinFollowers&quot;: 1184,
+    &quot;location&quot;: &quot;United States&quot;,
+    &quot;recentPosts&quot;: [],
+    &quot;articles&quot;: [],
+    &quot;postsRecently&quot;: false,
+    &quot;x&quot;: {
+      &quot;handle&quot;: &quot;henrylangmack&quot;,
+      &quot;followers&quot;: 5709,
+      &quot;bio&quot;: &quot;19. Making fun products Exited @calai_app, Cofounder @rifttravel&quot;,
+      &quot;url&quot;: &quot;https://x.com/henrylangmack&quot;
+    }
+  },
+  {
+    &quot;name&quot;: &quot;I&#39;s Teen&quot;,
+    &quot;confidence&quot;: &quot;medium&quot;,
+    &quot;score&quot;: 2,
+    &quot;sources&quot;: [
+      &quot;google_snippet&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://valueaddvc.com/pulse/cal-ai-30m-revenue-myfitnesspal-acquisition-2026&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;
+  },
+  {
+    &quot;name&quot;: &quot;Babak Hassibi&quot;,
+    &quot;confidence&quot;: &quot;medium&quot;,
+    &quot;score&quot;: 2,
+    &quot;sources&quot;: [
+      &quot;google_snippet&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.instagram.com/popular/cal-ai-founders-and-team/&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;
+  }
+]</pre></div></details><h3>Community &amp; launches</h3><details class="ev" id="ev-E14"><summary><span class="eid">E14</span><span class="et">No Hacker News submissions of the domain</span></summary><div class="ev-body"><p class="ev-meta">hackernews · observed 2026-10-18 · <a href="https://hn.algolia.com/?query=calai.app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[]</pre></div></details><details class="ev" id="ev-E15"><summary><span class="eid">E15</span><span class="et">Reddit marketing: 0 brand/founder posts, 0 brand/founder replies in big threads</span></summary><div class="ev-body"><p class="ev-meta">reddit · derived 2026-10-18 · <a href="https://www.reddit.com/search/?q=Cal%20AI" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;affiliatedPosts&quot;: [],
+  &quot;affiliatedComments&quot;: [],
+  &quot;launchPosts&quot;: [
+    {
+      &quot;id&quot;: &quot;1vfb8li&quot;,
+      &quot;subreddit&quot;: &quot;SaaS&quot;,
+      &quot;title&quot;: &quot;Read this before starting to advertise your SaaS on TikTok&quot;,
+      &quot;author&quot;: &quot;No-Grand3283&quot;,
+      &quot;score&quot;: 562,
+      &quot;comments&quot;: 128,
+      &quot;date&quot;: &quot;2026-08-04&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/SaaS/comments/1vfb8li/read_this_before_starting_to_advertise_your_saas/&quot;,
+      &quot;selfPromo&quot;: true,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1tlwheo&quot;,
+      &quot;subreddit&quot;: &quot;Zepbound&quot;,
+      &quot;title&quot;: &quot;I made it to One-derland today (with pics and a long note)&quot;,
+      &quot;author&quot;: &quot;CleverFeather&quot;,
+      &quot;score&quot;: 250,
+      &quot;comments&quot;: 24,
+      &quot;date&quot;: &quot;2026-05-24&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/Zepbound/comments/1tlwheo/i_made_it_to_onederland_today_with_pics_and_a/&quot;,
+      &quot;selfPromo&quot;: true,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    }
+  ],
+  &quot;ownSubreddit&quot;: null,
+  &quot;note&quot;: &quot;Affiliation is inferred from usernames and phrases like \&quot;I&#39;m the founder\&quot; / \&quot;we built\&quot; — verify before citing as fact.&quot;
+}</pre></div></details><details class="ev" id="ev-E16"><summary><span class="eid">E16</span><span class="et">Reddit mentions: 11 threads naming Cal AI across 11 subreddits, 1 comparison threads, 2 organic mentions in comments</span></summary><div class="ev-body"><p class="ev-meta">reddit · observed 2026-10-18 · <a href="https://www.reddit.com/search/?q=Cal%20AI" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;subreddits&quot;: {
+    &quot;ProductivityApps&quot;: 1,
+    &quot;caloriecount&quot;: 1,
+    &quot;CoachingSoftware&quot;: 1,
+    &quot;cheatonlineschool&quot;: 1,
+    &quot;apps&quot;: 1,
+    &quot;startups&quot;: 1,
+    &quot;DigitalMarketing&quot;: 1,
+    &quot;Myfitnesspal&quot;: 1,
+    &quot;SaaS&quot;: 1,
+    &quot;Zepbound&quot;: 1,
+    &quot;loseit&quot;: 1
+  },
+  &quot;topThreads&quot;: [
+    {
+      &quot;id&quot;: &quot;1vfb8li&quot;,
+      &quot;subreddit&quot;: &quot;SaaS&quot;,
+      &quot;title&quot;: &quot;Read this before starting to advertise your SaaS on TikTok&quot;,
+      &quot;author&quot;: &quot;No-Grand3283&quot;,
+      &quot;score&quot;: 562,
+      &quot;comments&quot;: 128,
+      &quot;date&quot;: &quot;2026-08-04&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/SaaS/comments/1vfb8li/read_this_before_starting_to_advertise_your_saas/&quot;,
+      &quot;selfPromo&quot;: true,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1tlwheo&quot;,
+      &quot;subreddit&quot;: &quot;Zepbound&quot;,
+      &quot;title&quot;: &quot;I made it to One-derland today (with pics and a long note)&quot;,
+      &quot;author&quot;: &quot;CleverFeather&quot;,
+      &quot;score&quot;: 250,
+      &quot;comments&quot;: 24,
+      &quot;date&quot;: &quot;2026-05-24&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/Zepbound/comments/1tlwheo/i_made_it_to_onederland_today_with_pics_and_a/&quot;,
+      &quot;selfPromo&quot;: true,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1op7i4k&quot;,
+      &quot;subreddit&quot;: &quot;loseit&quot;,
+      &quot;title&quot;: &quot;Thanks, r/loseit! I Just hit my goal weight! Lost 33 pounds in 4 months. 45M, 5&#39;6\&quot;, 187 to 154 pounds. I went from obese to overweight to \&quot;normal\&quot; BMI. The thing that worked for m…&quot;,
+      &quot;author&quot;: &quot;seeing_red415&quot;,
+      &quot;score&quot;: 213,
+      &quot;comments&quot;: 19,
+      &quot;date&quot;: &quot;2025-11-05&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/loseit/comments/1op7i4k/thanks_rloseit_i_just_hit_my_goal_weight_lost_33/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1r5ngfj&quot;,
+      &quot;subreddit&quot;: &quot;caloriecount&quot;,
+      &quot;title&quot;: &quot;Do NOT use Cal AI to track calories&quot;,
+      &quot;author&quot;: &quot;StatureDelaware&quot;,
+      &quot;score&quot;: 20,
+      &quot;comments&quot;: 17,
+      &quot;date&quot;: &quot;2026-02-15&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/caloriecount/comments/1r5ngfj/do_not_use_cal_ai_to_track_calories/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1pwi5xo&quot;,
+      &quot;subreddit&quot;: &quot;Myfitnesspal&quot;,
+      &quot;title&quot;: &quot;Tested MyFitnessPal, Cal AI, and meetaugust for a month - honest comparison&quot;,
+      &quot;author&quot;: null,
+      &quot;score&quot;: 16,
+      &quot;comments&quot;: 20,
+      &quot;date&quot;: &quot;2025-12-26&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/Myfitnesspal/comments/1pwi5xo/tested_myfitnesspal_cal_ai_and_meetaugust_for_a/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1sn4up8&quot;,
+      &quot;subreddit&quot;: &quot;CoachingSoftware&quot;,
+      &quot;title&quot;: &quot;CalAI just got pulled from the App Store — and it exposes a bigger problem with AI calorie tracking&quot;,
+      &quot;author&quot;: &quot;r1setraining&quot;,
+      &quot;score&quot;: 11,
+      &quot;comments&quot;: 13,
+      &quot;date&quot;: &quot;2026-04-16&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/CoachingSoftware/comments/1sn4up8/calai_just_got_pulled_from_the_app_store_and_it/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1tkd9kp&quot;,
+      &quot;subreddit&quot;: &quot;DigitalMarketing&quot;,
+      &quot;title&quot;: &quot;How Cal AI hit $50M ARR and got acquired by MyFitnessPal&quot;,
+      &quot;author&quot;: &quot;Delicious-Pumpkin667&quot;,
+      &quot;score&quot;: 10,
+      &quot;comments&quot;: 15,
+      &quot;date&quot;: &quot;2026-05-22&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/DigitalMarketing/comments/1tkd9kp/how_cal_ai_hit_50m_arr_and_got_acquired_by/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    },
+    {
+      &quot;id&quot;: &quot;1rnjzqs&quot;,
+      &quot;subreddit&quot;: &quot;startups&quot;,
+      &quot;title&quot;: &quot;I will not promote - How did Cal AI do it? What is behind the success?&quot;,
+      &quot;author&quot;: &quot;lulu0925&quot;,
+      &quot;score&quot;: 7,
+      &quot;comments&quot;: 12,
+      &quot;date&quot;: &quot;2026-03-07&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/startups/comments/1rnjzqs/i_will_not_promote_how_did_cal_ai_do_it_what_is/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: false
+    }
+  ],
+  &quot;comparisonThreads&quot;: [
+    {
+      &quot;id&quot;: &quot;1w5j521&quot;,
+      &quot;subreddit&quot;: &quot;ProductivityApps&quot;,
+      &quot;title&quot;: &quot;Does anyone use Cal AI or any other calorie tracker? Any better alternative?&quot;,
+      &quot;author&quot;: &quot;darthvadery&quot;,
+      &quot;score&quot;: 1,
+      &quot;comments&quot;: 13,
+      &quot;date&quot;: &quot;2026-09-02&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/ProductivityApps/comments/1w5j521/does_anyone_use_cal_ai_or_any_other_calorie/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: true
+    }
+  ],
+  &quot;askThreads&quot;: [
+    {
+      &quot;id&quot;: &quot;1w5j521&quot;,
+      &quot;subreddit&quot;: &quot;ProductivityApps&quot;,
+      &quot;title&quot;: &quot;Does anyone use Cal AI or any other calorie tracker? Any better alternative?&quot;,
+      &quot;author&quot;: &quot;darthvadery&quot;,
+      &quot;score&quot;: 1,
+      &quot;comments&quot;: 13,
+      &quot;date&quot;: &quot;2026-09-02&quot;,
+      &quot;url&quot;: &quot;https://www.reddit.com/r/ProductivityApps/comments/1w5j521/does_anyone_use_cal_ai_or_any_other_calorie/&quot;,
+      &quot;selfPromo&quot;: false,
+      &quot;affiliated&quot;: false,
+      &quot;comparison&quot;: true
+    }
+  ],
+  &quot;organicMentions&quot;:
+… (clipped, 6,203 chars in evidence.json)</pre></div></details><details class="ev" id="ev-E17"><summary><span class="eid">E17</span><span class="et">Reddit threads ranking on Google for &quot;Cal AI&quot;: 8 (top: Are image-based calorie apps like Cal AI accurate? How does it get ...)</span></summary><div class="ev-body"><p class="ev-meta">reddit · observed 2026-10-18 · <a href="https://www.google.com/search?q=site%3Areddit.com%20%22Cal%20AI%22" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;title&quot;: &quot;Are image-based calorie apps like Cal AI accurate? How does it get ...&quot;,
+    &quot;subreddit&quot;: &quot;Healthy_Recipes&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/Healthy_Recipes/comments/1c21nch/are_imagebased_calorie_apps_like_cal_ai_accurate/&quot;,
+    &quot;snippet&quot;: &quot;Apr 12, 2024 ... ... CAL AI app uses an immense amount of battery even when I&#39;m not actively using it. Way more than mere step tracking such as Apple health and ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;and it exposes a bigger problem with AI calorie tracking - Reddit&quot;,
+    &quot;subreddit&quot;: &quot;fitmeals&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/fitmeals/comments/1sni6eq/calai_just_got_pulled_from_the_app_store_and_it/&quot;,
+    &quot;snippet&quot;: &quot;Apr 16, 2026 ... ... keeping track of calories? 4. 56. Anyone have success using Cal Ai? r/nutrition. • 2y ago. Anyone have success using Cal Ai? 2. 44. Post workout ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Tested MyFitnessPal, Cal AI, and meetaugust for a month - Reddit&quot;,
+    &quot;subreddit&quot;: &quot;Myfitnesspal&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/Myfitnesspal/comments/1pwi5xo/tested_myfitnesspal_cal_ai_and_meetaugust_for_a/&quot;,
+    &quot;snippet&quot;: &quot;Dec 26, 2025 ... Cal AI is much easier - snap a photo, it guesses the calories and macros using recognition tech. Usually gets it right, sometimes way off ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;CAL AI : r/Myfitnesspal - Reddit&quot;,
+    &quot;subreddit&quot;: &quot;Myfitnesspal&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/Myfitnesspal/comments/1i87qvx/cal_ai/&quot;,
+    &quot;snippet&quot;: &quot;Jan 23, 2025 ... As the title says, I recently started using the CAL AI app. Does anyone else use it? I&#39;m 27 years old (M), 190cm tall, and weigh 106kg.&quot;
+  },
+  {
+    &quot;title&quot;: &quot;MyFitnessPal has acquired Cal AI, the viral calorie app built by teens&quot;,
+    &quot;subreddit&quot;: &quot;technology&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/technology/comments/1riw8m7/myfitnesspal_has_acquired_cal_ai_the_viral/&quot;,
+    &quot;snippet&quot;: &quot;Mar 2, 2026 ... After wooing Cal AI for months, MyFitnessPal has successfully acquired its up-and-coming rival, Cal AI, the app built by teens soaring on the ...&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Cal AI… thoughts? : r/workout - Reddit&quot;,
+    &quot;subreddit&quot;: &quot;workout&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/workout/comments/1jnk6kf/cal_ai_thoughts/&quot;,
+    &quot;snippet&quot;: &quot;Mar 30, 2025 ... Award this post. Report. Cal AI… thoughts? I&#39;m seeing a bunch of ads from this app. Have any of you tried it, and what are your thoughts? Upvote&quot;
+  },
+  {
+    &quot;title&quot;: &quot;How Cal AI hit $50M ARR and got acquired by MyFitnessPal - Reddit&quot;,
+    &quot;subreddit&quot;: &quot;DigitalMarketing&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/DigitalMarketing/comments/1tkd9kp/how_cal_ai_hit_50m_arr_and_got_acquired_by/&quot;,
+    &quot;snippet&quot;: &quot;May 22, 2026 ... 10 votes, 15 comments. I&#39;ve deep-dived into the Cal AI acquisition and most people are completely missing why this worked.&quot;
+  },
+  {
+    &quot;title&quot;: &quot;better. AI Calorie Tracker is now 100% free! Every feature ... - Reddit&quot;,
+    &quot;subreddit&quot;: &quot;iosapps&quot;,
+    &quot;url&quot;: &quot;https://www.reddit.com/r/iosapps/comments/1tkdv1e/better_ai_calorie_tracker_is_now_100_free_every/&quot;,
+    &quot;snippet&quot;: &quot;May 22, 2026 ... ... Cal AI it was crowded. That is most probably the reason why you havent gotten any traction. I see a trend where a lot of «new developers ...&quot;
+  }
+]</pre></div></details><h3>Apps</h3><details class="ev" id="ev-E9"><summary><span class="eid">E9</span><span class="et">App Store: Cal AI - Calorie Tracker — 371,236 ratings, 4.80★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-10-18 · <a href="https://apps.apple.com/us/app/cal-ai-calorie-tracker/id6480417616?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;name&quot;: &quot;Cal AI - Calorie Tracker&quot;,
+  &quot;seller&quot;: &quot;Viral Development LLC&quot;,
+  &quot;sellerUrl&quot;: &quot;https://www.calai.app/&quot;,
+  &quot;genres&quot;: [
+    &quot;Health &amp; Fitness&quot;,
+    &quot;Food &amp; Drink&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 371236,
+  &quot;rating&quot;: 4.80342,
+  &quot;firstReleased&quot;: &quot;2024-04-08T07:00:00Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2026-10-13T19:50:02Z&quot;,
+  &quot;version&quot;: &quot;26.41.0&quot;,
+  &quot;releaseNotes&quot;: &quot;Improvements and tweaks to help you build and be your best&quot;,
+  &quot;description&quot;: &quot;HOW TO USE CAL AI: 1) Answer lifestyle questions to build your plan 2) Snap a photo of your meal* 3) Get your nutritional breakdown* If you want to get your dream body, Cal AI will help you get there with less time spent than anyone else. We aren&#39;t another complicated diet app. We want to empower everyone to be confident in their bodies with minimal time spent, but you have to work hard. We will support you and give you the tools and information you need. If you have any ideas or questions, please email us at team@calai.app. NOTE: We do not offer medical advice. Any and all recommendations should be viewed as suggestions, please consult with a professional and do your own research before trying a new calorie and nutrient plan. *FOOD SCANNING ANALYSIS RESULTS REQUIRE A SUBSCRIPTION TERMS: https://calai.app/tos&quot;,
+  &quot;screenshots&quot;: 4,
+  &quot;contentRating&quot;: &quot;4+&quot;
+}</pre></div></details><details class="ev" id="ev-E13"><summary><span class="eid">E13</span><span class="et">Google Play: Cal AI - Food Calorie Tracker — 1M+ downloads</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-10-18 · <a href="https://play.google.com/store/apps/details?id=com.viraldevelopment.calai&amp;hl=en_US" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;installs&quot;: &quot;1M+&quot;,
+  &quot;description&quot;: &quot;#1 calorie counter &amp; nutrition tracker - snap a photo &amp; track calories easily&quot;
+}</pre></div></details><h3>Positioning over time</h3><details class="ev" id="ev-E18"><summary><span class="eid">E18</span><span class="et">Homepage history: first archived 2022-04-09, 24 monthly snapshots</span></summary><div class="ev-body"><p class="ev-meta">wayback · observed 2026-10-18 · <a href="https://web.archive.org/web/*/calai.app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;firstSeen&quot;: &quot;20220409051056&quot;,
+  &quot;monthlySnapshots&quot;: 24,
+  &quot;history&quot;: [
+    {
+      &quot;date&quot;: &quot;2022-04-09&quot;,
+      &quot;title&quot;: &quot;Calai app - Home&quot;,
+      &quot;h1&quot;: &quot;&quot;,
+      &quot;description&quot;: &quot;Distraction free calendar. Keep organised without the clutter.&quot;,
+      &quot;ctas&quot;: [
+        &quot;Join the Waitlist&quot;
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2024-10-03&quot;,
+      &quot;title&quot;: &quot;Cal AI | Download Today&quot;,
+      &quot;h1&quot;: &quot;Track your calories with just a picture.&quot;,
+      &quot;description&quot;: &quot;Introducing Cal AI, the AI-powered app that simplifies calorie tracking. Snap a photo or scan a barcode, and Cal AI instantly calculates calories and nutrients. Stay on track with personalized insights and smart reminde…&quot;,
+      &quot;ctas&quot;: [
+        &quot;Download&quot;
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2025-10-10&quot;,
+      &quot;title&quot;: &quot;Cal AI | Download Today&quot;,
+      &quot;h1&quot;: &quot;Meet Cal AI Track your calories with just a picture&quot;,
+      &quot;description&quot;: &quot;Download Today&quot;,
+      &quot;ctas&quot;: [
+        &quot;Claim My Free Trial&quot;
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2026-04-08&quot;,
+      &quot;title&quot;: &quot;Cal AI | Download Today&quot;,
+      &quot;h1&quot;: &quot;Meet Cal AI Track your calories with just a picture&quot;,
+      &quot;description&quot;: &quot;Download Today&quot;,
+      &quot;ctas&quot;: [
+        &quot;Claim My Free Trial&quot;
+      ]
+    },
+    {
+      &quot;date&quot;: &quot;2026-10-03&quot;,
+      &quot;title&quot;: &quot;Cal AI | Download Today&quot;,
+      &quot;h1&quot;: &quot;Meet Cal AI Track your calories with just a picture&quot;,
+      &quot;description&quot;: &quot;Download Today&quot;,
+      &quot;ctas&quot;: [
+        &quot;Request a refund from Apple&quot;,
+        &quot;Request your Google Play refund&quot;,
+        &quot;Claim My Free Trial&quot;
+      ]
+    }
+  ]
+}</pre></div></details></section>
+<footer><p>Generated by <a href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">REM</a>, free and open source · <code>npx reverse-engineer-marketing &lt;url&gt;</code></p><p>Need UGC creatives to run what you found? <a href="https://dansugc.com/?utm_source=rem&utm_medium=html_export&utm_campaign=reverse-engineer-marketing" rel="noopener">DansUGC</a>, real-creator UGC for your ads.</p><p class="muted">Harness v2 (be4e28a2e9a0) · REM v0.1.0 · 2026-10-18T14:28:50.309Z</p></footer>
+</div>
+<script>(function(){
+var d=document;
+function panelFor(host,id){var list=host.tagName==="LI"?host.children:[];for(var i=0;i<list.length;i++){if(list[i].classList.contains("ev-inline")&&list[i].getAttribute("data-ev")===id)return list[i];}
+for(var n=host.nextElementSibling;n&&n.classList.contains("ev-inline");n=n.nextElementSibling){if(n.getAttribute("data-ev")===id)return n;}return null;}
+d.addEventListener("click",function(e){
+var x=e.target.closest&&e.target.closest(".ev-close");if(x){var p=x.closest(".ev-inline");if(p){var o=d.querySelector('a.cite[aria-expanded="true"][data-ev="'+p.getAttribute("data-ev")+'"]');p.remove();if(o){o.setAttribute("aria-expanded","false");o.focus();}}return;}
+var a=e.target.closest&&e.target.closest("a.cite");if(!a)return;
+var id=a.getAttribute("data-ev"),src=d.getElementById("ev-"+id);if(!src||a.closest(".ev-inline"))return;
+e.preventDefault();
+var host=a.closest("li,p,blockquote,h2,h3,h4,table")||a.parentNode;
+var open=panelFor(host,id);if(open){open.remove();a.setAttribute("aria-expanded","false");return;}
+var p=d.createElement("div");p.className="ev-inline";p.setAttribute("data-ev",id);p.setAttribute("role","region");
+var h=d.createElement("div");h.className="ev-head";var t=d.createElement("b");t.textContent=src.querySelector(".eid").textContent+" · "+src.querySelector(".et").textContent;
+var c=d.createElement("button");c.type="button";c.className="ev-close";c.setAttribute("aria-label","Close evidence");c.textContent="✕";h.appendChild(t);h.appendChild(c);
+p.setAttribute("aria-label","Evidence "+id);p.appendChild(h);p.appendChild(src.querySelector(".ev-body").cloneNode(true));
+if(host.tagName==="LI")host.appendChild(p);else host.parentNode.insertBefore(p,host.nextSibling);
+a.setAttribute("aria-expanded","true");
+});
+function openHash(){var h=location.hash;if(/^#ev-E\d+$/.test(h)){var el=d.getElementById(h.slice(1));if(el)el.open=true;}}
+window.addEventListener("hashchange",openHash);openHash();
+window.addEventListener("beforeprint",function(){d.querySelectorAll("details.ev").forEach(function(x){x.open=true;});});
+d.querySelectorAll("img.logo").forEach(function(img){img.addEventListener("error",function(){var next=(img.getAttribute("data-next")||"").split(" ").filter(Boolean);if(next.length){img.setAttribute("data-next",next.slice(1).join(" "));img.src=next[0];}else{img.hidden=true;var f=img.nextElementSibling;if(f)f.hidden=false;}});});
+d.querySelectorAll("img[data-hide-on-error]").forEach(function(img){img.addEventListener("error",function(){img.remove();});});
+})();</script>
+</body>
+</html>
