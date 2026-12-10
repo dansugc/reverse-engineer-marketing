@@ -6,7 +6,8 @@ REM runs on your machine and reads public data. Here is what it can and cannot t
 
 - Keys are read from environment variables, a local `.env`, or `~/.config/reverse-engineer-marketing/config.json` (written by the web app with file mode `600`). They are never written to reports, evidence bundles, logs, the disk cache, or API responses. `/api/status` and `rem doctor` only say whether a key is set.
 - The Scrape Creators key is sent only to `api.scrapecreators.com` (as a header). The Anthropic key is used only by the official Anthropic SDK.
-- Subscription engines (Claude Code, Codex) run your installed CLI with `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` and `OPENAI_API_KEY` removed from their environment, so they use your logged-in plan and never see your API keys.
+- Subscription engines (Claude Code, Codex) run your installed CLI with `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `OPENAI_API_KEY`, `REM_OPENAI_API_KEY` and `SCRAPECREATORS_API_KEY` removed from their environment, so they use your logged-in plan and never see your API keys.
+- The OpenAI-compatible engine (`REM_OPENAI_BASE_URL`, `REM_OPENAI_API_KEY`, `REM_OPENAI_MODEL`) sends `REM_OPENAI_API_KEY` only to the origin of `REM_OPENAI_BASE_URL`, as a bearer token. It never follows redirects (a 3xx is an error), refuses base URLs with credentials, a query or a fragment, and allows plain `http://` only for `localhost`, `127.0.0.1` and `[::1]` (local model servers); everything else must be `https://`. The key is removed from any error text it shows.
 - The response cache (`~/.cache/reverse-engineer-marketing`) stores API responses keyed by a hash of the request URL. It contains scraped public data, never keys.
 
 ## Collected content is untrusted
