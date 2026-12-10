@@ -3,7 +3,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { spawn } from "node:child_process";
 import { applyConfig } from "./config.js";
-import { detectEngines, ENGINE_IDS, openAIConfig, writeReport, type EngineId } from "./engines.js";
+import { askEngine, detectEngines, ENGINE_IDS, openAIConfig, writeReport, type EngineId } from "./engines.js";
 import { AREAS, reverseEngineer, VERSION, type Area } from "./index.js";
 import { renderHtml } from "./report/html.js";
 import { renderMarkdown } from "./report/markdown.js";
@@ -38,6 +38,7 @@ Options
   --handle <platform=name>  override a discovered handle, e.g. --handle tiktok=notionhq
   --engine <id>             who writes the report: ${ENGINE_IDS.join(", ")}
                             (default: anthropic-api if ANTHROPIC_API_KEY is set, else openai-compatible if configured)
+  --geo-check               also ask the report engine 3–5 category questions and record whether it names the brand
   --model <id>              model for the report (default claude-opus-5 on the Anthropic API)
   --max-credits <n>         Scrape Creators budget per run (default 50)
   --port <n>                web app port (default 4321)
@@ -87,10 +88,12 @@ async function main(argv: string[]): Promise<number> {
   const handles = Object.fromEntries(([] as string[]).concat(args.handle ?? []).map(h => h.split("=") as [string, string]).filter(([k, v]) => k && v));
 
   // Resolve the report writer before collecting, so a bad --engine fails fast.
-  const engine = args["no-ai"] || args.json ? null : await pickEngine(args.engine ? String(args.engine) : undefined);
+  const engine = (args["no-ai"] || args.json) && !args["geo-check"] ? null : await pickEngine(args.engine ? String(args.engine) : undefined);
+  if (args["geo-check"] && !engine) throw new Error("--geo-check needs a report engine: pass --engine claude-code (or codex / anthropic-api / openai-compatible)");
+  const geoCheck = args["geo-check"] && engine ? { engine, ask: (q: string) => askEngine(engine, q, { model: args.model }) } : undefined;
 
   const t0 = Date.now();
-  const bundle = await reverseEngineer(cmd, { only, handles, maxCredits: args["max-credits"] ? Number(args["max-credits"]) : undefined, log });
+  const bundle = await reverseEngineer(cmd, { only, handles, maxCredits: args["max-credits"] ? Number(args["max-credits"]) : undefined, log, geoCheck });
   log(`✓ ${bundle.evidence.length} evidence items, ${bundle.unknowns.length} unknowns in ${((Date.now() - t0) / 1000).toFixed(1)}s${bundle.credits.scrapecreators != null ? ` (${bundle.credits.scrapecreators} credits)` : ""}`);
 
   if (args.json) {
@@ -232,7 +235,7 @@ interface Args {
 
 function parseArgs(argv: string[]): Args {
   const out: Args = { _: [] };
-  const flags = new Set(["no-ai", "json", "quiet", "help", "version", "no-open", "yes", "dry-run", "html"]);
+  const flags = new Set(["no-ai", "json", "quiet", "help", "version", "no-open", "yes", "dry-run", "html", "geo-check"]);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     if (a === "-q") out.quiet = true;

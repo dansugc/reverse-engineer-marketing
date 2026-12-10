@@ -1,3 +1,4 @@
+import { geoQuestions, modelQuestions, runGeoCheck } from "./analyze/geo-check.js";
 import { scorecard, type ChannelScore } from "./analyze/scorecard.js";
 import { runSource, skip, type Ctx } from "./context.js";
 import { EvidenceStore, type ContentItem, type Evidence, type SourceRun, type Unknown } from "./evidence.js";
@@ -38,6 +39,8 @@ export interface RunOptions {
   log?: (msg: string) => void;
   /** Structured progress for UIs: website first, then the areas in parallel. */
   onStage?: (stage: "website" | Area, state: "start" | "done" | "error", detail?: string) => void;
+  /** Optional GEO answer check: ask an assistant the category questions a buyer would ask and record whether it names the brand. */
+  geoCheck?: { engine: string; ask: (question: string) => Promise<string> };
 }
 
 export interface EvidenceBundle {
@@ -104,6 +107,25 @@ export async function reverseEngineer(input: string, opts: RunOptions = {}): Pro
       return timed(area, RUN_LABELS[area], fn);
     }),
   );
+
+  if (opts.geoCheck && target.url) {
+    const { engine, ask } = opts.geoCheck;
+    log(`→ GEO answer check with ${engine}`);
+    await runSource(ctx, "geo_check", async () => {
+      const subject = { evidence: store.items, brand: ctx.found.brandName ?? target.brand ?? target.domain ?? input, target };
+      // Questions from the engine (category / job to be done) when it can write them, else from the keyword map.
+      const fromModel = await modelQuestions(subject, ask).catch(() => []);
+      const questionSource = fromModel.length >= 3 ? "model" : "keyword map";
+      const geo = await runGeoCheck(subject, ask, fromModel.length >= 3 ? fromModel : geoQuestions(subject));
+      if (geo.asked && geo.questions.every(q => q.error)) throw new Error(`every question failed: ${geo.questions[0]!.error}`);
+      store.add({
+        source: "seo",
+        kind: "observation",
+        title: `GEO answer check: ${engine} named the brand in ${geo.cited}/${geo.asked} category answers`,
+        data: { engine, questionSource, note: "One model, no web search, one sample per question: a proxy for AI-assistant visibility, not a measurement.", ...geo },
+      });
+    });
+  }
 
   const harness = loadHarness();
   const logos = rankLogos(ctx.found.logos, target.domain);

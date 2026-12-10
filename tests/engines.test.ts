@@ -123,3 +123,19 @@ describe("subscription CLI environment", () => {
     expect(out).toEqual({ PATH: "/bin", HOME: "/home/u" });
   });
 });
+
+describe("askEngine prompts", () => {
+  it("sends a plain question instead of the harness and evidence when a prompt is given", async () => {
+    let body: any;
+    const fake = (async (_url: URL | string, init: RequestInit) => {
+      body = JSON.parse(String(init.body));
+      return sse([{ choices: [{ delta: { content: "Try MyFitnessPal or Cal AI." }, finish_reason: "stop" }] }, "[DONE]"]);
+    }) as typeof fetch;
+    const res = await openAICompatible({} as EvidenceBundle, { fetch: fake, env: env(), prompt: { system: "You are a helpful assistant.", user: "Best calorie apps?" } });
+    expect(res.markdown).toBe("Try MyFitnessPal or Cal AI.");
+    expect(body.messages).toEqual([
+      { role: "system", content: "You are a helpful assistant." },
+      { role: "user", content: "Best calorie apps?" },
+    ]);
+  });
+});

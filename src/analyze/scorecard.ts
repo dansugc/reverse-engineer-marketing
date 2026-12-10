@@ -133,10 +133,17 @@ export function scorecard(store: EvidenceStore): ChannelScore[] {
   } else set("seo", "unknown", 0, "SEO source failed", []);
 
   const geo = store.find("seo", "AI-search stance");
-  if (geo) {
-    const g = d(geo);
+  const geoCheck = store.find("seo", "GEO answer check");
+  if (geo || geoCheck) {
+    const g = geo ? d(geo) : {};
     const blocked = Object.entries(g.robots?.aiBots ?? {}).filter(([, v]) => v === "blocked").map(([k]) => k);
-    set("geo", g.llmsTxt ? "active" : "none", g.llmsTxt ? 1 : 0, `${g.llmsTxt ? "llms.txt published" : "no llms.txt"}${blocked.length ? `; blocks ${blocked.join(", ")}` : ""}`, [geo]);
+    const c = geoCheck ? d(geoCheck) : null;
+    const ratio = c?.asked ? c.cited / c.asked : 0;
+    // Being named in assistant answers is the outcome; llms.txt is only intent.
+    const strength = c ? (ratio >= 0.6 ? 3 : ratio >= 0.3 ? 2 : ratio > 0 ? 1 : g.llmsTxt ? 1 : 0) : g.llmsTxt ? 1 : 0;
+    const status = c?.cited || g.llmsTxt ? "active" : "none";
+    const parts = [geo ? (g.llmsTxt ? "llms.txt published" : "no llms.txt") : "", blocked.length ? `blocks ${blocked.join(", ")}` : "", c ? `named in ${c.cited}/${c.asked} AI answers (${c.engine})` : ""].filter(Boolean);
+    set("geo", status, strength, parts.join("; "), [geo, geoCheck]);
   }
 
   // People / community / launches --------------------------------------------

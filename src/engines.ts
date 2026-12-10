@@ -8,7 +8,7 @@ import { mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
-import { synthesize, userPrompt } from "./analyze/synthesize.js";
+import { DEFAULT_MODEL, synthesize, userPrompt } from "./analyze/synthesize.js";
 import { loadHarness, systemPrompt } from "./harness.js";
 import type { EvidenceBundle } from "./index.js";
 
@@ -52,6 +52,8 @@ export interface WriteOptions {
   onText?: (delta: string) => void;
   onStatus?: (msg: string) => void;
   signal?: AbortSignal;
+  /** Replace the harness + evidence prompt (used by askEngine for plain questions). */
+  prompt?: { system: string; user: string };
 }
 
 export async function writeReport(engine: EngineId, bundle: EvidenceBundle, opts: WriteOptions = {}): Promise<{ markdown: string; model?: string }> {
@@ -59,12 +61,38 @@ export async function writeReport(engine: EngineId, bundle: EvidenceBundle, opts
   if (opts.model && !/^[A-Za-z0-9][A-Za-z0-9._:/\[\]-]{0,80}$/.test(opts.model)) throw new Error("Invalid model name");
   if (engine === "claude-code") return claudeCode(bundle, opts);
   if (engine === "codex") return codex(bundle, opts);
+  if (engine === "anthropic-api" && opts.prompt) return anthropicAsk(opts.prompt, opts);
   if (engine === "anthropic-api") {
     const res = await synthesize(bundle, { model: opts.model, onText: opts.onText });
     return { markdown: res.markdown, model: res.model };
   }
   if (engine === "openai-compatible") return openAICompatible(bundle, opts);
   throw new Error(`Engine ${engine} does not write reports`);
+}
+
+/** Plain assistant system prompt for askEngine: what a buyer would get, not an analyst. */
+export const ASK_SYSTEM = "You are a helpful assistant. Answer the user's question directly and concisely, naming specific products where relevant. Do not use tools or browse.";
+
+/**
+ * Ask an engine one plain question (no harness, no evidence), e.g. for the GEO answer check.
+ * Same engines and the same key handling as report writing.
+ */
+export async function askEngine(engine: EngineId, question: string, opts: Omit<WriteOptions, "prompt" | "onText"> = {}): Promise<string> {
+  if (engine === "none") throw new Error("The evidence-only engine cannot answer questions");
+  const res = await writeReport(engine, EMPTY_BUNDLE, { ...opts, prompt: { system: ASK_SYSTEM, user: question } });
+  return res.markdown;
+}
+
+// askEngine never reads the bundle: every engine uses opts.prompt instead.
+const EMPTY_BUNDLE = {} as EvidenceBundle;
+
+async function anthropicAsk(prompt: { system: string; user: string }, opts: WriteOptions): Promise<{ markdown: string; model?: string }> {
+  const { default: Anthropic } = await import("@anthropic-ai/sdk");
+  const model = opts.model ?? process.env.REM_MODEL ?? DEFAULT_MODEL;
+  const msg = await new Anthropic().messages.create({ model, max_tokens: 2_000, system: prompt.system, messages: [{ role: "user", content: prompt.user }] }, { signal: opts.signal });
+  const text = msg.content.flatMap(b => (b.type === "text" ? [b.text] : [])).join("").trim();
+  if (!text) throw new Error(`Empty answer from ${model} (stop_reason: ${msg.stop_reason})`);
+  return { markdown: text, model: msg.model };
 }
 
 /** A scratch cwd so the CLIs don't pick up a project's CLAUDE.md / AGENTS.md. */
@@ -97,7 +125,7 @@ function claudeCode(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markd
     "--no-session-persistence",
     "--strict-mcp-config",
     "--setting-sources", "project",
-    "--system-prompt", systemPrompt(loadHarness()),
+    "--system-prompt", opts.prompt?.system ?? systemPrompt(loadHarness()),
   ];
   if (opts.model) args.push("--model", opts.model);
   return new Promise((resolve, reject) => {
@@ -133,7 +161,7 @@ function claudeCode(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markd
       else if (!markdown) reject(new Error(`Claude Code exited ${code} with no output${stderr ? `: ${stderr.trim().slice(-400)}` : ""}`));
       else resolve({ markdown, model });
     });
-    p.stdin.end(userPrompt(bundle));
+    p.stdin.end(opts.prompt?.user ?? userPrompt(bundle));
   });
 }
 
@@ -143,12 +171,12 @@ function codex(bundle: EvidenceBundle, opts: WriteOptions): Promise<{ markdown: 
   args.push("-");
   const prompt = [
     "<instructions>",
-    systemPrompt(loadHarness()),
+    opts.prompt?.system ?? systemPrompt(loadHarness()),
     "</instructions>",
     "",
-    userPrompt(bundle),
+    opts.prompt?.user ?? userPrompt(bundle),
     "",
-    "Do not run shell commands or read files: everything you need is above. Reply with only the Markdown report.",
+    opts.prompt ? "Do not run shell commands or read files. Answer from what you know." : "Do not run shell commands or read files: everything you need is above. Reply with only the Markdown report.",
   ].join("\n");
   return new Promise((resolve, reject) => {
     const p = spawn("codex", args, { cwd: scratchDir(), env: subprocessEnv(), signal: opts.signal });
@@ -258,8 +286,8 @@ export async function openAICompatible(bundle: EvidenceBundle, opts: OpenAIOptio
       stream: true,
       ...(cfg.maxTokens ? { max_tokens: cfg.maxTokens } : {}),
       messages: [
-        { role: "system", content: systemPrompt(loadHarness()) },
-        { role: "user", content: userPrompt(bundle) },
+        { role: "system", content: opts.prompt?.system ?? systemPrompt(loadHarness()) },
+        { role: "user", content: opts.prompt?.user ?? userPrompt(bundle) },
       ],
     }),
   });

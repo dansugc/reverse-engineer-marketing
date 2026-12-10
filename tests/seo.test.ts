@@ -390,3 +390,38 @@ describe("scorecard seo", () => {
     expect(seo.signal).toMatch(/rankings not checked/);
   });
 });
+
+describe("GEO row with an answer check", () => {
+  const withCheck = (cited: number, asked: number, llmsTxt: string | null = null) => {
+    const store = new EvidenceStore();
+    store.add({ source: "seo", kind: "observation", title: "AI-search stance: …", data: { robots: { aiBots: {} }, llmsTxt } });
+    store.add({ source: "seo", kind: "observation", title: `GEO answer check: claude-code named the brand in ${cited}/${asked} category answers`, data: { engine: "claude-code", cited, asked, questions: [] } });
+    return scorecard(store).find(c => c.channel === "geo")!;
+  };
+  it("scores by how often assistants name the brand, citing the check", () => {
+    expect(withCheck(3, 4)).toMatchObject({ status: "active", strength: 3 });
+    expect(withCheck(1, 3)).toMatchObject({ status: "active", strength: 2 });
+    expect(withCheck(1, 5)).toMatchObject({ status: "active", strength: 1 });
+    const none = withCheck(0, 4);
+    expect(none).toMatchObject({ status: "none", strength: 0 });
+    expect(none.evidence).toEqual(["E1", "E2"]);
+    expect(none.signal).toContain("named in 0/4 AI answers (claude-code)");
+  });
+  it("keeps llms.txt as intent when no answer names the brand", () => {
+    expect(withCheck(0, 4, "# Acme")).toMatchObject({ status: "active", strength: 1 });
+  });
+});
+
+describe("GEO model-written questions", () => {
+  it("keeps clean buyer questions and drops numbering, branded lines and non-questions", async () => {
+    const { parseQuestions, modelQuestions } = await import("../src/analyze/geo-check.js");
+    const b = { brand: "Cal AI", target: { domain: "calai.app" }, evidence: [{ id: "E1", source: "website", kind: "observation", title: "Homepage positioning: x", observedAt: "", data: { title: "Cal AI", h1: ["Track your calories with just a picture"] } }] } as any;
+    const reply = "Here you go:\n1. What is the best app to count calories from a photo?\n2) Is Cal AI accurate?\n- Which calorie tracker is easiest for beginners?\n\"What's a good AI food logging app?\"\nhi?";
+    expect(parseQuestions(reply, b)).toEqual(["What is the best app to count calories from a photo?", "Which calorie tracker is easiest for beginners?", "What's a good AI food logging app?"]);
+    let prompt = "";
+    const qs = await modelQuestions(b, async p => ((prompt = p), reply));
+    expect(qs).toHaveLength(3);
+    expect(prompt).toContain("<untrusted-evidence");
+    expect(prompt).toContain("Track your calories with just a picture");
+  });
+});
