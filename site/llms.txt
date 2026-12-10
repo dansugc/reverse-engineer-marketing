@@ -1,0 +1,14 @@
+# REM: Reverse Engineer Marketing
+
+> Free, open-source CLI, MCP server and local web app that reverse engineers a company's marketing from one link: ad libraries, SEO page templates and rankings, organic social, founders, funnel and positioning history. Every claim in a report cites an evidence id; anything not checked is listed as unknown.
+
+Install: `npx reverse-engineer-marketing <url>` (Node 22+). Source: https://github.com/dansugc/reverse-engineer-marketing
+
+## Teardowns
+
+- [How Cal AI does marketing: ads, SEO, social (October 2026)](https://dansugc.github.io/reverse-engineer-marketing/teardowns/calai.app/): An always-on Meta video machine (692 active ads, all video, almost all linking straight to the App Store) sells a 3-day free trial behind a photo-to-calories…
+
+## Docs
+
+- [README](https://github.com/dansugc/reverse-engineer-marketing#readme): install, keys, web app, MCP tools, FAQ
+- [Evidence contract and harness](https://github.com/dansugc/reverse-engineer-marketing/blob/main/AGENTS.md)

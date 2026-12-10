@@ -13,5 +13,5 @@
     "rootDir": ".",
     "types": ["node"]
   },
-  "include": ["src", "tests", "evals"]
+  "include": ["src", "tests", "evals", "scripts"]
 }
