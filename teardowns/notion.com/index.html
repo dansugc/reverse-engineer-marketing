@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'sha256-8t+VH6UR8eHmZaWdvzr8hW+NtH9AnfSMwPdQTF1S15U='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How Notion does marketing: ads, SEO, social (December 2026)</title>
+<meta name="description" content="A free-plan, self-serve product fed by a roughly 17k-URL template marketplace and a localised help/blog SEO surface, with a demo-led enterprise layer on top…">
+<link rel="canonical" href="https://dansugc.github.io/reverse-engineer-marketing/teardowns/notion.com/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Notion does marketing: ads, SEO, social (December 2026)">
+<meta property="og:description" content="A free-plan, self-serve product fed by a roughly 17k-URL template marketplace and a localised help/blog SEO surface, with a demo-led enterprise layer on top…">
+<meta property="og:url" content="https://dansugc.github.io/reverse-engineer-marketing/teardowns/notion.com/">
+<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/7b/5a/197b5a75-6c41-36b1-e313-0fdd65d22d3c/AppIconProd-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
+<meta property="og:site_name" content="REM: Reverse Engineer Marketing">
+<meta property="article:published_time" content="2026-12-10T07:03:00.102Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Notion does marketing: ads, SEO, social (December 2026)">
+<meta name="twitter:description" content="A free-plan, self-serve product fed by a roughly 17k-URL template marketplace and a localised help/blog SEO surface, with a demo-led enterprise layer on top…">
+<meta name="twitter:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/7b/5a/197b5a75-6c41-36b1-e313-0fdd65d22d3c/AppIconProd-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
+<meta name="generator" content="reverse-engineer-marketing 0.2.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Notion does marketing: ads, SEO, social (December 2026)","description":"A free-plan, self-serve product fed by a roughly 17k-URL template marketplace and a localised help/blog SEO surface, with a demo-led enterprise layer on top…","datePublished":"2026-12-10T07:03:00.102Z","dateModified":"2026-12-10T07:03:00.102Z","mainEntityOfPage":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/notion.com/","url":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/notion.com/","image":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/7b/5a/197b5a75-6c41-36b1-e313-0fdd65d22d3c/AppIconProd-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg","about":{"@type":"Organization","name":"Notion","url":"https://www.notion.com"},"author":{"@type":"Organization","name":"REM (Reverse Engineer Marketing)","url":"https://github.com/dansugc/reverse-engineer-marketing"},"publisher":{"@type":"Organization","name":"DansUGC","url":"https://dansugc.com"}}</script>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--surface-2:#f1f1ee;--border:#e4e4df;--text:#171717;--muted:#6b6b66;--faint:#9a9a94;--accent:#ff4f00;--accent-soft:#fff0e8;--ok:#15803d;--warn:#b45309;--radius:14px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0c;--surface:#161615;--surface-2:#1d1d1b;--border:#2a2a27;--text:#ededea;--muted:#a3a39d;--faint:#6f6f69;--accent:#ff6a24;--accent-soft:#2a1608;--ok:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+.nav{font-size:14px;margin-bottom:18px;display:inline-block}
+header.hero{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.logo,.logo-fallback{width:56px;height:56px;border-radius:14px;flex:none;object-fit:contain;background:var(--surface-2);border:1px solid var(--border)}
+.logo-fallback{display:grid;place-items:center;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.logo-fallback[hidden],.logo[hidden]{display:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.summary{font-size:18px;color:color-mix(in srgb,var(--text) 85%,var(--muted));margin:18px 0 22px;max-width:760px;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.stats span{font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 11px}
+.stats b{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3.5vw,36px);margin:0 0 18px}
+.card>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:22px;letter-spacing:-.5px;margin:36px 0 12px;padding-top:20px;border-top:1px solid var(--border)}
+h3{font-size:17px;margin:26px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+.report>:first-child{margin-top:0;padding-top:0;border-top:0}
+.report p,.report li{color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+ul,ol{padding-left:22px}li{margin:5px 0}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+pre{background:var(--surface-2);padding:14px;border-radius:10px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.table{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.muted{color:var(--muted);font-size:14px}
+.status{font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-active{color:var(--ok)}.s-likely{color:var(--accent)}.s-dormant{color:var(--warn)}.s-none,.s-unknown{color:var(--faint)}
+.bars{display:inline-flex;gap:3px}.bars i{width:14px;height:6px;border-radius:3px;background:var(--border)}.bars i.on{background:var(--accent)}
+.cites{white-space:nowrap}
+.cite{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:600 11.5px/18px ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:1px;text-decoration:none}
+.cite:hover{text-decoration:none;filter:brightness(.95)}.cite[aria-expanded=true]{background:var(--accent);color:#fff}
+.cite:focus-visible,.ev summary:focus-visible,.ev-close:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ev-inline{margin:10px 0 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:var(--bg);padding:12px 14px}
+.ev-head{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:6px}
+.ev-close{margin-left:auto;flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.ev-inline pre{max-height:320px}
+.ev-meta{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+details.ev{border-top:1px solid var(--border)}
+details.ev summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;font-size:14px;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"▸";color:var(--faint);width:10px;flex:none}
+details.ev[open] summary::before{content:"▾"}
+details.ev .ev-body{padding:0 0 14px 20px}
+details.ev:target{background:var(--accent-soft);border-radius:8px}
+.eid{font:600 12px/22px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);flex:none;min-width:34px}
+.et{min-width:0}
+.unknowns li{margin:8px 0}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.post{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);background:var(--bg);padding:0 0 12px}
+.post:hover{text-decoration:none;border-color:var(--faint)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface-2)}
+.post>span,.post>b{padding:0 12px}.post .pl{font-size:12px;color:var(--muted);padding-top:10px}.post b{font-size:14px;line-height:1.35}
+.post .tx{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.post .st{font-size:12px;color:var(--faint)}
+.cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));margin:0 0 18px}
+.cta b{display:block}.cta span{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{text-decoration:none;opacity:.9}
+footer{margin-top:28px;color:var(--muted);font-size:13.5px;text-align:center}
+footer p{margin:4px 0}
+@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}
+.scorecard thead{display:none}.scorecard,.scorecard tbody{display:block}.scorecard tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.scorecard td{border:0;padding:0}.scorecard td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:14px}.scorecard td:nth-child(5){grid-column:1/-1}}
+@media print{
+:root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f2;--border:#ddd;--text:#111;--muted:#555;--faint:#777;--accent:#c2410c;--accent-soft:#fff3ec}
+body{font-size:12pt}.wrap{max-width:none;padding:0}.card{border:0;padding:0;margin-bottom:12pt}.nav,.ev-close,.cta{display:none}
+details.ev{break-inside:avoid}pre{white-space:pre-wrap;max-height:none}a{color:inherit}.report a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#777;word-break:break-all}
+h2{break-after:avoid}.posts{display:none}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="nav" href="../../">← All teardowns</a>
+<header class="hero"><img class="logo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/7b/5a/197b5a75-6c41-36b1-e313-0fdd65d22d3c/AppIconProd-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" data-next="https://www.notion.com/front-static/logo-ios.png https://www.notion.com/front-static/shared/logos/block-sticker.svg https://commons.wikimedia.org/wiki/Special:FilePath/Notion-logo.svg?width=256 https://www.notion.com/front-static/meta/homepage-dollywood.jpg" alt="Notion logo" width="56" height="56" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>N</span><div><h1>How Notion does marketing</h1><p class="sub">notion.com · teardown from 2026-12-10 · public evidence only</p></div></header>
+<p class="summary">A free-plan, self-serve product fed by a roughly 17k-URL template marketplace and a localised help/blog SEO surface, with a demo-led enterprise layer on top; paid and organic social could not be measured in this run <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</p>
+<div class="stats"><span><b>19</b> evidence items</span><span><b>23</b> unknowns</span><span>Likely engines: <b>SEO, Launches (HN / PH), Sales-led motion</b></span><span>Harness <b>v4</b></span></div>
+<section class="card" id="scorecard"><h2>Channel scorecard</h2><p class="muted">Deterministic, no AI: what was observed per channel, with the evidence behind each row.</p><div class="table"><table class="scorecard"><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td><b>SEO</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>20,328 indexed URLs (+410 on subdomains), 8 programmatic families (lead /templates: &quot;{X} Marketplace&quot;); sitemap lastmod reset suspected, pages say 0/3 updated in 90d; rankings not checked</td><td class="cites"><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td><b>Launches (HN / PH)</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></td><td>Hacker News: 93 submissions, best 242 points, has Show HN launch</td><td class="cites"><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a></td></tr><tr><td><b>Sales-led motion</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></td><td>demo page; contact-sales tier</td><td class="cites"><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>AI search (GEO)</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>llms.txt published</td><td class="cites"><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td><b>App stores</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>App Store: Notion Agents — 71 ratings, 4.75★</td><td class="cites"><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a></td></tr><tr><td><b>Paid · Apple Search Ads</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No App Store ads in Apple&#39;s EU Ad Repository (other regions unknown)</td><td class="cites"><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a></td></tr><tr><td><b>Affiliate / referral</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No affiliate program found</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr></tbody></table></div></section>
+<section class="card report" id="report"><h2 id="tl-dr">TL;DR</h2>
+<ul><li><strong>Template marketplace as programmatic SEO.</strong> <code>/templates</code> holds 17,247 of the 20,328 sitemap URLs, built on <code>/templates/category/{slug}</code> and <code>/templates/collections/{slug}</code> and localised with about 24 hreflang variants per page <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Each page probably catches a &quot;{use case} template&quot; search and hands the visitor a reason to sign up free <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>&quot;Free&quot; is the keyword and the offer.</strong> 8,067 URLs carry a &quot;free&quot; modifier, such as <code>/templates/category/free-personal-templates</code> <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. The pricing page has a $0 plan and no trial, and the homepage CTA is &quot;Get Notion free&quot; <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Self-serve first, sales second.</strong> Pricing is per seat with usage/credits and a contact-sales tier <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. &quot;Request a demo&quot; sits beside &quot;Try Notion&quot; in the header, backed by 135 customer-story URLs <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Product launches are the news engine.</strong> The changelog uses dated URLs (<code>/releases/2026-12-01</code>, <code>/releases/2026-10-19</code>, <code>/releases/2026-10-13</code>) with an RSS feed <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. Feature launches reach Hacker News: &quot;Notion releases offline mode&quot; got 242 points and &quot;Notion Mail is out&quot; got 101 <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Paid is hidden, but the sitemap leaks landing pages.</strong> <code>/lp/linkedin-new</code>, <code>/lp/linkedin-existing</code>, <code>/lp/notion-vs-airtable</code> and <code>/lp/ent</code> exist <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. Notion probably runs LinkedIn campaigns split by new versus existing users; no ad library was checked and no pixels were seen client-side <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li></ul>
+<h2 id="channel-scorecard">Channel scorecard</h2>
+<div class="table"><table><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td>SEO</td><td>active</td><td>3</td><td>20,328 URLs plus 410 on subdomains, across 8 programmatic families led by <code>/templates</code> (17,247). Sitemap lastmod reset suspected; rankings not checked.</td><td><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td>AI search (GEO)</td><td>active</td><td>1</td><td>llms.txt published; none of 10 AI bots named in robots.txt.</td><td><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td>Launches</td><td>active</td><td>2</td><td>93 HN submissions, best 242 points. The scorecard reports a Show HN, but none of the 8 sampled items is one.</td><td><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a></td></tr><tr><td>Sales-led</td><td>active</td><td>2</td><td><code>/contact-sales</code> demo page, &quot;Request a demo&quot; CTA, contact-sales tier.</td><td><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a></td></tr><tr><td>App Store</td><td>active</td><td>1</td><td>Only &quot;Notion Agents&quot; was captured: 71 ratings, 4.75★, first released 2026-07-07.</td><td><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a></td></tr><tr><td>Paid Apple</td><td>none</td><td>0</td><td>No ads for app 6759811964 in Apple&#39;s EU repository; other regions unknown.</td><td><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a></td></tr><tr><td>Affiliate</td><td>none</td><td>0</td><td>No affiliate tool found client-side. The sitemap lists a <code>/affiliates</code> page that was not fetched.</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></td></tr><tr><td>Paid LinkedIn</td><td>unknown</td><td>0</td><td>Ad library not checked; <code>/lp/linkedin-new</code> and <code>/lp/linkedin-existing</code> exist.</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></td></tr><tr><td>Paid Meta / Google</td><td>unknown</td><td>0</td><td>Ad libraries not checked; no pixels detected on the homepage, possibly loaded server-side.</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Founder-led</td><td>unknown</td><td>0</td><td>Founders identified; audience and posting not checked.</td><td><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td>Lifecycle</td><td>unknown</td><td>0</td><td>No email tool visible client-side.</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr></tbody></table></div>
+<h2 id="the-engine">The engine</h2>
+<ol><li><strong>Capture intent with templates.</strong> Category and collection pages target &quot;{X} template&quot; demand; &quot;template&quot; is the top URL modifier at 17,348 <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>Convert with a free plan.</strong> The homepage pushes &quot;Get Notion free&quot; and &quot;Try Notion&quot;, and the pricing page has a $0 tier and no trial <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Expand per seat.</strong> Paid tiers show $10 and $20 price points, per seat, plus a usage/credits component <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Route teams to sales.</strong> &quot;Request a demo&quot; leads to <code>/contact-sales</code>, and segment entries exist for Enterprise, Small businesses, Startups and Developers <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Retain and re-activate with product news and education.</strong> There are 313 <code>/releases</code> URLs, a 1,152-URL help centre, an 88-URL Academy subdomain and a 322-URL developer docs subdomain <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li></ol>
+<p>The supply side of the marketplace is likely creators. Sampled titles include &quot;Top 10 Paid Music Templates&quot; and &quot;Top Creators Templates for Freelancers&quot;, and the family carries <code>Person</code> schema <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Creators probably build and sell templates, which gives Notion pages it does not have to write; creator terms were not collected <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</p>
+<h2 id="paid">Paid</h2>
+<p>No paid platform could be confirmed: the Meta, Google and LinkedIn ad libraries were not queried in this run <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</p>
+<ul><li><strong>Pixels:</strong> none detected on the homepage, which may mean they load server-side or behind consent; this does not show absence of spend <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li><li><strong>LinkedIn (inferred):</strong> the <code>/lp</code> family has 16 URLs, including <code>/es-es/lp/linkedin-existing</code> and <code>/es-es/lp/linkedin-new</code> <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. Notion likely runs LinkedIn ads with separate pages for prospects and existing users.</li><li><strong>Comparison and enterprise landing pages:</strong> <code>/lp/notion-vs-airtable</code> and <code>/lp/ent</code> exist <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. These are probably paid destinations for competitor and enterprise campaigns; the channel is unknown.</li><li><strong>Product trial page:</strong> <code>/product/try-ai-meeting-notes</code> sits beside <code>/product/ai-meeting-notes</code> <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. It is probably a campaign variant of the notetaker page.</li><li><strong>Apple Search Ads:</strong> none in the EU repository for Notion Agents over the last year; other regions and other Notion apps were not checked <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li></ul>
+<p>No ad copy, longevity or launch-rate data exists in the bundle, so no winners can be named.</p>
+<h2 id="organic-social">Organic social</h2>
+<p>The site links YouTube, Facebook, X (NotionHQ), LinkedIn (notionhq) and Instagram (notionhq) <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>. No follower counts, cadence or post samples were collected for any of them. No TikTok account is linked from the site, which is not proof that none exists <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</p>
+<h2 id="seo-ai-search">SEO &amp; AI search</h2>
+<p><strong>Templates (the lead family).</strong></p>
+<ul><li>Path <code>/templates/category/{slug}</code> plus <code>/templates/collections/{slug}</code>; title pattern &quot;{X} Marketplace&quot;; H1 &quot;{X}&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>17,247 URLs, averaging 533 words, 74 internal links and 24 hreflang variants, all indexable <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Schema: BreadcrumbList, ListItem, Article, Person <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Counts include localised URLs such as <code>/ko/templates/category/ai-powered-tools</code>, so unique English pages are likely far fewer <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li></ul>
+<p><strong>Help centre.</strong> <code>/help/{slug}</code> has 1,152 URLs titled &quot;{X} | Notion Help&quot;, averaging 1,330 words and 89 internal links, with FAQPage schema <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. A sampled title, &quot;Get speaker labels in Zoom calls&quot;, is phrased as a task query, not a feature name <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</p>
+<p><strong>Blog.</strong> <code>/blog/{slug}</code> has 873 URLs averaging 969 words, with only 2 hreflang variants, so it is mostly not localised <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Sampled posts are generic work-topic explainers from 2023, such as &quot;The decision-making matrix: How to make better choices&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. URL patterns show 83 &quot;how to&quot;, 23 &quot;what is&quot; and 16 &quot;vs&quot; posts, for example <code>/blog/kanban-vs-scrum</code> <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</p>
+<p><strong>Keyword map (targets, not verified).</strong></p>
+<div class="table"><table><thead><tr><th>Modifier</th><th>URLs</th><th>Example</th></tr></thead><tbody><tr><td>template</td><td>17,348</td><td><code>/templates/category/work</code></td></tr><tr><td>free</td><td>8,067</td><td><code>/templates/category/free-work-templates</code></td></tr><tr><td>top N</td><td>1,293</td><td><code>/templates/collections/top-10-budget-templates-in-notion</code></td></tr><tr><td>for {persona}</td><td>987</td><td>values include product designers, growth marketers, SEO specialists</td></tr><tr><td>AI</td><td>608</td><td><code>/templates/category/ai-skills</code></td></tr><tr><td>best</td><td>370</td><td><code>/templates/collections/best-fitness-tracking-templates-for-personal-trainers</code></td></tr></tbody></table></div>
+<p>All rows are from <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</p>
+<p><strong>Comparison and bottom-of-funnel pages.</strong></p>
+<ul><li><code>/compare-against</code> has 30 URLs, naming Confluence, Granola and ClickUp <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><code>/use-case</code> has 80 URLs, such as <code>/use-case/data-agents</code> <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><code>/feature/enterprise-search</code> has 18 long guides, none marked fresh in 90 days <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li>No &quot;alternatives&quot; pages were detected <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li></ul>
+<p><strong>Rankings and timeline.</strong> Google rankings were not checked, and the Wayback timelines for <code>/templates</code>, <code>/help</code>, <code>/blog</code> and <code>/product</code> failed. The strength of 3 therefore rests on surface size and structure, not verified positions <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. The bundle&#39;s five &quot;head terms&quot; are sampled page titles, not real category terms <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</p>
+<p><strong>Freshness.</strong></p>
+<ul><li>The sitemap says 6,128 of 19,975 dated URLs changed in 90 days <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>44% of those lastmods share one day, 2026-05-01, and 0 of 3 sampled pages with their own dates were updated in 90 days <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>A lastmod reset is flagged: &quot;3/3 sampled pages carry a sitemap lastmod 45+ days newer than their own dateModified&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>The &quot;27 blog posts in 30 days, 70 in 90 days&quot; count comes from the same sitemap dates and should be treated as unverified <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li>The dated release slugs are the only reliable cadence signal <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li></ul>
+<p><strong>Off-domain and authority.</strong> developers.notion.com has 322 URLs and academy.notion.com has 88 <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. Tranco rank was #1,310 on 2026-12-09, up from #1,407 on 2026-11-02; this is a popularity proxy, not traffic <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>.</p>
+<p><strong>AI search.</strong></p>
+<ul><li>llms.txt is published and none of 10 AI bots is named in robots.txt, so none is explicitly blocked <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li>The file is descriptive, with product links and a &quot;Key terms&quot; list; it does not instruct assistants <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li>It claims &quot;More than 50 million people and teams around the world use Notion&quot; <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li>A 42-URL <code>/md</code> family exists (for example <code>/es-es/md/security</code>); its purpose is unknown <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li></ul>
+<p><strong>Copy this first.</strong></p>
+<ol><li>Build category pages with a free twin: <code>/templates/category/{slug}</code> and <code>/templates/category/free-{slug}-templates</code>, titled &quot;Free {X} Templates from {Brand} | {Brand} Marketplace&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. Study <code>/templates/category/free-product-knowledge-base-templates</code> <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Build collection listicles titled &quot;Top 10 {Paid|Free} {X} Templates&quot; and &quot;Top Creators Templates for {persona}&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Study <code>/templates/collections/top-10-paid-music-templates-in-notion</code> and <code>/templates/collections/top-creators-templates-for-freelancers</code> <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Publish llms.txt and leave AI bots unblocked <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li></ol>
+<h2 id="founders-people">Founders &amp; people</h2>
+<ul><li><strong>Ivan Zhao, Founder &amp; CEO</strong>, and <strong>Simon Last, Founder</strong>: high confidence, both from Wikidata, which dates the company to 2016 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li>Simon Last has an X handle (simonlast) with follower count not collected; LinkedIn URLs exist for both <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li>Audience size, posting cadence and topics were not checked, so founder-led distribution is unknown <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li>The about page is a first-person essay, &quot;A story of tools and the future of work&quot; <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>. It is likely a founder-voice brand piece; the author is not named in the excerpt.</li></ul>
+<h2 id="reddit">Reddit</h2>
+<p>Reddit was not checked: there is no data on brand accounts, an owned subreddit, recommendation threads or sentiment, and no Reddit pixel was detected client-side <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</p>
+<h2 id="community-launches">Community &amp; launches</h2>
+<ul><li><strong>Hacker News:</strong> 93 submissions in total <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li></ul>
+<div class="table"><table><thead><tr><th>Thread</th><th>Points</th><th>Comments</th><th>Date</th></tr></thead><tbody><tr><td>&quot;Notion releases offline mode&quot;</td><td>242</td><td>183</td><td>2025-08-19</td></tr><tr><td>&quot;Fireworks AI security breach impacts Notion and their customers&quot;</td><td>167</td><td>65</td><td>2026-11-10</td></tr><tr><td>&quot;Notion Mail is out&quot;</td><td>101</td><td>132</td><td>2025-04-15</td></tr><tr><td>&quot;Notion 3.0&quot;</td><td>60</td><td>66</td><td>2025-09-19</td></tr></tbody></table></div>
+<p>All rows are from <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</p>
+<ul><li>Feature launches likely earn most of the HN attention; the second-biggest thread is a security incident, not marketing <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>An engineering post, &quot;The Great Re-shard: adding Postgres capacity (again) with zero downtime (2023)&quot;, reached 30 points <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Partners:</strong> a 24-URL <code>/partners</code> family includes <code>/partners/solutions-partner-program</code>, <code>/partners/become-a-partner</code> and <code>/partners/claude</code>, and the nav lists &quot;Consultants&quot; <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>Education and events:</strong> the nav lists Webinars, Academy and Product tours, and an <code>/events</code> page exists <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Product Hunt, Discord, Slack and ambassador programs were not checked.</li></ul>
+<h2 id="funnel-monetization">Funnel &amp; monetization</h2>
+<ul><li><strong>Entry offer:</strong> free plan, no trial, no money-back guarantee detected <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>CTAs:</strong> &quot;Get Notion free&quot;, &quot;Try Notion&quot;, &quot;Download&quot;, &quot;Request a demo&quot; and &quot;Startups&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Pricing:</strong> detected price points are $0, $10, $20, $8/mo and $10/mo, per seat, with a usage/credits element and a contact-sales tier <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. No annual discount was detected <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Motion:</strong> hybrid. Self-serve signup and download sit alongside <code>/contact-sales</code> and segment pages for Enterprise, Small businesses, Startups and Developers <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Social proof:</strong> no proof strings were captured on the homepage, whose H2 reads &quot;The smartest teams already work this way.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. The site has 135 <code>/customers</code> URLs, including Render, Parloa, Codecademy and Brainlabs <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Apps:</strong> desktop pages exist for Mac and Windows <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. The only App Store listing captured is Notion Agents, a free companion app that &quot;requires a Notion account&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. The main Notion app&#39;s ratings were not captured.</li><li><strong>Lifecycle:</strong> no email tool is visible client-side; only Next.js was detected <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Affiliate:</strong> no program tool was found, but a <code>/affiliates</code> root page appears in the sitemap and was not fetched, so terms are unknown <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li></ul>
+<h2 id="positioning-over-time">Positioning over time</h2>
+<p>No Wayback snapshots were retrieved, so the homepage history is unknown. Three in-bundle signals suggest a recent repositioning toward AI agents:</p>
+<ul><li>The homepage H1 is &quot;A shared brain for your team and agents.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. llms.txt still says &quot;the connected workspace where better, faster work happens&quot; and &quot;all-in-one workspace for modern teams&quot; <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>. llms.txt probably preserves the older pitch.</li><li>HN shows &quot;Notion 3.0: Agents&quot; in September 2025, and the Notion Agents app was first released on 2026-07-07 <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>The nav banner reads &quot;New: Agent can build forms.&quot; <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>. Newer SEO families follow the pitch: <code>/use-case/data-agents</code>, <code>/templates/category/ai-skills</code> and 608 &quot;AI&quot; URLs <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li></ul>
+<h2 id="steal-this-playbook">Steal this playbook</h2>
+<ol><li><strong>Ship a template gallery with paired pages.</strong> Create one <code>/templates/category/{slug}</code> and one <code>free-{slug}-templates</code> twin per use case; start with 50 categories, giving 100 pages <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>Add &quot;Top 10&quot; collections.</strong> Publish one &quot;Top 10 {X} Templates&quot; page per category; Notion has 1,293 &quot;top N&quot; URLs <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>Add persona collections.</strong> Use &quot;for {persona}&quot; pages for roles such as product designers, growth marketers and SEO specialists; Notion has 987 <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>Match the page spec.</strong> Aim for about 500 words, 70+ internal links, and BreadcrumbList, Article and Person schema <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Let outside creators supply templates.</strong> Credit creators on the page and allow paid listings, as the &quot;Top 10 Paid…&quot; and &quot;Top Creators…&quot; collections do <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Make &quot;free&quot; the CTA.</strong> Offer a $0 plan with no trial clock and per-seat paid tiers, and keep &quot;Request a demo&quot; in the header for teams <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Write help docs as search pages.</strong> Use task-phrased titles, 1,000+ words and FAQPage schema <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Publish a dated changelog with RSS.</strong> Use <code>/releases/{yyyy-mm-dd}</code> and submit named launches to HN; offline mode and Mail each passed 100 points <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Build <code>/compare-against/{competitor}</code> pages and separate <code>/lp/</code> pages per campaign audience.</strong> Start with your 3 closest competitors and a new-versus-existing split for LinkedIn <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Localise templates and help before the blog.</strong> Notion&#39;s template and help pages carry 24 hreflang variants, against 2 on the blog <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Publish llms.txt and keep AI crawlers unblocked.</strong> List core product URLs with one-line descriptions <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li></ol>
+<h2 id="unknowns-how-to-check">Unknowns &amp; how to check</h2>
+<ul><li><strong>Meta ads:</strong> library not queried. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Notion&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Notion&amp;search_type=keyword_unordered</a></li><li><strong>Google ads:</strong> not queried. <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=notion.com" rel="noopener noreferrer" target="_blank">https://adstransparency.google.com/?region=anywhere&amp;domain=notion.com</a></li><li><strong>LinkedIn ads:</strong> not queried; the <code>/lp/linkedin-*</code> pages suggest activity <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. <a href="https://www.linkedin.com/ad-library/search?accountOwner=Notion" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/ad-library/search?accountOwner=Notion</a></li><li><strong>TikTok ads:</strong> no global API. <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Notion" rel="noopener noreferrer" target="_blank">https://library.tiktok.com/ads?region=all&amp;adv_name=Notion</a></li><li><strong>Reddit ads, marketing and community:</strong> not checked. <a href="https://www.reddit.com/search/?q=Notion" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=Notion</a> and <a href="https://www.reddit.com/search/?q=notion.com" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=notion.com</a></li><li><strong>Organic social stats:</strong> not collected.<ul><li><a href="https://www.instagram.com/notionhq/" rel="noopener noreferrer" target="_blank">https://www.instagram.com/notionhq/</a></li><li><a href="https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg" rel="noopener noreferrer" target="_blank">https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg</a></li><li><a href="https://x.com/NotionHQ" rel="noopener noreferrer" target="_blank">https://x.com/NotionHQ</a></li><li><a href="https://www.linkedin.com/company/notionhq" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/company/notionhq</a></li></ul></li><li><strong>Organic TikTok:</strong> no account is linked from the site and there is no manual link in the bundle; search TikTok directly.</li><li><strong>Founder audience and posting:</strong> not checked. <a href="https://www.google.com/search?q=%22Notion%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=%22Notion%22%20founder%20site%3Alinkedin.com%2Fin</a></li><li><strong>Homepage history:</strong> no Wayback snapshots. <a href="https://web.archive.org/web/*/notion.com" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/notion.com</a></li><li><strong>SEO family launch dates:</strong> Wayback timed out or returned an error.<ul><li><a href="https://web.archive.org/web/*/notion.com/templates/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/notion.com/templates/*</a></li><li><a href="https://web.archive.org/web/*/notion.com/help/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/notion.com/help/*</a></li><li><a href="https://web.archive.org/web/*/notion.com/blog/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/notion.com/blog/*</a></li><li><a href="https://web.archive.org/web/*/notion.com/product/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/notion.com/product/*</a></li></ul></li><li><strong>Google rankings:</strong> not checked, and the listed terms are sampled titles, not category head terms.<ul><li><a href="https://www.google.com/search?q=back%20to%20school" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=back%20to%20school</a></li><li><a href="https://www.google.com/search?q=a%20shared%20brain%20for%20your%20team%20and%20agents" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=a%20shared%20brain%20for%20your%20team%20and%20agents</a></li><li><a href="https://www.google.com/search?q=the%20decision-making%20matrix" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=the%20decision-making%20matrix</a></li><li><a href="https://www.google.com/search?q=get%20speaker%20labels%20in%20zoom%20calls" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=get%20speaker%20labels%20in%20zoom%20calls</a></li><li><a href="https://www.google.com/search?q=find%20the%20perfect%20training%20plan%20template" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=find%20the%20perfect%20training%20plan%20template</a></li></ul></li><li><strong>Main Notion mobile app and Google Play:</strong> only Notion Agents was captured <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. Search the App Store and Play for the seller &quot;Notion Labs, Incorporated&quot;.</li><li><strong>Apple Search Ads outside the EU:</strong> not visible <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">https://adrepository.apple.com/</a></li><li><strong>Affiliate program:</strong> a <code>/affiliates</code> URL is in the sitemap but was not fetched <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. Open <a href="https://www.notion.com/affiliates" rel="noopener noreferrer" target="_blank">https://www.notion.com/affiliates</a></li><li><strong>Lifecycle email stack:</strong> not visible client-side <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. Sign up and inspect the email headers.</li><li><strong>Show HN:</strong> the scorecard reports one, but it is not in the sample <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. <a href="https://hn.algolia.com/?query=notion.com" rel="noopener noreferrer" target="_blank">https://hn.algolia.com/?query=notion.com</a></li><li><strong>Suspected instructions:</strong> none found in the evidence.</li></ul></section>
+<aside class="cta"><div><b>Run this teardown on any company</b><span>REM is free and open source. One command pulls ads, SEO, social, founders and funnel from public sources: npx reverse-engineer-marketing &lt;url&gt;</span></div><a class="btn" href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">Get REM on GitHub</a></aside>
+
+<section class="card" id="unknowns"><h2>Unknowns &amp; how to check</h2><p class="muted">Not checked, blocked or unavailable. Unknown never means "they don't do it".</p><ul class="unknowns"><li><b>Paid · TikTok</b> TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking) <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Notion" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Reddit</b> Reddit&#39;s ad library was shut down; Reddit pixel presence (tracking) is the only signal <a href="https://www.reddit.com/search/?q=Notion" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Meta</b> SCRAPECREATORS_API_KEY not set <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Notion&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Google</b> SCRAPECREATORS_API_KEY not set <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=notion.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · LinkedIn</b> SCRAPECREATORS_API_KEY not set <a href="https://www.linkedin.com/ad-library/search?accountOwner=Notion" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · TikTok</b> No account linked from the site</li><li><b>Organic · Instagram</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.instagram.com/notionhq/" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · YouTube</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · X</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://x.com/NotionHQ" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · LinkedIn page</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.linkedin.com/company/notionhq" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Community</b> SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped <a href="https://www.reddit.com/search/?q=notion.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Reddit marketing</b> SCRAPECREATORS_API_KEY not set — Reddit not checked <a href="https://www.reddit.com/search/?q=Notion" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Founder-led</b> SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked <a href="https://www.google.com/search?q=%22Notion%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>positioning_history</b> No Wayback Machine snapshots <a href="https://web.archive.org/web/*/notion.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;back to school&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=back%20to%20school" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;a shared brain for your team and agents&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=a%20shared%20brain%20for%20your%20team%20and%20agents" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;the decision-making matrix&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=the%20decision-making%20matrix" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;get speaker labels in zoom calls&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=get%20speaker%20labels%20in%20zoom%20calls" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;find the perfect training plan template&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=find%20the%20perfect%20training%20plan%20template" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /templates not available (timed out) <a href="https://web.archive.org/web/*/notion.com/templates/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /help not available (timed out) <a href="https://web.archive.org/web/*/notion.com/help/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /blog not available (HTTP 503) <a href="https://web.archive.org/web/*/notion.com/blog/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /product not available (timed out) <a href="https://web.archive.org/web/*/notion.com/product/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li></ul></section>
+<section class="card" id="evidence"><h2>Evidence</h2><p class="muted">Every item is an observation (seen at a URL or API) or a derivation (computed from observations).</p><h3>Website, offer &amp; funnel</h3><details class="ev" id="ev-E1"><summary><span class="eid">E1</span><span class="et">Homepage positioning: &quot;A shared brain for your team and agents.&quot;</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.notion.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;title&quot;: &quot;A shared brain for your team and agents | Notion&quot;,
+  &quot;metaDescription&quot;: &quot;Notion is where your company’s knowledge and context lives so your team and agents can get more done, faster.&quot;,
+  &quot;h1&quot;: [
+    &quot;A shared brain for your team and agents.&quot;
+  ],
+  &quot;h2&quot;: [
+    &quot;It all starts with an idea…&quot;,
+    &quot;Notion knows what your agents don’t.&quot;,
+    &quot;All your context, in one place.&quot;,
+    &quot;The smartest teams already work this way.&quot;,
+    &quot;Join the new way of working.&quot;
+  ],
+  &quot;ctas&quot;: [
+    &quot;Startups&quot;,
+    &quot;Request a demo&quot;,
+    &quot;Download&quot;,
+    &quot;Try Notion&quot;,
+    &quot;Get Notion free&quot;
+  ],
+  &quot;lang&quot;: &quot;en-us&quot;,
+  &quot;wordCount&quot;: 315,
+  &quot;socialProof&quot;: [],
+  &quot;jsonLdTypes&quot;: [
+    &quot;Organization&quot;,
+    &quot;WebSite&quot;,
+    &quot;SoftwareApplication&quot;,
+    &quot;Offer&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E2"><summary><span class="eid">E2</span><span class="et">Linked channels: youtube, facebook, x, linkedin, instagram</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.notion.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;socials&quot;: {
+    &quot;youtube&quot;: &quot;channel/UCoSvlWS5XcwaSzIcbuJ-Ysg&quot;,
+    &quot;facebook&quot;: &quot;NotionHQ&quot;,
+    &quot;x&quot;: &quot;NotionHQ&quot;,
+    &quot;linkedin&quot;: &quot;notionhq&quot;,
+    &quot;instagram&quot;: &quot;notionhq&quot;
+  },
+  &quot;people&quot;: [],
+  &quot;appStoreIds&quot;: [],
+  &quot;playIds&quot;: []
+}</pre></div></details><details class="ev" id="ev-E3"><summary><span class="eid">E3</span><span class="et">No ad pixels detected on homepage (or loaded server-side)</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.notion.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;pixels&quot;: [],
+  &quot;gtmContainersScanned&quot;: []
+}</pre></div></details><details class="ev" id="ev-E4"><summary><span class="eid">E4</span><span class="et">Marketing stack: Next.js</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.notion.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;byCategory&quot;: {
+    &quot;site_builder&quot;: [
+      &quot;Next.js&quot;
+    ]
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: &quot;nextjs&quot;,
+      &quot;name&quot;: &quot;Next.js&quot;,
+      &quot;category&quot;: &quot;site_builder&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E5"><summary><span class="eid">E5</span><span class="et">Key pages found: changelog, customers, templates, blog, pricing, demo, about, careers</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.notion.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;changelog&quot;: &quot;https://www.notion.com/releases&quot;,
+  &quot;customers&quot;: &quot;https://www.notion.com/customers&quot;,
+  &quot;templates&quot;: &quot;https://www.notion.com/templates&quot;,
+  &quot;blog&quot;: &quot;https://www.notion.com/blog&quot;,
+  &quot;pricing&quot;: &quot;https://www.notion.com/pricing&quot;,
+  &quot;demo&quot;: &quot;https://www.notion.com/contact-sales&quot;,
+  &quot;about&quot;: &quot;https://www.notion.com/about&quot;,
+  &quot;careers&quot;: &quot;https://www.notion.com/careers&quot;
+}</pre></div></details><details class="ev" id="ev-E6"><summary><span class="eid">E6</span><span class="et">About/team page</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.notion.com/about" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [
+    &quot;About Notion&quot;
+  ],
+  &quot;h2&quot;: [
+    &quot;A story of tools and the future of work&quot;,
+    &quot;Join us&quot;,
+    &quot;In the news&quot;
+  ],
+  &quot;excerpt&quot;: &quot;ProductHow toEnterpriseResourcesNotion forEnterpriseSmall businessesStartupsDevelopersDiscoverWhat’s NewCustomer storiesWebinarsTemplatesConsultantsBlogLearnAcademyProduct toursHelp CenterNew: Agent can build forms. See what’s newDownload the Notion appPricingRequest a demoDownloadTry NotionTry NotionRequest a demoLog inLog inAbout NotionA story of tools and the future of workHi there! If you’re reading this, you’re probably like me—spending most of your days in your office, in front of a computer.You probably have fifteen tabs open: one for email, one for Slack, one for Google Docs, and on, and on…But have you ever thought about where these “work tools” came from? Or why there are so many of them?To answer these questions, and to explain why we created Notion, we have to travel back in time.As people flooded to factories during the Industrial Revolution, many tools were invented to ease the management overload.Typewriters replaced illegible handwriting. File cabinets stored more information than any clerk could remember (and also won the gold medal at the 1893 Chicago World’s Fair!)Tools like these paved the way for offices as we know them today.Fast forward to the 1950s, when co…&quot;,
+  &quot;linkedinPeople&quot;: []
+}</pre></div></details><details class="ev" id="ev-E7"><summary><span class="eid">E7</span><span class="et">Demo / contact-sales page exists</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.notion.com/contact-sales" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [],
+  &quot;ctas&quot;: []
+}</pre></div></details><details class="ev" id="ev-E8"><summary><span class="eid">E8</span><span class="et">Monetization: free plan · prices $0, $10, $20, $8/mo · per seat · usage/credits · sales-assisted tier</span></summary><div class="ev-body"><p class="ev-meta">website · derived 2026-12-10 · <a href="https://www.notion.com/pricing" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;prices&quot;: [
+    &quot;$0&quot;,
+    &quot;$10&quot;,
+    &quot;$20&quot;,
+    &quot;$8/mo&quot;,
+    &quot;$10/mo&quot;
+  ],
+  &quot;freePlan&quot;: true,
+  &quot;freeTrial&quot;: false,
+  &quot;moneyBack&quot;: false,
+  &quot;contactSales&quot;: true,
+  &quot;perSeat&quot;: true,
+  &quot;annualDiscount&quot;: false,
+  &quot;lifetimeDeal&quot;: false,
+  &quot;usageBased&quot;: true,
+  &quot;pricingPageFound&quot;: true
+}</pre></div></details><h3>Paid</h3><details class="ev" id="ev-E10"><summary><span class="eid">E10</span><span class="et">Apple Search Ads: no ads for app 6759811964 in Apple&#39;s EU Ad Repository (last year)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;6759811964&quot;,
+  &quot;note&quot;: &quot;The repository covers EU countries only; ads elsewhere are not visible.&quot;
+}</pre></div></details><h3>SEO &amp; AI search</h3><details class="ev" id="ev-E14"><summary><span class="eid">E14</span><span class="et">Sitemap: 20,328 URLs, 8 programmatic page families, 70 content updates in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://www.notion.com/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;totalUrls&quot;: 20328,
+  &quot;sections&quot;: [
+    {
+      &quot;path&quot;: &quot;/templates&quot;,
+      &quot;count&quot;: 17247,
+      &quot;examples&quot;: [
+        &quot;/templates/category/personal&quot;,
+        &quot;/templates/category/free-personal-templates&quot;,
+        &quot;/templates/category/work&quot;,
+        &quot;/templates/category/free-work-templates&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 4801
+    },
+    {
+      &quot;path&quot;: &quot;/help&quot;,
+      &quot;count&quot;: 1152,
+      &quot;examples&quot;: [
+        &quot;/help/reference&quot;,
+        &quot;/help/results&quot;,
+        &quot;/help/system-requirements-for-notion&quot;,
+        &quot;/help/guides&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 1093
+    },
+    {
+      &quot;path&quot;: &quot;/blog&quot;,
+      &quot;count&quot;: 873,
+      &quot;examples&quot;: [
+        &quot;/blog/research-on-the-shape-of-ai-at-work&quot;,
+        &quot;/blog/rebuilding-notion-calendar-for-ios&quot;,
+        &quot;/blog/connect-meeting-notes-to-projects&quot;,
+        &quot;/blog/ai-note-taking&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 70
+    },
+    {
+      &quot;path&quot;: &quot;/releases&quot;,
+      &quot;count&quot;: 313,
+      &quot;examples&quot;: [
+        &quot;/releases/rss.xml&quot;,
+        &quot;/releases/2026-12-01&quot;,
+        &quot;/releases/2026-10-19&quot;,
+        &quot;/releases/2026-10-13&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 10
+    },
+    {
+      &quot;path&quot;: &quot;/(root pages)&quot;,
+      &quot;count&quot;: 208,
+      &quot;examples&quot;: [
+        &quot;/login&quot;,
+        &quot;/signup&quot;,
+        &quot;/about&quot;,
+        &quot;/affiliates&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 10
+    },
+    {
+      &quot;path&quot;: &quot;/product&quot;,
+      &quot;count&quot;: 135,
+      &quot;examples&quot;: [
+        &quot;/product/ai&quot;,
+        &quot;/product/ai-meeting-notes&quot;,
+        &quot;/product/notetaker&quot;,
+        &quot;/product/try-ai-meeting-notes&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 12
+    },
+    {
+      &quot;path&quot;: &quot;/customers&quot;,
+      &quot;count&quot;: 135,
+      &quot;examples&quot;: [
+        &quot;/customers/render&quot;,
+        &quot;/customers/parloa&quot;,
+        &quot;/customers/codecademy&quot;,
+        &quot;/customers/brainlabs&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 94
+    },
+    {
+      &quot;path&quot;: &quot;/use-case&quot;,
+      &quot;count&quot;: 80,
+      &quot;examples&quot;: [
+        &quot;/use-case/data-agents&quot;,
+        &quot;/use-case/self-improving-answer-bot&quot;,
+        &quot;/use-case/project-management/engineering-workflow&quot;,
+        &quot;/use-case/project-management/product-specs&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/md&quot;,
+      &quot;count&quot;: 42,
+      &quot;examples&quot;: [
+        &quot;/es-es/md/security&quot;,
+        &quot;/es-es/md/notes&quot;,
+        &quot;/es-es/md/personal&quot;,
+        &quot;/es-es/md/ai-test&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 14
+    },
+    {
+      &quot;path&quot;: &quot;/compare-against&quot;,
+      &quot;count&quot;: 30,
+      &quot;examples&quot;: [
+        &quot;/compare-against/confluence&quot;,
+        &quot;/compare-against/granola&quot;,
+        &quot;/compare-against/confluence&quot;,
+        &quot;/compare-against/clickup&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 3
+    },
+    {
+      &quot;path&quot;: &quot;/partners&quot;,
+      &quot;count&quot;: 24,
+      &quot;examples&quot;: [
+        &quot;/partners/solutions-partner-program&quot;,
+        &quot;/partners/become-a-partner&quot;,
+        &quot;/partners/ai-sales-demo&quot;,
+        &quot;/partners/claude&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/feature&quot;,
+      &quot;count&quot;: 18,
+      &quot;examples&quot;: [
+        &quot;/feature/enterprise-search/the-hidden-cost-of-ill-find-it-later-and-how-to-cut-it&quot;,
+        &quot;/feature/enterprise-search/enterprise-search-security-the-complete-guide&quot;,
+        &quot;/feature/enterprise-search/enterprise-search-implementation-a-practical-guide-to-deployment-in-60-days&quot;,
+        &quot;/feature/enterprise-search/product-managers-making-sense-of-scattered-feedback&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/lp&quot;,
+      &quot;count&quot;: 16,
+      &quot;examples&quot;: [
+        &quot;/es-es/lp/linkedin-existing&quot;,
+        &quot;/es-es/lp/linkedin-new&quot;,
+        &quot;/es-es/lp/notion-vs-airtable&quot;,
+        &quot;/es-es/lp/ent&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 6
+    },
+    {
+      &quot;path&quot;: &quot;/desktop&quot;,
+      &quot;count&quot;: 9,
+      &quot;examples&quot;: [
+        &quot;/desktop/mac&quot;,
+        &quot;/desktop/windows&quot;,
+        &quot;/desktop/whats-new&quot;,
+        &quot;/es-es/desktop/mac&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/security&quot;,
+      &quot;count&quot;: 6,
+      &quot;examples&quot;: [
+        &quot;/security/advisories&quot;,
+        &quot;/security/advisories/rss.xml&quot;,
+        &quot;/es-es/security/advisories&quot;,
+        &quot;/es-es/security/advisories/rss.xml&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    }
+  ],
+  &quot;locales&quot;: [
+    &quot;ko&quot;,
+    &quot;ja&quot;,
+    &quot;fr&quot;,
+    &quot;de&quot;,
+    &quot;es-es&quot;,
+    &quot;es&quot;,
+    &quot;pt&quot;,
+    &quot;fi&quot;,
+    &quot;da&quot;,
+    &quot;nl&quot;,
+    &quot;nb&quot;,
+    &quot;sv&quot;,
+    &quot;zh-cn&quot;,
+    &quot;zh-tw&quot;,
+    &quot;en-gb&quot;,
+    &quot;id&quot;,
+    &quot;vi&quot;,
+    &quot;th&quot;,
+    &quot;he&quot;,
+    &quot;ar&quot;,
+    &quot;it&quot;,
+    &quot;md&quot;,
+    &quot;lp&quot;
+  ],
+  &quot;patterns&quot;: {
+    &quot;comparison&quot;: 18,
+    &quot;alternatives&quot;: 0,
+    &quot;integrations&quot;: 0,
+    &quot;templates&quot;: 17247,
+    &quot;tools&quot;: 0,
+    &quot;glossary&quot;: 22,
+    &quot;useCases&quot;: 80,
+    &quot;locations&quot;: 0,
+    &quot;howTo&quot;: 83,
+    &quot;listicles&quot;: 1938
+  },
+  &quot;blogPostsLast30
+… (clipped, 5,557 chars in evidence.json)</pre></div></details><details class="ev" id="ev-E15"><summary><span class="eid">E15</span><span class="et">AI-search stance: has llms.txt; no AI bots blocked</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://www.notion.com/robots.txt" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;robots&quot;: {
+    &quot;sitemaps&quot;: [
+      &quot;https://www.notion.com/sitemap.xml&quot;,
+      &quot;https://sitemaps.notion.com/sitemap-categories.xml&quot;,
+      &quot;https://sitemaps.notion.com/sitemap-collections.xml&quot;,
+      &quot;https://www.notion.com/sitemap-root.xml&quot;,
+      &quot;https://www.notion.com/blog/sitemap.xml&quot;,
+      &quot;https://www.notion.com/customers/sitemap.xml&quot;,
+      &quot;https://www.notion.com/help/sitemap.xml&quot;,
+      &quot;https://www.notion.com/md/sitemap.xml&quot;,
+      &quot;https://www.notion.com/releases/sitemap.xml&quot;,
+      &quot;https://www.notion.com/use-case/sitemap.xml&quot;,
+      &quot;https://www.notion.com/feature/sitemap.xml&quot;,
+      &quot;https://www.notion.com/front-static/sitemap.xml&quot;
+    ],
+    &quot;aiBots&quot;: {
+      &quot;GPTBot&quot;: &quot;unspecified&quot;,
+      &quot;OAI-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;ChatGPT-User&quot;: &quot;unspecified&quot;,
+      &quot;ClaudeBot&quot;: &quot;unspecified&quot;,
+      &quot;Claude-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;PerplexityBot&quot;: &quot;unspecified&quot;,
+      &quot;Google-Extended&quot;: &quot;unspecified&quot;,
+      &quot;CCBot&quot;: &quot;unspecified&quot;,
+      &quot;Applebot-Extended&quot;: &quot;unspecified&quot;,
+      &quot;Bytespider&quot;: &quot;unspecified&quot;
+    },
+    &quot;disallowCount&quot;: 28
+  },
+  &quot;llmsTxt&quot;: &quot;# Notion\n\n&gt; Notion is the connected workspace where better, faster work happens. From notes and docs to projects and wikis, Notion&#39;s highly customizable building blocks make it the all-in-one workspace for modern teams. More than 50 million people and teams around the world use Notion to organize their work and get more done.\n\nKey terms: Workspace, Knowledge Management, Project Management, Wiki, Documents, Database, Collaboration, Team Productivity, AI Writing Assistant, API, Templates, Blocks, Wikis, Notes, Tasks, Knowledge Base\n\n## Core Products\n\n- [AI](https://www.notion.com/product/ai): AI-powered writing, analysis, and productivity assistance built right into your workspace.\n- [Enterprise Search](https://www.notion.com/product/notion-ai-for-work): Get the right information, wherever it lives\n- [Calendar](https://www.notion.com/product/calendar): Connected calendar that brings your tasks, meetings, and deadlines into one view.\n- [Notes &amp; Docs](https://www.notion.com/product/docs): Powerful and beautiful docs with AI assistance, real-time collaboration, and rich media support.\n- [Projects](https://www.notion.com/product/projects): Flexible project management with customizable views, automation, and team collaboration.\n- [Sites](https://www.notion.com/product/sites): The easiest way to get a website up and running.\n- [Wikis](https://www.notion.com/product/wikis): Create a comprehensive knowledge base that grows with your team.\n- [Forms](https://www.notion.com/product/forms)&quot;
+}</pre></div></details><details class="ev" id="ev-E16"><summary><span class="eid">E16</span><span class="et">SEO page templates: 5 families sampled (13 pages); /templates &quot;{X} Marketplace&quot; ×17,247; pages say 0/3 updated in 90d; sitemap lastmod reset suspected</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://www.notion.com/templates/category/free-product-knowledge-base-templates" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;families&quot;: [
+    {
+      &quot;path&quot;: &quot;/templates&quot;,
+      &quot;count&quot;: 17247,
+      &quot;pathPattern&quot;: &quot;/templates/category/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X} Marketplace&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 533,
+      &quot;schemaTypes&quot;: [
+        &quot;BreadcrumbList&quot;,
+        &quot;ListItem&quot;,
+        &quot;Article&quot;,
+        &quot;Person&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 74,
+      &quot;externalLinksAvg&quot;: 1,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 24,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/templates/category/free-product-knowledge-base-templates&quot;,
+          &quot;title&quot;: &quot;Free Product Knowledge Base Templates from Notion | Notion Marketplace&quot;,
+          &quot;h1&quot;: &quot;Free Product Knowledge Base templates&quot;,
+          &quot;words&quot;: 434,
+          &quot;lastmod&quot;: &quot;2026-06-26&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/templates/collections/top-10-paid-music-templates-in-notion&quot;,
+          &quot;title&quot;: &quot;Top 10 Paid Music Templates | Notion Template Marketplace&quot;,
+          &quot;h1&quot;: &quot;Top 10 Paid Music Templates&quot;,
+          &quot;words&quot;: 545,
+          &quot;lastmod&quot;: &quot;2024-01-01&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/templates/collections/top-creators-templates-for-freelancers&quot;,
+          &quot;title&quot;: &quot;Top Creators Templates for Freelancers | Notion Template Marketplace&quot;,
+          &quot;h1&quot;: &quot;Top Creators Templates for Freelancers&quot;,
+          &quot;words&quot;: 619,
+          &quot;lastmod&quot;: &quot;2024-02-24&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/help&quot;,
+      &quot;count&quot;: 1152,
+      &quot;pathPattern&quot;: &quot;/help/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X} | Notion Help&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 1330,
+      &quot;schemaTypes&quot;: [
+        &quot;BreadcrumbList&quot;,
+        &quot;ListItem&quot;,
+        &quot;Article&quot;,
+        &quot;WebPage&quot;,
+        &quot;Organization&quot;,
+        &quot;FAQPage&quot;,
+        &quot;Question&quot;,
+        &quot;Answer&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 89,
+      &quot;externalLinksAvg&quot;: 2,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 24,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/help/connect-mail-to-custom-agents&quot;,
+          &quot;title&quot;: &quot;Connect Mail to Notion Custom Agents | Notion Help&quot;,
+          &quot;h1&quot;: &quot;Connect Mail to Custom Agents&quot;,
+          &quot;words&quot;: 1229,
+          &quot;lastmod&quot;: &quot;2026-12-10&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/help/create-integrations-with-the-notion-api&quot;,
+          &quot;title&quot;: &quot;Create integrations with the Notion API | Notion Help&quot;,
+          &quot;h1&quot;: &quot;Notion API connections&quot;,
+          &quot;words&quot;: 1734,
+          &quot;lastmod&quot;: &quot;2026-12-09&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/help/set-up-notion-notetaker-for-zoom&quot;,
+          &quot;title&quot;: &quot;Get speaker labels in Zoom calls | Notion Help&quot;,
+          &quot;h1&quot;: &quot;Set up Notion Notetaker for Zoom&quot;,
+          &quot;words&quot;: 1028,
+          &quot;lastmod&quot;: &quot;2026-12-04&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/blog&quot;,
+      &quot;count&quot;: 873,
+      &quot;pathPattern&quot;: &quot;/blog/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X}&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 969,
+      &quot;schemaTypes&quot;: [
+        &quot;BreadcrumbList&quot;,
+        &quot;ListItem&quot;,
+        &quot;Article&quot;,
+        &quot;Person&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 57,
+      &quot;externalLinksAvg&quot;: 10,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 2,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/blog/back-to-school-notion-now-free-for-student-organizations&quot;,
+          &quot;title&quot;: &quot;Back to school: Notion is now free for student organizations&quot;,
+          &quot;h1&quot;: &quot;Back to school: Notion is now free for student organizations&quot;,
+          &quot;words&quot;: 517,
+          &quot;published&quot;: &quot;2023-09-12&quot;,
+          &quot;modified&quot;: &quot;2023-09-12&quot;,
+          &quot;lastmod&quot;: &quot;2026-02-26&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/blog/decision-making-matrix&quot;,
+          &quot;title&quot;: &quot;The decision-making matrix: How to make better choices&quot;,
+          &quot;h1&quot;: &quot;The decision-making matrix: How to make better choices&quot;,
+          &quot;words&quot;: 1180,
+          &quot;published&quot;: &quot;2023-04-27&quot;,
+          &quot;modified&quot;: &quot;2023-04-27&quot;,
+          &quot;lastmod&quot;: &quot;2024-03-05&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.notion.com/blog/training-plan-templat&quot;,
+          &quot;title&quot;: &quot;Find the perfect training plan template: 3 effective designs&quot;,
+          &quot;h1&quot;: &quot;Find the perfect training plan template: 3 effective designs&quot;,
+          &quot;words&quot;: 1210,
+          &quot;published&quot;: &quot;2023-04-17&quot;,
+          &quot;modified&quot;: &quot;2023-04-17&quot;,
+          &quot;lastmod&quot;: &quot;2023-06-22&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/(root pages)&quot;,
+      &quot;count&quot;: 208,
+      &quot;pathPattern&quot;: &quot;/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X}&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 283,
+      &quot;schemaTypes&quot;: [
+        &quot;Organization&quot;,
+        &quot;WebSite&quot;,
+        &quot;SoftwareApplication&quot;,
+        &quot;Offer&quot;
+      ],
+      &quot;internalLinksAvg
+… (clipped, 7,455 chars in evidence.json)</pre></div></details><details class="ev" id="ev-E17"><summary><span class="eid">E17</span><span class="et">SEO keyword map: 5 head terms; top modifiers template (17,348), free (8,067), top N (1,293)</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10</p><pre>{
+  &quot;modifiers&quot;: [
+    {
+      &quot;modifier&quot;: &quot;template&quot;,
+      &quot;count&quot;: 17348,
+      &quot;examples&quot;: [
+        &quot;/templates/category/personal&quot;,
+        &quot;/templates/category/free-personal-templates&quot;,
+        &quot;/templates/category/work&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;free&quot;,
+      &quot;count&quot;: 8067,
+      &quot;examples&quot;: [
+        &quot;/templates/category/free-personal-templates&quot;,
+        &quot;/templates/category/free-work-templates&quot;,
+        &quot;/templates/category/free-personal-productivity-templates&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;top N&quot;,
+      &quot;count&quot;: 1293,
+      &quot;examples&quot;: [
+        &quot;/templates/collections/top-10-budget-templates-in-notion&quot;,
+        &quot;/templates/collections/top-10-free-itinerary-templates-in-notion&quot;,
+        &quot;/templates/collections/top-10-most-popular-notion-templates&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;for {persona}&quot;,
+      &quot;count&quot;: 987,
+      &quot;examples&quot;: [
+        &quot;/templates/collections/for-teams-that-ship&quot;,
+        &quot;/templates/collections/ai-skills-for-writing-and-editing&quot;,
+        &quot;/templates/collections/build-your-2026-with-top-notion-templates-for-work&quot;
+      ],
+      &quot;values&quot;: [
+        &quot;email marketing&quot;,
+        &quot;product designers&quot;,
+        &quot;brand managers&quot;,
+        &quot;social media&quot;,
+        &quot;seo specialists&quot;,
+        &quot;marketing communications&quot;,
+        &quot;growth marketers&quot;,
+        &quot;product marketing&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;AI&quot;,
+      &quot;count&quot;: 608,
+      &quot;examples&quot;: [
+        &quot;/templates/category/ai&quot;,
+        &quot;/templates/category/free-ai-templates&quot;,
+        &quot;/templates/category/ai-skills&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;guide&quot;,
+      &quot;count&quot;: 387,
+      &quot;examples&quot;: [
+        &quot;/templates/category/destination-guides&quot;,
+        &quot;/templates/category/free-destination-guides-templates&quot;,
+        &quot;/templates/category/interview-guide&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;best&quot;,
+      &quot;count&quot;: 370,
+      &quot;examples&quot;: [
+        &quot;/templates/collections/systems-to-build-your-best-self&quot;,
+        &quot;/templates/collections/plan-the-best-spring-break-ever&quot;,
+        &quot;/templates/collections/best-fitness-tracking-templates-for-personal-trainers&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;reviews&quot;,
+      &quot;count&quot;: 193,
+      &quot;examples&quot;: [
+        &quot;/templates/category/performance-reviews&quot;,
+        &quot;/templates/category/free-performance-reviews-templates&quot;,
+        &quot;/templates/category/business-reviews&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;tool / software / app&quot;,
+      &quot;count&quot;: 119,
+      &quot;examples&quot;: [
+        &quot;/templates/category/ai-powered-tools&quot;,
+        &quot;/templates/category/free-ai-powered-tools-templates&quot;,
+        &quot;/ko/templates/category/ai-powered-tools&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;how to&quot;,
+      &quot;count&quot;: 83,
+      &quot;examples&quot;: [
+        &quot;/blog/how-to-turn-tribal-knowledge-into-sops-with-notion-notetaker&quot;,
+        &quot;/blog/how-to-create-a-landing-page&quot;,
+        &quot;/blog/how-to-engage-stakeholders&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;pricing / cost&quot;,
+      &quot;count&quot;: 64,
+      &quot;examples&quot;: [
+        &quot;/templates/category/pricing-strategy&quot;,
+        &quot;/templates/category/free-pricing-strategy-templates&quot;,
+        &quot;/ko/templates/category/pricing-strategy&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;integration&quot;,
+      &quot;count&quot;: 60,
+      &quot;examples&quot;: [
+        &quot;/templates/category/integrations&quot;,
+        &quot;/templates/category/free-integrations-templates&quot;,
+        &quot;/ko/templates/category/integrations&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;what is&quot;,
+      &quot;count&quot;: 23,
+      &quot;examples&quot;: [
+        &quot;/blog/what-is-lead-time&quot;,
+        &quot;/blog/what-is-scope-creep&quot;,
+        &quot;/blog/what-is-project-scope&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;{year}&quot;,
+      &quot;count&quot;: 18,
+      &quot;examples&quot;: [
+        &quot;/templates/collections/build-your-2026&quot;,
+        &quot;/templates/collections/new-year-templates-kr-creator-meetup-2025&quot;,
+        &quot;/templates/collections/build-your-2026-with-top-notion-templates-for-work&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;vs&quot;,
+      &quot;count&quot;: 16,
+      &quot;examples&quot;: [
+        &quot;/blog/agile-vs-waterfall&quot;,
+        &quot;/blog/tactical-vs-strategic&quot;,
+        &quot;/blog/kanban-vs-scrum&quot;
+      ]
+    }
+  ],
+  &quot;headTerms&quot;: [
+    &quot;back to school&quot;,
+    &quot;a shared brain for your team and agents&quot;,
+    &quot;the decision-making matrix&quot;,
+    &quot;get speaker labels in zoom calls&quot;,
+    &quot;find the perfect training plan template&quot;
+  ],
+  &quot;urlsScanned&quot;: 20000
+}</pre></div></details><details class="ev" id="ev-E18"><summary><span class="eid">E18</span><span class="et">SEO subdomains: developers.notion.com (322 URLs), academy.notion.com (88 URLs)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://developers.notion.com/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;hosts&quot;: [
+    {
+      &quot;host&quot;: &quot;developers.notion.com&quot;,
+      &quot;urls&quot;: 322,
+      &quot;sitemap&quot;: &quot;https://developers.notion.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;academy.notion.com&quot;,
+      &quot;urls&quot;: 88,
+      &quot;sitemap&quot;: &quot;https://academy.notion.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    }
+  ],
+  &quot;withoutSitemap&quot;: [],
+  &quot;checked&quot;: [
+    &quot;sitemaps.notion.com&quot;,
+    &quot;academy.notion.com&quot;,
+    &quot;developers.notion.com&quot;,
+    &quot;blog.notion.com&quot;,
+    &quot;docs.notion.com&quot;,
+    &quot;help.notion.com&quot;,
+    &quot;support.notion.com&quot;,
+    &quot;learn.notion.com&quot;
+  ],
+  &quot;totalUrls&quot;: 410
+}</pre></div></details><details class="ev" id="ev-E19"><summary><span class="eid">E19</span><span class="et">SEO authority: Tranco rank #1,310 on 2026-12-09 (was #1,407 on 2026-11-02)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://tranco-list.eu/api/ranks/domain/notion.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;source&quot;: &quot;tranco&quot;,
+  &quot;domain&quot;: &quot;notion.com&quot;,
+  &quot;inTop1M&quot;: true,
+  &quot;rank&quot;: 1310,
+  &quot;date&quot;: &quot;2026-12-09&quot;,
+  &quot;rankThen&quot;: 1407,
+  &quot;dateThen&quot;: &quot;2026-11-02&quot;,
+  &quot;best&quot;: 1295,
+  &quot;worst&quot;: 1407,
+  &quot;days&quot;: 38,
+  &quot;note&quot;: &quot;Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger.&quot;
+}</pre></div></details><h3>Founders &amp; people</h3><details class="ev" id="ev-E11"><summary><span class="eid">E11</span><span class="et">Wikidata: Notion, founded 2016 by Simon Last, Ivan Zhao</span></summary><div class="ev-body"><p class="ev-meta">wikidata · observed 2026-12-10 · <a href="https://www.wikidata.org/wiki/Q89269703" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;item&quot;: &quot;Q60747998&quot;,
+  &quot;organization&quot;: &quot;Q89269703&quot;,
+  &quot;description&quot;: &quot;collaboration software company&quot;,
+  &quot;inception&quot;: &quot;2016&quot;,
+  &quot;founders&quot;: [
+    {
+      &quot;name&quot;: &quot;Simon Last&quot;,
+      &quot;role&quot;: &quot;Founder&quot;,
+      &quot;x&quot;: &quot;simonlast&quot;,
+      &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/simon-last-41404140&quot;,
+      &quot;wikidata&quot;: &quot;https://www.wikidata.org/wiki/Q126287604&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Ivan Zhao&quot;,
+      &quot;role&quot;: &quot;Founder &amp; CEO&quot;,
+      &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/ivanhzhao&quot;,
+      &quot;wikidata&quot;: &quot;https://www.wikidata.org/wiki/Q122903588&quot;
+    }
+  ],
+  &quot;ceos&quot;: [],
+  &quot;logo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Notion-logo.svg?width=256&quot;
+}</pre></div></details><details class="ev" id="ev-E12"><summary><span class="eid">E12</span><span class="et">Founders/leaders: Simon Last (Founder); Ivan Zhao (Founder &amp; CEO)</span></summary><div class="ev-body"><p class="ev-meta">founders · observed 2026-12-10 · <a href="https://www.google.com/search?q=%22Notion%22%20founder" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;name&quot;: &quot;Simon Last&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 3,
+    &quot;sources&quot;: [
+      &quot;wikidata&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.wikidata.org/wiki/Q126287604&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;,
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/simon-last-41404140&quot;,
+    &quot;x&quot;: {
+      &quot;handle&quot;: &quot;simonlast&quot;,
+      &quot;followers&quot;: null,
+      &quot;url&quot;: &quot;https://x.com/simonlast&quot;
+    }
+  },
+  {
+    &quot;name&quot;: &quot;Ivan Zhao&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 3,
+    &quot;sources&quot;: [
+      &quot;wikidata&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.wikidata.org/wiki/Q122903588&quot;
+    ],
+    &quot;role&quot;: &quot;Founder &amp; CEO&quot;,
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/ivanhzhao&quot;
+  }
+]</pre></div></details><h3>Community &amp; launches</h3><details class="ev" id="ev-E13"><summary><span class="eid">E13</span><span class="et">Hacker News: 93 submissions, best 242 points, has Show HN launch</span></summary><div class="ev-body"><p class="ev-meta">hackernews · observed 2026-12-10 · <a href="https://hn.algolia.com/?query=notion.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;title&quot;: &quot;Notion releases offline mode&quot;,
+    &quot;points&quot;: 242,
+    &quot;comments&quot;: 183,
+    &quot;date&quot;: &quot;2025-08-19&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=44954665&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Fireworks AI security breach impacts Notion and their customers&quot;,
+    &quot;points&quot;: 167,
+    &quot;comments&quot;: 65,
+    &quot;date&quot;: &quot;2026-11-10&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=50437106&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Notion Mail is out&quot;,
+    &quot;points&quot;: 101,
+    &quot;comments&quot;: 132,
+    &quot;date&quot;: &quot;2025-04-15&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=43694310&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Notion 3.0&quot;,
+    &quot;points&quot;: 60,
+    &quot;comments&quot;: 66,
+    &quot;date&quot;: &quot;2025-09-19&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=45304816&quot;
+  },
+  {
+    &quot;title&quot;: &quot;The Great Re-shard: adding Postgres capacity (again) with zero downtime (2023)&quot;,
+    &quot;points&quot;: 30,
+    &quot;comments&quot;: 8,
+    &quot;date&quot;: &quot;2025-02-24&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=43157296&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Notion 3.0: Agents&quot;,
+    &quot;points&quot;: 14,
+    &quot;comments&quot;: 2,
+    &quot;date&quot;: &quot;2025-09-18&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=45294643&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Notion&#39;s API Is Live&quot;,
+    &quot;points&quot;: 11,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2021-05-13&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=27141204&quot;
+  },
+  {
+    &quot;title&quot;: &quot;/Dev/Notion&quot;,
+    &quot;points&quot;: 9,
+    &quot;comments&quot;: 2,
+    &quot;date&quot;: &quot;2026-05-13&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=48124546&quot;
+  }
+]</pre></div></details><h3>Apps</h3><details class="ev" id="ev-E9"><summary><span class="eid">E9</span><span class="et">App Store: Notion Agents — 71 ratings, 4.75★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://apps.apple.com/us/app/notion-agents/id6759811964?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;6759811964&quot;,
+  &quot;name&quot;: &quot;Notion Agents&quot;,
+  &quot;seller&quot;: &quot;Notion Labs, Incorporated&quot;,
+  &quot;sellerUrl&quot;: &quot;https://notion.com&quot;,
+  &quot;genres&quot;: [
+    &quot;Productivity&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 71,
+  &quot;rating&quot;: 4.74648,
+  &quot;firstReleased&quot;: &quot;2026-07-07T07:00:00Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2026-11-18T21:47:45Z&quot;,
+  &quot;version&quot;: &quot;1.0.20&quot;,
+  &quot;releaseNotes&quot;: &quot;Bug fixes and performance improvements.&quot;,
+  &quot;description&quot;: &quot;Chat with Notion Agents anytime, anywhere. Get answers from all your connected tools and Notion docs, databases, and projects on the go. Capture ideas with text, voice, or photos, and let agents organize them for you. Take quick actions like creating pages, drafting updates, or searching across your connected tools—all from a simple chat. Why Notion Agents? • Knows your work: Connected to your Notion workspace and tech stack, so answers come from your real docs and data. • Capture anything, instantly: Text a thought, snap a photo, or record a voice note. Notion Agents figures out where it goes. • Custom Agents on the go: Chat with your team&#39;s shared Custom Agents to get answers, triage tasks, or run workflows from anywhere. • No model lock-in: Choose between leading AI models including Claude, GPT, and Gemini. Notion Agents requires a Notion account. All plan types supported.&quot;,
+  &quot;screenshots&quot;: 4,
+  &quot;contentRating&quot;: &quot;4+&quot;
+}</pre></div></details></section>
+<footer><p>Generated by <a href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">REM</a>, free and open source · <code>npx reverse-engineer-marketing &lt;url&gt;</code></p><p>Need UGC creatives to run what you found? <a href="https://dansugc.com/?utm_source=rem&utm_medium=html_export&utm_campaign=reverse-engineer-marketing" rel="noopener">DansUGC</a>, real-creator UGC for your ads.</p><p class="muted">Harness v4 (037a62963207) · REM v0.2.0 · 2026-12-10T07:03:00.102Z</p></footer>
+</div>
+<script>(function(){
+var d=document;
+function panelFor(host,id){var list=host.tagName==="LI"?host.children:[];for(var i=0;i<list.length;i++){if(list[i].classList.contains("ev-inline")&&list[i].getAttribute("data-ev")===id)return list[i];}
+for(var n=host.nextElementSibling;n&&n.classList.contains("ev-inline");n=n.nextElementSibling){if(n.getAttribute("data-ev")===id)return n;}return null;}
+d.addEventListener("click",function(e){
+var x=e.target.closest&&e.target.closest(".ev-close");if(x){var p=x.closest(".ev-inline");if(p){var o=d.querySelector('a.cite[aria-expanded="true"][data-ev="'+p.getAttribute("data-ev")+'"]');p.remove();if(o){o.setAttribute("aria-expanded","false");o.focus();}}return;}
+var a=e.target.closest&&e.target.closest("a.cite");if(!a)return;
+var id=a.getAttribute("data-ev"),src=d.getElementById("ev-"+id);if(!src||a.closest(".ev-inline"))return;
+e.preventDefault();
+var host=a.closest("li,p,blockquote,h2,h3,h4,table")||a.parentNode;
+var open=panelFor(host,id);if(open){open.remove();a.setAttribute("aria-expanded","false");return;}
+var p=d.createElement("div");p.className="ev-inline";p.setAttribute("data-ev",id);p.setAttribute("role","region");
+var h=d.createElement("div");h.className="ev-head";var t=d.createElement("b");t.textContent=src.querySelector(".eid").textContent+" · "+src.querySelector(".et").textContent;
+var c=d.createElement("button");c.type="button";c.className="ev-close";c.setAttribute("aria-label","Close evidence");c.textContent="✕";h.appendChild(t);h.appendChild(c);
+p.setAttribute("aria-label","Evidence "+id);p.appendChild(h);p.appendChild(src.querySelector(".ev-body").cloneNode(true));
+if(host.tagName==="LI")host.appendChild(p);else host.parentNode.insertBefore(p,host.nextSibling);
+a.setAttribute("aria-expanded","true");
+});
+function openHash(){var h=location.hash;if(/^#ev-E\d+$/.test(h)){var el=d.getElementById(h.slice(1));if(el)el.open=true;}}
+window.addEventListener("hashchange",openHash);openHash();
+window.addEventListener("beforeprint",function(){d.querySelectorAll("details.ev").forEach(function(x){x.open=true;});});
+d.querySelectorAll("img.logo").forEach(function(img){img.addEventListener("error",function(){var next=(img.getAttribute("data-next")||"").split(" ").filter(Boolean);if(next.length){img.setAttribute("data-next",next.slice(1).join(" "));img.src=next[0];}else{img.hidden=true;var f=img.nextElementSibling;if(f)f.hidden=false;}});});
+d.querySelectorAll("img[data-hide-on-error]").forEach(function(img){img.addEventListener("error",function(){img.remove();});});
+})();</script>
+</body>
+</html>
