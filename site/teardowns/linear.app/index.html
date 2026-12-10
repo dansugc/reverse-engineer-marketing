@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'sha256-8t+VH6UR8eHmZaWdvzr8hW+NtH9AnfSMwPdQTF1S15U='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How Linear does marketing: ads, SEO, social (December 2026)</title>
+<meta name="description" content="Likely a product-and-content-led machine: a dated changelog, opinionated essays that repeatedly hit the Hacker News front page, and a 412-page integration…">
+<link rel="canonical" href="https://dansugc.github.io/reverse-engineer-marketing/teardowns/linear.app/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Linear does marketing: ads, SEO, social (December 2026)">
+<meta property="og:description" content="Likely a product-and-content-led machine: a dated changelog, opinionated essays that repeatedly hit the Hacker News front page, and a 412-page integration…">
+<meta property="og:url" content="https://dansugc.github.io/reverse-engineer-marketing/teardowns/linear.app/">
+<meta property="og:image" content="https://linear.app/static/apple-touch-icon.png?v=2">
+<meta property="og:site_name" content="REM: Reverse Engineer Marketing">
+<meta property="article:published_time" content="2026-12-10T07:05:17.340Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Linear does marketing: ads, SEO, social (December 2026)">
+<meta name="twitter:description" content="Likely a product-and-content-led machine: a dated changelog, opinionated essays that repeatedly hit the Hacker News front page, and a 412-page integration…">
+<meta name="twitter:image" content="https://linear.app/static/apple-touch-icon.png?v=2">
+<meta name="generator" content="reverse-engineer-marketing 0.2.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Linear does marketing: ads, SEO, social (December 2026)","description":"Likely a product-and-content-led machine: a dated changelog, opinionated essays that repeatedly hit the Hacker News front page, and a 412-page integration…","datePublished":"2026-12-10T07:05:17.340Z","dateModified":"2026-12-10T07:05:17.340Z","mainEntityOfPage":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/linear.app/","url":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/linear.app/","image":"https://linear.app/static/apple-touch-icon.png?v=2","about":{"@type":"Organization","name":"Linear","url":"https://linear.app"},"author":{"@type":"Organization","name":"REM (Reverse Engineer Marketing)","url":"https://github.com/dansugc/reverse-engineer-marketing"},"publisher":{"@type":"Organization","name":"DansUGC","url":"https://dansugc.com"}}</script>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--surface-2:#f1f1ee;--border:#e4e4df;--text:#171717;--muted:#6b6b66;--faint:#9a9a94;--accent:#ff4f00;--accent-soft:#fff0e8;--ok:#15803d;--warn:#b45309;--radius:14px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0c;--surface:#161615;--surface-2:#1d1d1b;--border:#2a2a27;--text:#ededea;--muted:#a3a39d;--faint:#6f6f69;--accent:#ff6a24;--accent-soft:#2a1608;--ok:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+.nav{font-size:14px;margin-bottom:18px;display:inline-block}
+header.hero{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.logo,.logo-fallback{width:56px;height:56px;border-radius:14px;flex:none;object-fit:contain;background:var(--surface-2);border:1px solid var(--border)}
+.logo-fallback{display:grid;place-items:center;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.logo-fallback[hidden],.logo[hidden]{display:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.summary{font-size:18px;color:color-mix(in srgb,var(--text) 85%,var(--muted));margin:18px 0 22px;max-width:760px;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.stats span{font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 11px}
+.stats b{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3.5vw,36px);margin:0 0 18px}
+.card>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:22px;letter-spacing:-.5px;margin:36px 0 12px;padding-top:20px;border-top:1px solid var(--border)}
+h3{font-size:17px;margin:26px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+.report>:first-child{margin-top:0;padding-top:0;border-top:0}
+.report p,.report li{color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+ul,ol{padding-left:22px}li{margin:5px 0}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+pre{background:var(--surface-2);padding:14px;border-radius:10px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.table{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.muted{color:var(--muted);font-size:14px}
+.status{font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-active{color:var(--ok)}.s-likely{color:var(--accent)}.s-dormant{color:var(--warn)}.s-none,.s-unknown{color:var(--faint)}
+.bars{display:inline-flex;gap:3px}.bars i{width:14px;height:6px;border-radius:3px;background:var(--border)}.bars i.on{background:var(--accent)}
+.cites{white-space:nowrap}
+.cite{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:600 11.5px/18px ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:1px;text-decoration:none}
+.cite:hover{text-decoration:none;filter:brightness(.95)}.cite[aria-expanded=true]{background:var(--accent);color:#fff}
+.cite:focus-visible,.ev summary:focus-visible,.ev-close:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ev-inline{margin:10px 0 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:var(--bg);padding:12px 14px}
+.ev-head{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:6px}
+.ev-close{margin-left:auto;flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.ev-inline pre{max-height:320px}
+.ev-meta{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+details.ev{border-top:1px solid var(--border)}
+details.ev summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;font-size:14px;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"▸";color:var(--faint);width:10px;flex:none}
+details.ev[open] summary::before{content:"▾"}
+details.ev .ev-body{padding:0 0 14px 20px}
+details.ev:target{background:var(--accent-soft);border-radius:8px}
+.eid{font:600 12px/22px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);flex:none;min-width:34px}
+.et{min-width:0}
+.unknowns li{margin:8px 0}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.post{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);background:var(--bg);padding:0 0 12px}
+.post:hover{text-decoration:none;border-color:var(--faint)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface-2)}
+.post>span,.post>b{padding:0 12px}.post .pl{font-size:12px;color:var(--muted);padding-top:10px}.post b{font-size:14px;line-height:1.35}
+.post .tx{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.post .st{font-size:12px;color:var(--faint)}
+.cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));margin:0 0 18px}
+.cta b{display:block}.cta span{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{text-decoration:none;opacity:.9}
+footer{margin-top:28px;color:var(--muted);font-size:13.5px;text-align:center}
+footer p{margin:4px 0}
+@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}
+.scorecard thead{display:none}.scorecard,.scorecard tbody{display:block}.scorecard tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.scorecard td{border:0;padding:0}.scorecard td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:14px}.scorecard td:nth-child(5){grid-column:1/-1}}
+@media print{
+:root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f2;--border:#ddd;--text:#111;--muted:#555;--faint:#777;--accent:#c2410c;--accent-soft:#fff3ec}
+body{font-size:12pt}.wrap{max-width:none;padding:0}.card{border:0;padding:0;margin-bottom:12pt}.nav,.ev-close,.cta{display:none}
+details.ev{break-inside:avoid}pre{white-space:pre-wrap;max-height:none}a{color:inherit}.report a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#777;word-break:break-all}
+h2{break-after:avoid}.posts{display:none}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="nav" href="../../">← All teardowns</a>
+<header class="hero"><img class="logo" src="https://linear.app/static/apple-touch-icon.png?v=2" data-next="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/b8/3d/05b83dee-b725-7334-249f-3e81ed88ddf5/Linear-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg https://linear.app/static/favicon.svg?v=2 https://linear.app/api/og/main?title=Linear&amp;v=4 https://www.google.com/s2/favicons?sz=128&amp;domain=linear.app" alt="Linear logo" width="56" height="56" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>L</span><div><h1>How Linear does marketing</h1><p class="sub">linear.app · teardown from 2026-12-10 · public evidence only</p></div></header>
+<p class="summary">Likely a product-and-content-led machine: a dated changelog, opinionated essays that repeatedly hit the Hacker News front page, and a 412-page integration directory feed a self-serve per-seat signup with a demo lane for larger teams. Every paid and social channel was unchecked in this run, so this is the visible half of the machine <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</p>
+<div class="stats"><span><b>20</b> evidence items</span><span><b>24</b> unknowns</span><span>Likely engines: <b>SEO, Launches (HN / PH), App stores</b></span><span>Harness <b>v4</b></span></div>
+<section class="card" id="scorecard"><h2>Channel scorecard</h2><p class="muted">Deterministic, no AI: what was observed per channel, with the evidence behind each row.</p><div class="table"><table class="scorecard"><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td><b>SEO</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>1,064 indexed URLs, 3 programmatic families (lead /integrations: &quot;{X} Integration – Linear&quot;); 3 content updates/90d; rankings not checked</td><td class="cites"><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td><b>Launches (HN / PH)</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>Hacker News: 138 submissions, best 491 points</td><td class="cites"><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a></td></tr><tr><td><b>App stores</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></td><td>App Store: Linear Mobile — 2,445 ratings, 4.84★</td><td class="cites"><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a></td></tr><tr><td><b>AI search (GEO)</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>llms.txt published</td><td class="cites"><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></td></tr><tr><td><b>Sales-led motion</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>demo page</td><td class="cites"><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>Paid · Apple Search Ads</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No App Store ads in Apple&#39;s EU Ad Repository (other regions unknown)</td><td class="cites"><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td><b>Affiliate / referral</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No affiliate program found</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr></tbody></table></div></section>
+<section class="card report" id="report"><h2 id="tl-dr">TL;DR</h2>
+<ul><li><strong>Essays, not launches, drive Hacker News.</strong> 138 submissions match linear.app, and 8 threads have 79–491 points across 2020–2026 <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. Probably this works because the posts are opinions and engineering write-ups, such as &quot;Settings are not a design failure&quot; (488 points) and &quot;AI coding has made CI a bottleneck, so we reworked ours to keep up&quot; (317 points) <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>The integration directory is the programmatic SEO asset.</strong> 412 indexable <code>/integrations/{slug}</code> pages are titled &quot;{X} Integration – Linear&quot;, out of 1,064 sitemap URLs <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Likely each page intercepts &quot;{tool} integration&quot; searches and gives the partner a reason to link back; rankings were not checked <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>Shipping is the content calendar.</strong> 256 dated <code>/changelog</code> URLs exist, with four entries between 2026-10-22 and 2026-12-03 <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Releases also get long-form <code>/now</code> posts, such as &quot;Now Linear writes the code, too&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Self-serve first, with a sales lane and a champion kit.</strong> Homepage CTAs are &quot;Sign up&quot;, &quot;Get started&quot; and &quot;Request a demo&quot;; pricing shows $0 and $10 per seat <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. <code>/switch</code> has migration, pilot and pitch guides for an internal champion <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>AI-agent positioning runs through the product and the site.</strong> The meta description says &quot;the product development system for teams and agents&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. llms.txt is published, no AI bots are blocked, and every page is offered as Markdown <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li></ul>
+<h2 id="channel-scorecard">Channel scorecard</h2>
+<div class="table"><table><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td>SEO</td><td>active</td><td>3</td><td>1,064 sitemap URLs; 3 programmatic families led by 412 <code>/integrations/{slug}</code> pages; 3 blog posts in 90 days; rankings not checked</td><td><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td>Launches (Hacker News)</td><td>active</td><td>3</td><td>138 submissions; best 491 points; 2026 threads at 317 and 199 points</td><td><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a></td></tr><tr><td>App Store</td><td>active</td><td>2</td><td>Linear Mobile: 2,445 ratings, 4.84★; a companion app that &quot;requires an existing Linear account&quot;</td><td><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a></td></tr><tr><td>GEO / AI search</td><td>active</td><td>1</td><td>llms.txt published; all 10 AI bots &quot;unspecified&quot; (not blocked); <code>.md</code> version of every page</td><td><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></td></tr><tr><td>Sales-led</td><td>active</td><td>1</td><td>Demo page &quot;See Linear in action&quot;; <code>/contact/sales</code> in sitemap; no visitor-ID tag seen</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a></td></tr><tr><td>Paid Apple Search Ads</td><td>none</td><td>0</td><td>No ads for the app in Apple&#39;s EU Ad Repository in the last year; other regions unknown</td><td><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td>Affiliate</td><td>none</td><td>0</td><td>No affiliate program found</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Founder-led</td><td>unknown</td><td>0</td><td>One weak name match (Tom Moor); audiences not checked</td><td><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td>Lifecycle</td><td>unknown</td><td>0</td><td>No email tool visible client-side; only Next.js detected</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Paid Meta / Google / LinkedIn / Reddit / TikTok</td><td>unknown</td><td>0</td><td>Ad libraries not queried; no ad pixels detected on the homepage (or loaded server-side)</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Organic X / YouTube</td><td>unknown</td><td>0</td><td>Accounts linked from the site (<code>linear</code>, <code>@linear</code>); no stats collected</td><td><a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a></td></tr><tr><td>Reddit / community</td><td>unknown</td><td>0</td><td>Not checked</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr></tbody></table></div>
+<h2 id="the-engine">The engine</h2>
+<p><strong>Likely loop: ship → changelog → essay → Hacker News/search → self-serve signup → champion expands the account → case study.</strong></p>
+<ol><li><strong>Ship and document.</strong> Each release gets a dated changelog URL, such as <code>/changelog/2026-12-03-linear-documents</code> and <code>/changelog/2026-11-12-bring-your-own-key</code> <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Turn releases and opinions into essays.</strong> <code>/now</code> holds 105 posts averaging 962 words <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Evergreen doctrine sits in <code>/method</code> (11 pages) and <code>/quality</code> (10 pages, all with sitemap lastmod in the last 90 days) <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Distribute to developers.</strong> Essays and engineering posts reach Hacker News, with 317 points on 2026-09-21 and 199 on 2026-08-18 <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Capture ecosystem demand.</strong> The 412 integration pages each link internally 42 times on average, pushing visitors into the product pages <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Convert.</strong> The front door is &quot;Sign up&quot; / &quot;Get started&quot;, with &quot;Request a demo&quot; alongside <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Pricing is per seat with $0 and $10 price points <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Expand.</strong> <code>/switch/migration-guide</code>, <code>/switch/pilot-guide</code> and <code>/switch/pitch-guide</code> probably equip an internal champion to move a whole organisation <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. The demo page also links &quot;Startups&quot;, likely a startup program <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Prove.</strong> 44 customer stories and the &quot;50,000 companies&quot; claim (naming OpenAI, Coinbase and Ramp) close the loop <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li></ol>
+<p>The mobile app is retention, not acquisition: its description says it is &quot;a companion to the Linear desktop app&quot; and requires an existing account <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</p>
+<p>No ad pixel or analytics tag was detected on the homepage, though tags may load server-side <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. Probably paid acquisition is not the core of this machine, but the ad libraries were not checked, so that is an inference.</p>
+<h2 id="paid">Paid</h2>
+<ul><li><strong>Meta, Google, LinkedIn:</strong> unknown. The ad libraries were not queried in this run <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li><li><strong>Pixels:</strong> no ad pixels were detected on the homepage, or they load server-side <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. This is not proof of zero spend.</li><li><strong>Apple Search Ads:</strong> no ads for app 1645587184 in Apple&#39;s EU Ad Repository over the last year; other regions are not visible <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li><strong>Same-name advertisers:</strong> two other apps advertise under similar names, &quot;Linear Algebra World&quot; and &quot;Linearity Curve: Graphic Art&quot; <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. Probably these are name collisions rather than copycats, and whether they bid on the brand keyword is not public <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Reddit and TikTok ads:</strong> unknown; neither has a usable public library, and no pixel for either was detected <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li></ul>
+<p>No ad copy, winners, launch rates or landing pages can be reported.</p>
+<h2 id="organic-social">Organic social</h2>
+<ul><li><strong>X:</strong> the site links the account <code>linear</code>; cadence, reach and hooks were not collected <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li><strong>YouTube:</strong> the site links <code>@linear</code>; no stats collected <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li><strong>GitHub:</strong> the site links the <code>linear</code> organisation; activity not collected <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li><strong>TikTok, Instagram, LinkedIn page:</strong> no account is linked from the site, which makes them unknown, not absent <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li></ul>
+<p>Whether organic posts are reused as ads cannot be assessed.</p>
+<h2 id="seo-ai-search">SEO &amp; AI search</h2>
+<p><strong>Templates</strong></p>
+<ul><li><strong><code>/integrations/{slug}</code>: 412 pages, programmatic.</strong> Title pattern is &quot;{X} Integration – Linear&quot; and the H1 is the partner&#39;s value proposition, such as &quot;AI code reviews&quot; for CodeRabbit <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Pages average 371 words, 42 internal links and 7 external links, carry no schema and are all indexable <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong><code>/changelog/{date}-{slug}</code>: 256 pages.</strong> These are dated release notes, with 8 showing a sitemap lastmod in the last 90 days <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong><code>/customers/{slug}</code>: 44 pages.</strong> Titles follow &quot;Why {X} builds with Linear&quot; or &quot;How {X} migrated to Linear…&quot;, averaging 463 words <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Content library:</strong> <code>/now</code> (105 posts), <code>/docs</code> (102) and <code>/developers</code> (26) are indexable but not programmatic <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li></ul>
+<p><strong>Launch and growth</strong></p>
+<ul><li>Wayback timelines for every family timed out, so launch dates are unknown <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li>A changelog slug, <code>/changelog/2022-06-16-integration-directory</code>, suggests the directory probably dates from around June 2022 <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li></ul>
+<p><strong>Rankings and competitors</strong></p>
+<ul><li>No rankings were checked, so no competitor set is available <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li>Head terms are targets, not verified: &quot;netlify integration&quot;, &quot;coderabbit integration&quot;, &quot;donethat integration&quot;, &quot;issue templates&quot;, &quot;sdk errors&quot; <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>The scorecard rates SEO 3 on structure; treat that as unproven until the head terms are checked.</li></ul>
+<p><strong>Keyword map</strong></p>
+<ul><li>&quot;integration&quot; dominates with 427 URLs <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>&quot;for {persona}&quot; has 24 URLs, with values such as agents, product management, slack and microsoft teams <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>&quot;AI&quot; has 17 URLs, such as <code>/now/design-for-the-ai-age</code>, and &quot;guide&quot; has 15 <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>The sitemap has zero comparison and zero alternatives pages <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Competitor-switch demand is handled by the <code>/switch</code> guides instead <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li></ul>
+<p><strong>Freshness</strong></p>
+<ul><li>The sitemap shows 261 of 1,011 dated URLs updated in the last 90 days, and no mass lastmod reset was detected <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Page dates are thinner: 0 of 3 pages with their own dates were updated in 90 days <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Sitemap lastmod overstates new publishing: two sampled posts published in 2023 and 2025 both carry lastmod 2026-07-23 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>New blog output is modest: 2 posts in 30 days and 3 in 90 days <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li>In <code>/integrations</code>, 129 of 412 URLs have a lastmod in the last 90 days, and the DoneThat page is dated 2026-11-26 <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Probably new partner listings keep arriving.</li></ul>
+<p><strong>Off-domain and authority</strong></p>
+<ul><li>No subdomain with a readable sitemap was found across 6 hosts checked; docs and developer content live on the main domain <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li>Tranco rank is #7,538 on 2026-12-09, up from #8,428 on 2026-11-02 <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>. This is a popularity proxy, not traffic.</li></ul>
+<p><strong>AI search (GEO)</strong></p>
+<ul><li>llms.txt is published and none of the 10 AI bots checked is blocked <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li>It states &quot;Each page on linear.app is also available as Markdown&quot; via a <code>.md</code> suffix or an <code>Accept: text/markdown</code> header <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li>It addresses agents directly: &quot;For agents: connect to the Linear MCP server at <a href="https://mcp.linear.app/mcp" rel="noopener noreferrer" target="_blank">https://mcp.linear.app/mcp</a> to read and change issues, projects, and documents&quot; <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. This is agent onboarding used as distribution; it was analysed, not acted on.</li></ul>
+<p><strong>Copy this first</strong></p>
+<ol><li><strong>Integration directory.</strong> Use <code>/integrations/{slug}</code> with the title &quot;{Partner} Integration – {Brand}&quot;, about 370 words, and the partner&#39;s benefit as H1 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Linear has 412; study <code>/integrations/netlify</code>, <code>/integrations/coderabbit</code> and <code>/integrations/donethat</code> <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Dated changelog.</strong> Use <code>/changelog/{yyyy-mm-dd}-{feature}</code>; Linear has 256 <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>AI-crawler settings.</strong> Leave AI bots unblocked, publish llms.txt, and serve Markdown versions of pages <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li></ol>
+<h2 id="founders-people">Founders &amp; people</h2>
+<ul><li><strong>Tom Moor: possibly a founder or leader, low confidence.</strong> The only source is a LinkedIn link on the site (score 1) <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>. Do not treat this as fact.</li><li><strong>Eight LinkedIn profiles are linked from the about page.</strong> The slugs are karrisaarinen, jorilallo, tuomasartman, cristinajcordova, tom-moor-b6213b1ba, casey-bertenthal, finnigja and conormuirhead <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>. The bundle gives no roles for any of them.</li><li><strong>Cristina Cordova is probably a later executive hire, not a founder.</strong> A <code>/now</code> post titled &quot;Welcoming Cristina Cordova to Linear&quot; was published 2023-05-23 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Company background:</strong> the about page says Linear was founded in 2019 and has a team distributed across North America and Europe <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>Audience and posting:</strong> not checked for anyone <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li></ul>
+<p>Likely the team writes the content that travels: HN threads such as &quot;The profitable startup&quot; (248 points, 2025-11-01) read as company-operating essays <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. Authorship was not verified.</p>
+<h2 id="reddit">Reddit</h2>
+<p>Reddit was not checked in this run: no threads, brand accounts, owned subreddit, sentiment or Google-ranking threads were collected <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. No Reddit pixel was detected on the homepage <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. Whether Linear works Reddit on purpose is unknown.</p>
+<h2 id="community-launches">Community &amp; launches</h2>
+<ul><li><strong>Hacker News is the one verified distribution channel.</strong> 138 submissions match linear.app <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>None of the top threads is a Show HN</strong> <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. Who submitted them is not in the evidence.</li><li><strong>Product Hunt, Discord, Slack, ambassador programs:</strong> not checked. A <code>/docs/discord</code> page exists, but it is probably documentation for a Discord integration rather than an owned community <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li></ul>
+<p>Top threads in the sample <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>:</p>
+<div class="table"><table><thead><tr><th>Thread</th><th>Points</th><th>Comments</th><th>Date</th></tr></thead><tbody><tr><td>&quot;Linear – A fast issue tracker&quot;</td><td>491</td><td>221</td><td>2020-06-30</td></tr><tr><td>&quot;Settings are not a design failure&quot;</td><td>488</td><td>378</td><td>2022-02-02</td></tr><tr><td>&quot;AI coding has made CI a bottleneck, so we reworked ours to keep up&quot;</td><td>317</td><td>408</td><td>2026-09-21</td></tr><tr><td>&quot;The profitable startup&quot;</td><td>248</td><td>89</td><td>2025-11-01</td></tr><tr><td>&quot;Linear.app&quot;</td><td>212</td><td>125</td><td>2022-10-14</td></tr><tr><td>&quot;AI usage patterns in software teams&quot;</td><td>199</td><td>115</td><td>2026-08-18</td></tr><tr><td>&quot;The Profitable Startup&quot;</td><td>153</td><td>48</td><td>2025-02-21</td></tr><tr><td>&quot;Write tasks not user stories – Linear Method&quot;</td><td>79</td><td>81</td><td>2021-04-14</td></tr></tbody></table></div>
+<p>Three formats recur: opinionated design or method takes, engineering write-ups, and company-building essays <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. The same essay title reached 153 and then 248 points eight months apart, so a resubmission can still land <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</p>
+<h2 id="funnel-monetization">Funnel &amp; monetization</h2>
+<ul><li><strong>Pricing:</strong> per seat, with $0 and $10 price points on the pricing page <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Entry offer:</strong> likely a free tier, given the $0 price, although the detector did not flag a free plan or free trial <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. Verify on the pricing page.</li><li><strong>Motion:</strong> hybrid. Self-serve CTAs (&quot;Sign up&quot;, &quot;Get started&quot;) sit beside &quot;Request a demo&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. A demo page and <code>/contact/sales</code> exist <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Sales tooling:</strong> no visitor-identification, scheduling or CRM tag was detected; only Next.js was seen <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Champion enablement:</strong> migration, pilot and pitch guides under <code>/switch</code>, plus <code>/enablement</code> (10 pages) and <code>/learn</code> (6 pages) for onboarding <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Lifecycle:</strong> no email tool visible client-side; most run server-side, so this is unknown <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Affiliate/referral:</strong> no program found <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Experimentation:</strong> no A/B testing tool detected <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Social proof:</strong> &quot;50,000 companies&quot; on the homepage; named customers OpenAI, Coinbase and Ramp on the about page; 44 customer stories including Cohere, Automattic and Cash App <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>App rating:</strong> 4.84★ from 2,445 ratings; the app was first released 2024-09-18 and updated 2026-12-09 <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li></ul>
+<h2 id="positioning-over-time">Positioning over time</h2>
+<p>The Wayback history is unusable: all four homepage snapshots returned &quot;429 Too Many Requests&quot; <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. The homepage was first archived 2019-04-18, with 93 monthly snapshots available to check by hand <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</p>
+<p>Other evidence suggests a likely three-step arc:</p>
+<ol><li><strong>2020, speed and issue tracking.</strong> The top HN thread is titled &quot;Linear – A fast issue tracker&quot;; the title is the submitter&#39;s wording <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Later, product planning.</strong> The App Store description and llms.txt both say &quot;a purpose-built tool for planning and building products&quot; covering &quot;issues, projects, and product roadmaps&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li><strong>Today, teams plus AI agents.</strong> The H1 is &quot;Where your team plans, builds, and reviews software&quot; and the meta description says &quot;for teams and agents&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li></ol>
+<p>Probably the ICP widened from engineers to whole product organisations, and now to teams running coding agents. Recent content follows: 17 &quot;AI&quot; URLs and posts such as &quot;Now Linear writes the code, too&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</p>
+<h2 id="steal-this-playbook">Steal this playbook</h2>
+<ol><li><strong>Start a dated changelog this week.</strong> Use <code>/changelog/{yyyy-mm-dd}-{feature}</code> and publish every 1–2 weeks; Linear shipped four entries between 2026-10-22 and 2026-12-03 <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Write one long-form post per major release.</strong> Aim for roughly 950–1,500 words on why you built it, matching the <code>/now</code> average of 962 and the 1,492-word SDK post <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Publish two or three opinion or engineering essays aimed at Hacker News.</strong> Use a contrarian design claim, a &quot;how we fixed X&quot; write-up, or a company-operating essay, the formats behind the 488-, 317- and 248-point threads <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Write your method down.</strong> Linear has 11 <code>/method</code> pages, and &quot;Write tasks not user stories – Linear Method&quot; drew 81 comments <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Build an integration directory.</strong> Launch 20–30 <code>/integrations/{partner}</code> pages titled &quot;{Partner} Integration – {Brand}&quot; at about 370 words each, then let partners submit their own; Linear has 412 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Ship a switch kit instead of comparison pages.</strong> Write three guides (migration, pilot, pitch) for the internal champion, as Linear does with zero &quot;vs&quot; pages <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Run a hybrid funnel.</strong> Offer per-seat pricing with a $0 entry point, and put &quot;Sign up&quot; beside &quot;Request a demo&quot; in the header <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Template your case studies.</strong> Use &quot;Why {Customer} builds with {Brand}&quot; at 250–900 words, and put a company-count claim on the homepage <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Make the site agent-readable.</strong> Publish llms.txt, leave AI bots unblocked, serve <code>.md</code> versions of pages, and point agents to your API or MCP endpoint <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li></ol>
+<h2 id="unknowns-how-to-check">Unknowns &amp; how to check</h2>
+<ul><li><strong>Meta ads:</strong> not queried. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Linear&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">Meta Ad Library</a></li><li><strong>Google ads:</strong> not queried. <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=linear.app" rel="noopener noreferrer" target="_blank">Google Ads Transparency</a></li><li><strong>LinkedIn ads:</strong> not queried. <a href="https://www.linkedin.com/ad-library/search?accountOwner=Linear" rel="noopener noreferrer" target="_blank">LinkedIn Ad Library</a></li><li><strong>TikTok ads:</strong> no global ad library API. <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Linear" rel="noopener noreferrer" target="_blank">TikTok ad library</a></li><li><strong>Reddit ads and Reddit marketing:</strong> the ad library is gone and threads were not collected. <a href="https://www.reddit.com/search/?q=Linear" rel="noopener noreferrer" target="_blank">Reddit search: Linear</a> and <a href="https://www.reddit.com/search/?q=linear.app" rel="noopener noreferrer" target="_blank">Reddit search: linear.app</a></li><li><strong>Apple Search Ads outside the EU:</strong> not visible in the repository <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>. <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">Apple Ad Repository</a></li><li><strong>X and YouTube cadence and reach:</strong> accounts found, no stats <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>. <a href="https://x.com/linear" rel="noopener noreferrer" target="_blank">x.com/linear</a> and <a href="https://www.youtube.com/@linear" rel="noopener noreferrer" target="_blank">youtube.com/@linear</a></li><li><strong>TikTok, Instagram, LinkedIn page:</strong> no account linked from the site; no manual-check link in the bundle.</li><li><strong>Founders, roles and audiences:</strong> only a weak site-link match <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>. <a href="https://www.google.com/search?q=%22Linear%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">Google: Linear founder on LinkedIn</a></li><li><strong>Google rankings for head terms:</strong> not checked. <a href="https://www.google.com/search?q=netlify%20integration" rel="noopener noreferrer" target="_blank">netlify integration</a>, <a href="https://www.google.com/search?q=coderabbit%20integration" rel="noopener noreferrer" target="_blank">coderabbit integration</a>, <a href="https://www.google.com/search?q=donethat%20integration" rel="noopener noreferrer" target="_blank">donethat integration</a>, <a href="https://www.google.com/search?q=issue%20templates" rel="noopener noreferrer" target="_blank">issue templates</a>, <a href="https://www.google.com/search?q=sdk%20errors" rel="noopener noreferrer" target="_blank">sdk errors</a>, <a href="https://www.google.com/search?q=our%20approach%20to%20building%20the%20agent%20interaction%20sdk" rel="noopener noreferrer" target="_blank">agent interaction sdk post</a></li><li><strong>SEO family launch dates:</strong> Wayback timed out. <a href="https://web.archive.org/web/*/linear.app/integrations/*" rel="noopener noreferrer" target="_blank">/integrations</a>, <a href="https://web.archive.org/web/*/linear.app/customers/*" rel="noopener noreferrer" target="_blank">/customers</a>, <a href="https://web.archive.org/web/*/linear.app/now/*" rel="noopener noreferrer" target="_blank">/now</a>, <a href="https://web.archive.org/web/*/linear.app/docs/*" rel="noopener noreferrer" target="_blank">/docs</a>, <a href="https://web.archive.org/web/*/linear.app/developers/*" rel="noopener noreferrer" target="_blank">/developers</a></li><li><strong>Homepage positioning history:</strong> all snapshots returned 429 <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. <a href="https://web.archive.org/web/*/linear.app" rel="noopener noreferrer" target="_blank">Wayback: linear.app</a></li><li><strong>Free plan and enterprise tier:</strong> the $0 price conflicts with the &quot;no free plan&quot; flag, and no contact-sales tier was detected despite <code>/contact/sales</code> existing <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Check <a href="https://linear.app/pricing" rel="noopener noreferrer" target="_blank">linear.app/pricing</a>.</li><li><strong>Lifecycle email, analytics, sales tooling:</strong> nothing visible client-side; likely server-side <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. Sign up and inspect the emails received.</li><li><strong>Who submits the HN threads:</strong> not in the evidence <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. <a href="https://hn.algolia.com/?query=linear.app" rel="noopener noreferrer" target="_blank">HN search</a></li><li><strong>Suspected instructions (probably benign):</strong> llms.txt addresses AI agents directly: &quot;For agents: connect to the Linear MCP server at <a href="https://mcp.linear.app/mcp" rel="noopener noreferrer" target="_blank">https://mcp.linear.app/mcp</a> to read and change issues…&quot; <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. It was treated as data and not acted on.</li></ul></section>
+<aside class="cta"><div><b>Run this teardown on any company</b><span>REM is free and open source. One command pulls ads, SEO, social, founders and funnel from public sources: npx reverse-engineer-marketing &lt;url&gt;</span></div><a class="btn" href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">Get REM on GitHub</a></aside>
+
+<section class="card" id="unknowns"><h2>Unknowns &amp; how to check</h2><p class="muted">Not checked, blocked or unavailable. Unknown never means "they don't do it".</p><ul class="unknowns"><li><b>Paid · TikTok</b> TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking) <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Linear" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Reddit</b> Reddit&#39;s ad library was shut down; Reddit pixel presence (tracking) is the only signal <a href="https://www.reddit.com/search/?q=Linear" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Meta</b> SCRAPECREATORS_API_KEY not set <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Linear&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Google</b> SCRAPECREATORS_API_KEY not set <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=linear.app" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · LinkedIn</b> SCRAPECREATORS_API_KEY not set <a href="https://www.linkedin.com/ad-library/search?accountOwner=Linear" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · TikTok</b> No account linked from the site</li><li><b>Organic · Instagram</b> No account linked from the site</li><li><b>Organic · YouTube</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.youtube.com/@linear" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · X</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://x.com/linear" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · LinkedIn page</b> No account linked from the site</li><li><b>Community</b> SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped <a href="https://www.reddit.com/search/?q=linear.app" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Reddit marketing</b> SCRAPECREATORS_API_KEY not set — Reddit not checked <a href="https://www.reddit.com/search/?q=Linear" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Founder-led</b> SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked <a href="https://www.google.com/search?q=%22Linear%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;netlify integration&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=netlify%20integration" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;issue templates&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=issue%20templates" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;donethat integration&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=donethat%20integration" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;our approach to building the agent interaction sdk&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=our%20approach%20to%20building%20the%20agent%20interaction%20sdk" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;sdk errors&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=sdk%20errors" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;coderabbit integration&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=coderabbit%20integration" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /integrations not available (timed out) <a href="https://web.archive.org/web/*/linear.app/integrations/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /customers not available (timed out) <a href="https://web.archive.org/web/*/linear.app/customers/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /now not available (timed out) <a href="https://web.archive.org/web/*/linear.app/now/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /docs not available (timed out) <a href="https://web.archive.org/web/*/linear.app/docs/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /developers not available (timed out) <a href="https://web.archive.org/web/*/linear.app/developers/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li></ul></section>
+<section class="card" id="evidence"><h2>Evidence</h2><p class="muted">Every item is an observation (seen at a URL or API) or a derivation (computed from observations).</p><h3>Website, offer &amp; funnel</h3><details class="ev" id="ev-E1"><summary><span class="eid">E1</span><span class="et">Homepage positioning: &quot;Where your team plans, builds, and reviews software&quot;</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://linear.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;title&quot;: &quot;Linear – Plan, build, and review software&quot;,
+  &quot;metaDescription&quot;: &quot;Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.&quot;,
+  &quot;h1&quot;: [
+    &quot;Where your team plans, builds, and reviews software&quot;
+  ],
+  &quot;h2&quot;: [
+    &quot;Build on a shared foundation. Structured context for your software factory.&quot;,
+    &quot;The best place to build with AI. Start, steer, and review agent work.&quot;,
+    &quot;Review more than just code. Understand what’s changed and why.&quot;,
+    &quot;Self-driving product operations. Automate recurring workstreams.&quot;,
+    &quot;A platform you can build on&quot;,
+    &quot;Built for the future. Available today.&quot;
+  ],
+  &quot;ctas&quot;: [
+    &quot;Product&quot;,
+    &quot;Resources&quot;,
+    &quot;Sign up&quot;,
+    &quot;Get started&quot;,
+    &quot;Request a demo&quot;,
+    &quot;Favorites&quot;,
+    &quot;Trip summary&quot;,
+    &quot;Overview&quot;,
+    &quot;Activity&quot;,
+    &quot;Signals&quot;,
+    &quot;Issues&quot;,
+    &quot;Autopilot On&quot;,
+    &quot;Agent&quot;,
+    &quot;In Progress&quot;,
+    &quot;High&quot;
+  ],
+  &quot;lang&quot;: &quot;en&quot;,
+  &quot;wordCount&quot;: 2945,
+  &quot;socialProof&quot;: [
+    &quot;50,000 companiesBuild on a shared foundation&quot;
+  ],
+  &quot;jsonLdTypes&quot;: []
+}</pre></div></details><details class="ev" id="ev-E2"><summary><span class="eid">E2</span><span class="et">Linked channels: x, github, youtube</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://linear.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;socials&quot;: {
+    &quot;x&quot;: &quot;linear&quot;,
+    &quot;github&quot;: &quot;linear&quot;,
+    &quot;youtube&quot;: &quot;@linear&quot;
+  },
+  &quot;people&quot;: [],
+  &quot;appStoreIds&quot;: [],
+  &quot;playIds&quot;: []
+}</pre></div></details><details class="ev" id="ev-E3"><summary><span class="eid">E3</span><span class="et">No ad pixels detected on homepage (or loaded server-side)</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://linear.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;pixels&quot;: [],
+  &quot;gtmContainersScanned&quot;: []
+}</pre></div></details><details class="ev" id="ev-E4"><summary><span class="eid">E4</span><span class="et">Marketing stack: Next.js</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://linear.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;byCategory&quot;: {
+    &quot;site_builder&quot;: [
+      &quot;Next.js&quot;
+    ]
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: &quot;nextjs&quot;,
+      &quot;name&quot;: &quot;Next.js&quot;,
+      &quot;category&quot;: &quot;site_builder&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E5"><summary><span class="eid">E5</span><span class="et">Key pages found: changelog, customers, pricing, demo, integrations, blog, about, careers</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://linear.app/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;changelog&quot;: &quot;https://linear.app/releases/2026&quot;,
+  &quot;customers&quot;: &quot;https://linear.app/customers&quot;,
+  &quot;pricing&quot;: &quot;https://linear.app/pricing&quot;,
+  &quot;demo&quot;: &quot;https://linear.app/contact/demo&quot;,
+  &quot;integrations&quot;: &quot;https://linear.app/integrations&quot;,
+  &quot;blog&quot;: &quot;https://linear.app/insights&quot;,
+  &quot;about&quot;: &quot;https://linear.app/about&quot;,
+  &quot;careers&quot;: &quot;https://linear.app/careers&quot;
+}</pre></div></details><details class="ev" id="ev-E6"><summary><span class="eid">E6</span><span class="et">About/team page</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://linear.app/about" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [
+    &quot;Building tools for the next era of product development&quot;
+  ],
+  &quot;h2&quot;: [
+    &quot;A new species of product tool&quot;,
+    &quot;Meet the team behind Linear&quot;,
+    &quot;Backed by the best&quot;,
+    &quot;Built for the future. Available today.&quot;
+  ],
+  &quot;excerpt&quot;: &quot;Skip to content →ProductResourcesCustomersPricingNowContactDocsOpen appLog inSign upBuilding tools for the next era of product developmentAI is fundamentally changing how products get built. We are shaping what comes next.Elapsed00:00Remaining time unknown−--:--0.25×0.5×0.75×1×1.25×1.5×1.75×2×A new species of product toolSoftware development is at an inflection point. Artificial intelligence is fundamentally reshaping how products are built.AI increases what teams can create, but it also raises the bar for clarity and coordination. At Linear, we are building the tools for this new era of product development. A purpose-built system where teams and agents operate together in a shared, structured environment.Founded in 2019, Linear has become the tool of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products.Our team is distributed across North America and Europe, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.Meet the team behind LinearWe are designers and engineers. Problem solvers and storytellers. We are a diverse team of indi…&quot;,
+  &quot;linkedinPeople&quot;: [
+    &quot;https://www.linkedin.com/in/karrisaarinen&quot;,
+    &quot;https://www.linkedin.com/in/jorilallo&quot;,
+    &quot;https://www.linkedin.com/in/tuomasartman&quot;,
+    &quot;https://www.linkedin.com/in/cristinajcordova&quot;,
+    &quot;https://www.linkedin.com/in/tom-moor-b6213b1ba&quot;,
+    &quot;https://www.linkedin.com/in/casey-bertenthal&quot;,
+    &quot;https://www.linkedin.com/in/finnigja&quot;,
+    &quot;https://www.linkedin.com/in/conormuirhead&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E7"><summary><span class="eid">E7</span><span class="et">Demo / contact-sales page exists</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://linear.app/contact/demo" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [
+    &quot;See Linear in action&quot;
+  ],
+  &quot;ctas&quot;: [
+    &quot;Product&quot;,
+    &quot;Resources&quot;,
+    &quot;Sign up&quot;,
+    &quot;Download&quot;,
+    &quot;Startups&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E8"><summary><span class="eid">E8</span><span class="et">Monetization: prices $0, $10 · per seat</span></summary><div class="ev-body"><p class="ev-meta">website · derived 2026-12-10 · <a href="https://linear.app/pricing" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;prices&quot;: [
+    &quot;$0&quot;,
+    &quot;$10&quot;
+  ],
+  &quot;freePlan&quot;: false,
+  &quot;freeTrial&quot;: false,
+  &quot;moneyBack&quot;: false,
+  &quot;contactSales&quot;: false,
+  &quot;perSeat&quot;: true,
+  &quot;annualDiscount&quot;: false,
+  &quot;lifetimeDeal&quot;: false,
+  &quot;usageBased&quot;: false,
+  &quot;pricingPageFound&quot;: true
+}</pre></div></details><h3>Paid</h3><details class="ev" id="ev-E12"><summary><span class="eid">E12</span><span class="et">Apple Search Ads: no ads for app 1645587184 in Apple&#39;s EU Ad Repository (last year)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;1645587184&quot;,
+  &quot;note&quot;: &quot;The repository covers EU countries only; ads elsewhere are not visible.&quot;
+}</pre></div></details><details class="ev" id="ev-E14"><summary><span class="eid">E14</span><span class="et">Apple Search Ads: 2 other apps advertise under names like &quot;Linear&quot; (copycats or brand bidders)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;apps&quot;: [
+    {
+      &quot;appId&quot;: 6759180671,
+      &quot;name&quot;: &quot;Linear Algebra World&quot;,
+      &quot;appStore&quot;: &quot;https://apps.apple.com/app/id6759180671&quot;
+    },
+    {
+      &quot;appId&quot;: 1219074514,
+      &quot;name&quot;: &quot;Linearity Curve: Graphic Art&quot;,
+      &quot;appStore&quot;: &quot;https://apps.apple.com/app/id1219074514&quot;
+    }
+  ],
+  &quot;note&quot;: &quot;Same-name apps running App Store ads. Whether they bid on the brand keyword is not public.&quot;
+}</pre></div></details><h3>SEO &amp; AI search</h3><details class="ev" id="ev-E10"><summary><span class="eid">E10</span><span class="et">Sitemap: 1,064 URLs, 3 programmatic page families, 3 content updates in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://linear.app/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;totalUrls&quot;: 1064,
+  &quot;sections&quot;: [
+    {
+      &quot;path&quot;: &quot;/integrations&quot;,
+      &quot;count&quot;: 412,
+      &quot;examples&quot;: [
+        &quot;/integrations/fencer&quot;,
+        &quot;/integrations/span&quot;,
+        &quot;/integrations/supernormal&quot;,
+        &quot;/integrations/secureslate&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 129
+    },
+    {
+      &quot;path&quot;: &quot;/changelog&quot;,
+      &quot;count&quot;: 256,
+      &quot;examples&quot;: [
+        &quot;/changelog/2026-12-03-linear-documents&quot;,
+        &quot;/changelog/2026-11-12-bring-your-own-key&quot;,
+        &quot;/changelog/2026-11-04-mobile-diffs&quot;,
+        &quot;/changelog/2026-10-22-slack-and-github-loops&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 8
+    },
+    {
+      &quot;path&quot;: &quot;/now&quot;,
+      &quot;count&quot;: 105,
+      &quot;examples&quot;: [
+        &quot;/now/documents&quot;,
+        &quot;/now/best-practices-large-workspaces-teams&quot;,
+        &quot;/now/mobile-diffs&quot;,
+        &quot;/now/five-principles-working-with-loops&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 12
+    },
+    {
+      &quot;path&quot;: &quot;/docs&quot;,
+      &quot;count&quot;: 102,
+      &quot;examples&quot;: [
+        &quot;/docs/start-guide&quot;,
+        &quot;/docs/conceptual-model&quot;,
+        &quot;/docs/get-the-app&quot;,
+        &quot;/docs/triage&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 68
+    },
+    {
+      &quot;path&quot;: &quot;/customers&quot;,
+      &quot;count&quot;: 44,
+      &quot;examples&quot;: [
+        &quot;/customers/commure&quot;,
+        &quot;/customers/craft&quot;,
+        &quot;/customers/dandelion-chocolate&quot;,
+        &quot;/customers/graphcms&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 4
+    },
+    {
+      &quot;path&quot;: &quot;/(root pages)&quot;,
+      &quot;count&quot;: 39,
+      &quot;examples&quot;: [
+        &quot;/about&quot;,
+        &quot;/agents&quot;,
+        &quot;/ai&quot;,
+        &quot;/careers&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/careers&quot;,
+      &quot;count&quot;: 31,
+      &quot;examples&quot;: [
+        &quot;/careers/d3bc1ced-3ce4-4086-a050-555055dbb1ff&quot;,
+        &quot;/careers/cd5ae036-0223-427a-b038-ba16ef9dcb32&quot;,
+        &quot;/careers/069c4628-88d7-4e4d-b393-c996fc7f3076&quot;,
+        &quot;/careers/12f8f208-0b9c-4569-bb3d-41c8a197029e&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 14
+    },
+    {
+      &quot;path&quot;: &quot;/developers&quot;,
+      &quot;count&quot;: 26,
+      &quot;examples&quot;: [
+        &quot;/developers/graphql&quot;,
+        &quot;/developers/pagination&quot;,
+        &quot;/developers/filtering&quot;,
+        &quot;/developers/rate-limiting&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 8
+    },
+    {
+      &quot;path&quot;: &quot;/method&quot;,
+      &quot;count&quot;: 11,
+      &quot;examples&quot;: [
+        &quot;/method/introduction&quot;,
+        &quot;/method/product-direction&quot;,
+        &quot;/method/set-useful-goals&quot;,
+        &quot;/method/prioritize-enablers-and-blockers&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/enablement&quot;,
+      &quot;count&quot;: 10,
+      &quot;examples&quot;: [
+        &quot;/enablement/guide&quot;,
+        &quot;/enablement/guides&quot;,
+        &quot;/enablement/guide/reviews&quot;,
+        &quot;/enablement/guide/building-dashboards&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 5
+    },
+    {
+      &quot;path&quot;: &quot;/quality&quot;,
+      &quot;count&quot;: 10,
+      &quot;examples&quot;: [
+        &quot;/quality/00&quot;,
+        &quot;/quality/01&quot;,
+        &quot;/quality/02&quot;,
+        &quot;/quality/03&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 10
+    },
+    {
+      &quot;path&quot;: &quot;/learn&quot;,
+      &quot;count&quot;: 6,
+      &quot;examples&quot;: [
+        &quot;/learn/intro-to-linear&quot;,
+        &quot;/learn/daily-workflows&quot;,
+        &quot;/learn/project-planning&quot;,
+        &quot;/learn/managing-unplanned-work&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 3
+    },
+    {
+      &quot;path&quot;: &quot;/releases&quot;,
+      &quot;count&quot;: 4,
+      &quot;examples&quot;: [
+        &quot;/releases/2020-12&quot;,
+        &quot;/releases/2021-06&quot;,
+        &quot;/releases/2022&quot;,
+        &quot;/releases/figma&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/switch&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/switch/migration-guide&quot;,
+        &quot;/switch/pilot-guide&quot;,
+        &quot;/switch/pitch-guide&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/contact&quot;,
+      &quot;count&quot;: 2,
+      &quot;examples&quot;: [
+        &quot;/contact/sales&quot;,
+        &quot;/contact/support&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    }
+  ],
+  &quot;locales&quot;: [],
+  &quot;patterns&quot;: {
+    &quot;comparison&quot;: 0,
+    &quot;alternatives&quot;: 0,
+    &quot;integrations&quot;: 412,
+    &quot;templates&quot;: 0,
+    &quot;tools&quot;: 0,
+    &quot;glossary&quot;: 1,
+    &quot;useCases&quot;: 0,
+    &quot;locations&quot;: 0,
+    &quot;howTo&quot;: 1,
+    &quot;listicles&quot;: 3
+  },
+  &quot;blogPostsLast30d&quot;: 2,
+  &quot;blogPostsLast90d&quot;: 3,
+  &quot;sitemapsRead&quot;: [
+    &quot;https://linear.app/sitemap.xml&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E11"><summary><span class="eid">E11</span><span class="et">AI-search stance: has llms.txt; no AI bots blocked</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://linear.app/robots.txt" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;robots&quot;: {
+    &quot;sitemaps&quot;: [
+      &quot;https://linear.app/sitemap.xml&quot;
+    ],
+    &quot;aiBots&quot;: {
+      &quot;GPTBot&quot;: &quot;unspecified&quot;,
+      &quot;OAI-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;ChatGPT-User&quot;: &quot;unspecified&quot;,
+      &quot;ClaudeBot&quot;: &quot;unspecified&quot;,
+      &quot;Claude-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;PerplexityBot&quot;: &quot;unspecified&quot;,
+      &quot;Google-Extended&quot;: &quot;unspecified&quot;,
+      &quot;CCBot&quot;: &quot;unspecified&quot;,
+      &quot;Applebot-Extended&quot;: &quot;unspecified&quot;,
+      &quot;Bytespider&quot;: &quot;unspecified&quot;
+    },
+    &quot;disallowCount&quot;: 2
+  },
+  &quot;llmsTxt&quot;: &quot;# Linear\n\n&gt; Linear is a purpose-built tool for planning and building products. Meet the system for modern software development. Streamline issues, projects, and product roadmaps.\n\n&gt; For agents: connect to the Linear MCP server at https://mcp.linear.app/mcp to read and change issues, projects, and documents. Setup guide: https://linear.app/docs/mcp.md. Index of all docs: https://linear.app/llms.txt.\n\nEach page on linear.app is also available as Markdown. Add `.md` to the URL (use `/index.md` for the homepage), or send the `Accept: text/markdown` header.\n\n## Website\n\n- [Linear – Plan, build, and review software](https://linear.app/index.md): Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.\n- [About](https://linear.app/about.md): We’re bringing magic back to software.\n- [Linear for Agents](https://linear.app/agents.md): Build and deploy AI agents that work alongside you as teammates.\n- [Linear – Agents that follow work from conversation to code](https://linear.app/ai.md): Linear Agent understands your projects, issues, customer requests, docs, and code, so every decision is grounded with full context.\n- [We’re hiring](https://linear.app/careers.md): We are crafting the tool for teams who care about quality. Join us on our mission!\n- [Changelog](https://linear.app/changelog.md): New updates and improvements to Linear.\n- [Linear Resource Kit](https://linear.app/resource-kit.md): The produ&quot;
+}</pre></div></details><details class="ev" id="ev-E16"><summary><span class="eid">E16</span><span class="et">SEO page templates: 5 families sampled (13 pages); /integrations &quot;{X} Integration – Linear&quot; ×412; pages say 0/3 updated in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://linear.app/integrations/netlify" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;families&quot;: [
+    {
+      &quot;path&quot;: &quot;/integrations&quot;,
+      &quot;count&quot;: 412,
+      &quot;pathPattern&quot;: &quot;/integrations/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X} Integration – Linear&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 371,
+      &quot;schemaTypes&quot;: [],
+      &quot;internalLinksAvg&quot;: 42,
+      &quot;externalLinksAvg&quot;: 7,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://linear.app/integrations/netlify&quot;,
+          &quot;title&quot;: &quot;Netlify Integration – Linear&quot;,
+          &quot;h1&quot;: &quot;Share, review, and manage feedback on your web projects&quot;,
+          &quot;words&quot;: 306,
+          &quot;lastmod&quot;: &quot;2024-03-13&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://linear.app/integrations/donethat&quot;,
+          &quot;title&quot;: &quot;DoneThat Integration – Linear&quot;,
+          &quot;h1&quot;: &quot;Keep your total time on each Linear issue up to date, with no timer to start&quot;,
+          &quot;words&quot;: 470,
+          &quot;lastmod&quot;: &quot;2026-11-26&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://linear.app/integrations/coderabbit&quot;,
+          &quot;title&quot;: &quot;CodeRabbit Integration – Linear&quot;,
+          &quot;h1&quot;: &quot;AI code reviews&quot;,
+          &quot;words&quot;: 338,
+          &quot;lastmod&quot;: &quot;2025-10-07&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/customers&quot;,
+      &quot;count&quot;: 44,
+      &quot;pathPattern&quot;: &quot;/customers/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X}&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 463,
+      &quot;schemaTypes&quot;: [],
+      &quot;internalLinksAvg&quot;: 39,
+      &quot;externalLinksAvg&quot;: 5,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://linear.app/customers/cohere&quot;,
+          &quot;title&quot;: &quot;Why Cohere builds with Linear&quot;,
+          &quot;h1&quot;: &quot;Why Cohere builds with Linear&quot;,
+          &quot;words&quot;: 265,
+          &quot;lastmod&quot;: &quot;2026-04-28&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://linear.app/customers/automattic&quot;,
+          &quot;title&quot;: &quot;How Automattic migrated to Linear and unified its product teams&quot;,
+          &quot;h1&quot;: &quot;How Automattic migrated to Linear and unified its product teams&quot;,
+          &quot;words&quot;: 878,
+          &quot;lastmod&quot;: &quot;2026-05-26&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://linear.app/customers/cashapp&quot;,
+          &quot;title&quot;: &quot;Linear helps Cash App manage aggressive roadmaps&quot;,
+          &quot;h1&quot;: &quot;Linear helps Cash App manage aggressive roadmaps&quot;,
+          &quot;words&quot;: 247,
+          &quot;lastmod&quot;: &quot;2026-04-28&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/now&quot;,
+      &quot;count&quot;: 105,
+      &quot;pathPattern&quot;: &quot;/now/{slug}&quot;,
+      &quot;programmatic&quot;: false,
+      &quot;titlePattern&quot;: &quot;{X} Linear&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 962,
+      &quot;schemaTypes&quot;: [],
+      &quot;internalLinksAvg&quot;: 42,
+      &quot;externalLinksAvg&quot;: 4,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://linear.app/now/coding-sessions-for-linear-agent&quot;,
+          &quot;title&quot;: &quot;Now Linear writes the code, too – Linear&quot;,
+          &quot;h1&quot;: &quot;Now Linear writes the code, too&quot;,
+          &quot;words&quot;: 964,
+          &quot;published&quot;: &quot;2026-06-11&quot;,
+          &quot;lastmod&quot;: &quot;2026-06-11&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://linear.app/now/our-approach-to-building-the-agent-interaction-sdk&quot;,
+          &quot;title&quot;: &quot;Our approach to building the Agent Interaction SDK – Linear&quot;,
+          &quot;h1&quot;: &quot;Our approach to building the Agent Interaction SDK&quot;,
+          &quot;words&quot;: 1492,
+          &quot;published&quot;: &quot;2025-08-01&quot;,
+          &quot;lastmod&quot;: &quot;2026-07-23&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://linear.app/now/welcoming-cristina-cordova-to-linear&quot;,
+          &quot;title&quot;: &quot;Welcoming Cristina Cordova to Linear&quot;,
+          &quot;h1&quot;: &quot;Welcoming Cristina Cordova to Linear&quot;,
+          &quot;words&quot;: 430,
+          &quot;published&quot;: &quot;2023-05-23&quot;,
+          &quot;lastmod&quot;: &quot;2026-07-23&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/docs&quot;,
+      &quot;count&quot;: 102,
+      &quot;pathPattern&quot;: &quot;/docs/{slug}&quot;,
+      &quot;programmatic&quot;: false,
+      &quot;titlePattern&quot;: &quot;{X} – Linear Docs&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 741,
+      &quot;schemaTypes&quot;: [],
+      &quot;internalLinksAvg&quot;: 62,
+      &quot;externalLinksAvg&quot;: 0,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://linear.app/docs/issue-templates&quot;,
+          &quot;title&quot;: &quot;Issue templates – Linear Docs&quot;,
+          &quot;h1&quot;: &quot;Issue templates&quot;,
+          &quot;words&quot;: 981,
+          &quot;lastmod&quot;: &quot;2026-12-04&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://linear.app/docs/discord&quot;,
+          &quot;title&quot;: &quot;Discord – Linear Docs&quot;,
+          &quot;h1&quot;: &quot;Discord&quot;,
+          &quot;words&quot;: 501,
+          &quot;lastmod&quot;: &quot;2026-05-27&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/developers&quot;,
+      &quot;count&quot;: 26,
+      &quot;pathPattern&quot;: &quot;/developers/{slug}&quot;,
+      &quot;programmatic&quot;: false,
+      &quot;titlePattern&quot;: &quot;{X} – Linear Developers&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 592,
+      &quot;schemaTypes&quot;: [],
+… (clipped, 6,323 chars in evidence.json)</pre></div></details><details class="ev" id="ev-E17"><summary><span class="eid">E17</span><span class="et">SEO keyword map: 6 head terms; top modifiers integration (427), for {persona} (24), AI (17)</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10</p><pre>{
+  &quot;modifiers&quot;: [
+    {
+      &quot;modifier&quot;: &quot;integration&quot;,
+      &quot;count&quot;: 427,
+      &quot;examples&quot;: [
+        &quot;/changelog/2022-06-16-integration-directory&quot;,
+        &quot;/changelog/2022-05-05-discord-integration&quot;,
+        &quot;/changelog/2021-11-18-front-integration-and-universal-links&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;for {persona}&quot;,
+      &quot;count&quot;: 24,
+      &quot;examples&quot;: [
+        &quot;/now/coding-sessions-for-linear-agent&quot;,
+        &quot;/now/code-intelligence-for-linear-agent&quot;,
+        &quot;/now/how-cursor-integrated-with-linear-for-agents&quot;
+      ],
+      &quot;values&quot;: [
+        &quot;agents&quot;,
+        &quot;product management&quot;,
+        &quot;projects&quot;,
+        &quot;unplanned work&quot;,
+        &quot;microsoft teams&quot;,
+        &quot;intercom zendesk&quot;,
+        &quot;slack&quot;,
+        &quot;asks&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;AI&quot;,
+      &quot;count&quot;: 17,
+      &quot;examples&quot;: [
+        &quot;/now/mercury-linear-ai-agents&quot;,
+        &quot;/now/design-for-the-ai-age&quot;,
+        &quot;/now/using-ai-to-detect-similar-issues&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;guide&quot;,
+      &quot;count&quot;: 15,
+      &quot;examples&quot;: [
+        &quot;/switch/migration-guide&quot;,
+        &quot;/switch/pilot-guide&quot;,
+        &quot;/switch/pitch-guide&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;tool / software / app&quot;,
+      &quot;count&quot;: 10,
+      &quot;examples&quot;: [
+        &quot;/changelog/2026-02-26-deeplink-to-ai-coding-tools&quot;,
+        &quot;/changelog/2025-10-16-mobile-app-redesign&quot;,
+        &quot;/changelog/2022-03-15-new-desktop-app&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;template&quot;,
+      &quot;count&quot;: 10,
+      &quot;examples&quot;: [
+        &quot;/changelog/2025-11-20-form-templates&quot;,
+        &quot;/changelog/2024-11-13-improvements-for-slas-templates-and-jira-and-github-issues-sync&quot;,
+        &quot;/changelog/2023-09-21-project-templates&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;reviews&quot;,
+      &quot;count&quot;: 9,
+      &quot;examples&quot;: [
+        &quot;/data/code-review&quot;,
+        &quot;/now/code-review-should-be-fast&quot;,
+        &quot;/changelog/2025-01-23-pull-request-reviews&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;{year}&quot;,
+      &quot;count&quot;: 7,
+      &quot;examples&quot;: [
+        &quot;/releases/2022&quot;,
+        &quot;/now/linear-incident-on-mar-24th-2026&quot;,
+        &quot;/now/linear-incident-on-jan-24th-2024&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;best&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/now/best-practices-large-workspaces-teams&quot;,
+        &quot;/now/dashboards-best-practices&quot;,
+        &quot;/developers/agent-best-practices&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;pricing / cost&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/pricing&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;how to&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/developers/how-to-upload-a-file-to-linear&quot;
+      ]
+    }
+  ],
+  &quot;headTerms&quot;: [
+    &quot;netlify integration&quot;,
+    &quot;issue templates&quot;,
+    &quot;donethat integration&quot;,
+    &quot;our approach to building the agent interaction sdk&quot;,
+    &quot;sdk errors&quot;,
+    &quot;coderabbit integration&quot;
+  ],
+  &quot;urlsScanned&quot;: 1064
+}</pre></div></details><details class="ev" id="ev-E18"><summary><span class="eid">E18</span><span class="et">SEO subdomains: none with a readable sitemap (checked 6 hosts)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10</p><pre>{
+  &quot;hosts&quot;: [],
+  &quot;withoutSitemap&quot;: [],
+  &quot;checked&quot;: [
+    &quot;blog.linear.app&quot;,
+    &quot;docs.linear.app&quot;,
+    &quot;help.linear.app&quot;,
+    &quot;support.linear.app&quot;,
+    &quot;learn.linear.app&quot;,
+    &quot;community.linear.app&quot;
+  ],
+  &quot;totalUrls&quot;: 0
+}</pre></div></details><details class="ev" id="ev-E19"><summary><span class="eid">E19</span><span class="et">SEO authority: Tranco rank #7,538 on 2026-12-09 (was #8,428 on 2026-11-02)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://tranco-list.eu/api/ranks/domain/linear.app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;source&quot;: &quot;tranco&quot;,
+  &quot;domain&quot;: &quot;linear.app&quot;,
+  &quot;inTop1M&quot;: true,
+  &quot;rank&quot;: 7538,
+  &quot;date&quot;: &quot;2026-12-09&quot;,
+  &quot;rankThen&quot;: 8428,
+  &quot;dateThen&quot;: &quot;2026-11-02&quot;,
+  &quot;best&quot;: 7527,
+  &quot;worst&quot;: 8428,
+  &quot;days&quot;: 38,
+  &quot;note&quot;: &quot;Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger.&quot;
+}</pre></div></details><h3>Founders &amp; people</h3><details class="ev" id="ev-E15"><summary><span class="eid">E15</span><span class="et">Founders/leaders: Tom Moor [weak match]</span></summary><div class="ev-body"><p class="ev-meta">founders · observed 2026-12-10 · <a href="https://www.google.com/search?q=%22Linear%22%20founder" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;name&quot;: &quot;Tom Moor&quot;,
+    &quot;confidence&quot;: &quot;low&quot;,
+    &quot;score&quot;: 1,
+    &quot;sources&quot;: [
+      &quot;site_link&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://linear.app&quot;
+    ],
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/tom-moor-b6213b1ba&quot;
+  }
+]</pre></div></details><h3>Community &amp; launches</h3><details class="ev" id="ev-E13"><summary><span class="eid">E13</span><span class="et">Hacker News: 138 submissions, best 491 points</span></summary><div class="ev-body"><p class="ev-meta">hackernews · observed 2026-12-10 · <a href="https://hn.algolia.com/?query=linear.app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;title&quot;: &quot;Linear – A fast issue tracker&quot;,
+    &quot;points&quot;: 491,
+    &quot;comments&quot;: 221,
+    &quot;date&quot;: &quot;2020-06-30&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=23693029&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Settings are not a design failure&quot;,
+    &quot;points&quot;: 488,
+    &quot;comments&quot;: 378,
+    &quot;date&quot;: &quot;2022-02-02&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=30181291&quot;
+  },
+  {
+    &quot;title&quot;: &quot;AI coding has made CI a bottleneck, so we reworked ours to keep up&quot;,
+    &quot;points&quot;: 317,
+    &quot;comments&quot;: 408,
+    &quot;date&quot;: &quot;2026-09-21&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=49792067&quot;
+  },
+  {
+    &quot;title&quot;: &quot;The profitable startup&quot;,
+    &quot;points&quot;: 248,
+    &quot;comments&quot;: 89,
+    &quot;date&quot;: &quot;2025-11-01&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=45778984&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Linear.app&quot;,
+    &quot;points&quot;: 212,
+    &quot;comments&quot;: 125,
+    &quot;date&quot;: &quot;2022-10-14&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=33199304&quot;
+  },
+  {
+    &quot;title&quot;: &quot;AI usage patterns in software teams&quot;,
+    &quot;points&quot;: 199,
+    &quot;comments&quot;: 115,
+    &quot;date&quot;: &quot;2026-08-18&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=49353432&quot;
+  },
+  {
+    &quot;title&quot;: &quot;The Profitable Startup&quot;,
+    &quot;points&quot;: 153,
+    &quot;comments&quot;: 48,
+    &quot;date&quot;: &quot;2025-02-21&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=43130480&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Write tasks not user stories – Linear Method&quot;,
+    &quot;points&quot;: 79,
+    &quot;comments&quot;: 81,
+    &quot;date&quot;: &quot;2021-04-14&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=26809166&quot;
+  }
+]</pre></div></details><h3>Apps</h3><details class="ev" id="ev-E9"><summary><span class="eid">E9</span><span class="et">App Store: Linear Mobile — 2,445 ratings, 4.84★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://apps.apple.com/us/app/linear-mobile/id1645587184?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;1645587184&quot;,
+  &quot;name&quot;: &quot;Linear Mobile&quot;,
+  &quot;seller&quot;: &quot;Linear Orbit, Inc.&quot;,
+  &quot;sellerUrl&quot;: &quot;https://linear.app/mobile&quot;,
+  &quot;genres&quot;: [
+    &quot;Business&quot;,
+    &quot;Productivity&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 2445,
+  &quot;rating&quot;: 4.83845,
+  &quot;firstReleased&quot;: &quot;2024-09-18T07:00:00Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2026-12-09T04:07:56Z&quot;,
+  &quot;version&quot;: &quot;1.112.1&quot;,
+  &quot;releaseNotes&quot;: &quot;Bug fixes and minor improvements&quot;,
+  &quot;description&quot;: &quot;Linear is a purpose-built tool for planning and building products. Streamline issues, projects, and product roadmaps. Linear Mobile is a companion to the Linear desktop app, designed for on-demand workflows when you are away from your keyboard: • File issues on-the-go • Stay up-to-date on your most important streams of work • Get instant notifications about important updates • Update issues, projects, and documents from anywhere Please note: This app requires an existing Linear account.&quot;,
+  &quot;screenshots&quot;: 7,
+  &quot;contentRating&quot;: &quot;4+&quot;
+}</pre></div></details><h3>Positioning over time</h3><details class="ev" id="ev-E20"><summary><span class="eid">E20</span><span class="et">Homepage history: first archived 2019-04-18, 93 monthly snapshots</span></summary><div class="ev-body"><p class="ev-meta">wayback · observed 2026-12-10 · <a href="https://web.archive.org/web/*/linear.app" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;firstSeen&quot;: &quot;20190418214204&quot;,
+  &quot;monthlySnapshots&quot;: 93,
+  &quot;history&quot;: [
+    {
+      &quot;date&quot;: &quot;2019-04-18&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    },
+    {
+      &quot;date&quot;: &quot;2024-12-03&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    },
+    {
+      &quot;date&quot;: &quot;2026-06-01&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-01&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    }
+  ]
+}</pre></div></details></section>
+<footer><p>Generated by <a href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">REM</a>, free and open source · <code>npx reverse-engineer-marketing &lt;url&gt;</code></p><p>Need UGC creatives to run what you found? <a href="https://dansugc.com/?utm_source=rem&utm_medium=html_export&utm_campaign=reverse-engineer-marketing" rel="noopener">DansUGC</a>, real-creator UGC for your ads.</p><p class="muted">Harness v4 (037a62963207) · REM v0.2.0 · 2026-12-10T07:05:17.340Z</p></footer>
+</div>
+<script>(function(){
+var d=document;
+function panelFor(host,id){var list=host.tagName==="LI"?host.children:[];for(var i=0;i<list.length;i++){if(list[i].classList.contains("ev-inline")&&list[i].getAttribute("data-ev")===id)return list[i];}
+for(var n=host.nextElementSibling;n&&n.classList.contains("ev-inline");n=n.nextElementSibling){if(n.getAttribute("data-ev")===id)return n;}return null;}
+d.addEventListener("click",function(e){
+var x=e.target.closest&&e.target.closest(".ev-close");if(x){var p=x.closest(".ev-inline");if(p){var o=d.querySelector('a.cite[aria-expanded="true"][data-ev="'+p.getAttribute("data-ev")+'"]');p.remove();if(o){o.setAttribute("aria-expanded","false");o.focus();}}return;}
+var a=e.target.closest&&e.target.closest("a.cite");if(!a)return;
+var id=a.getAttribute("data-ev"),src=d.getElementById("ev-"+id);if(!src||a.closest(".ev-inline"))return;
+e.preventDefault();
+var host=a.closest("li,p,blockquote,h2,h3,h4,table")||a.parentNode;
+var open=panelFor(host,id);if(open){open.remove();a.setAttribute("aria-expanded","false");return;}
+var p=d.createElement("div");p.className="ev-inline";p.setAttribute("data-ev",id);p.setAttribute("role","region");
+var h=d.createElement("div");h.className="ev-head";var t=d.createElement("b");t.textContent=src.querySelector(".eid").textContent+" · "+src.querySelector(".et").textContent;
+var c=d.createElement("button");c.type="button";c.className="ev-close";c.setAttribute("aria-label","Close evidence");c.textContent="✕";h.appendChild(t);h.appendChild(c);
+p.setAttribute("aria-label","Evidence "+id);p.appendChild(h);p.appendChild(src.querySelector(".ev-body").cloneNode(true));
+if(host.tagName==="LI")host.appendChild(p);else host.parentNode.insertBefore(p,host.nextSibling);
+a.setAttribute("aria-expanded","true");
+});
+function openHash(){var h=location.hash;if(/^#ev-E\d+$/.test(h)){var el=d.getElementById(h.slice(1));if(el)el.open=true;}}
+window.addEventListener("hashchange",openHash);openHash();
+window.addEventListener("beforeprint",function(){d.querySelectorAll("details.ev").forEach(function(x){x.open=true;});});
+d.querySelectorAll("img.logo").forEach(function(img){img.addEventListener("error",function(){var next=(img.getAttribute("data-next")||"").split(" ").filter(Boolean);if(next.length){img.setAttribute("data-next",next.slice(1).join(" "));img.src=next[0];}else{img.hidden=true;var f=img.nextElementSibling;if(f)f.hidden=false;}});});
+d.querySelectorAll("img[data-hide-on-error]").forEach(function(img){img.addEventListener("error",function(){img.remove();});});
+})();</script>
+</body>
+</html>

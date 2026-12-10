@@ -1,0 +1,1539 @@
+{
+  "tool": {
+    "name": "reverse-engineer-marketing",
+    "version": "0.2.0"
+  },
+  "harness": {
+    "version": "4",
+    "sha": "037a62963207"
+  },
+  "target": {
+    "input": "linear.app",
+    "kind": "website",
+    "url": "https://linear.app",
+    "domain": "linear.app",
+    "brand": "Linear"
+  },
+  "generatedAt": "2026-12-10T07:05:17.340Z",
+  "brand": "Linear",
+  "discovered": {
+    "socials": {
+      "x": "linear",
+      "github": "linear",
+      "youtube": "@linear"
+    },
+    "people": [
+      "https://www.linkedin.com/in/karrisaarinen",
+      "https://www.linkedin.com/in/jorilallo",
+      "https://www.linkedin.com/in/tuomasartman",
+      "https://www.linkedin.com/in/cristinajcordova",
+      "https://www.linkedin.com/in/tom-moor-b6213b1ba",
+      "https://www.linkedin.com/in/casey-bertenthal",
+      "https://www.linkedin.com/in/finnigja",
+      "https://www.linkedin.com/in/conormuirhead"
+    ],
+    "appStoreIds": [],
+    "playIds": [],
+    "logos": [
+      {
+        "url": "https://linear.app/favicon.ico?v=2",
+        "source": "icon",
+        "size": 32
+      },
+      {
+        "url": "https://linear.app/static/favicon.svg?v=2",
+        "source": "icon",
+        "size": 512
+      },
+      {
+        "url": "https://linear.app/static/apple-touch-icon.png?v=2",
+        "source": "apple-touch-icon",
+        "size": 180
+      },
+      {
+        "url": "https://linear.app/api/og/main?title=Linear&v=4",
+        "source": "og-image"
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/b8/3d/05b83dee-b725-7334-249f-3e81ed88ddf5/Linear-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      }
+    ],
+    "founderHints": [
+      {
+        "name": "Karrisaarinen",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/karrisaarinen",
+        "url": "https://linear.app"
+      },
+      {
+        "name": "Jorilallo",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/jorilallo",
+        "url": "https://linear.app"
+      },
+      {
+        "name": "Tuomasartman",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/tuomasartman",
+        "url": "https://linear.app"
+      },
+      {
+        "name": "Cristinajcordova",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/cristinajcordova",
+        "url": "https://linear.app"
+      },
+      {
+        "name": "Tom Moor",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/tom-moor-b6213b1ba",
+        "url": "https://linear.app"
+      },
+      {
+        "name": "Casey",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/casey-bertenthal",
+        "url": "https://linear.app"
+      },
+      {
+        "name": "Finnigja",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/finnigja",
+        "url": "https://linear.app"
+      },
+      {
+        "name": "Conormuirhead",
+        "source": "site_link",
+        "linkedin": "https://www.linkedin.com/in/conormuirhead",
+        "url": "https://linear.app"
+      }
+    ],
+    "brandName": "Linear"
+  },
+  "scorecard": [
+    {
+      "channel": "paid_meta",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_google",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_reddit",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_apple",
+      "status": "none",
+      "strength": 0,
+      "signal": "No App Store ads in Apple's EU Ad Repository (other regions unknown)",
+      "evidence": [
+        "E12"
+      ]
+    },
+    {
+      "channel": "organic_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_instagram",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_youtube",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_x",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "seo",
+      "status": "active",
+      "strength": 3,
+      "signal": "1,064 indexed URLs, 3 programmatic families (lead /integrations: \"{X} Integration – Linear\"); 3 content updates/90d; rankings not checked",
+      "evidence": [
+        "E10",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "channel": "geo",
+      "status": "active",
+      "strength": 1,
+      "signal": "llms.txt published",
+      "evidence": [
+        "E11"
+      ]
+    },
+    {
+      "channel": "founder_led",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Founders: Tom Moor (audience not checked)",
+      "evidence": [
+        "E15"
+      ]
+    },
+    {
+      "channel": "reddit_marketing",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "community",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "evidence": []
+    },
+    {
+      "channel": "launches",
+      "status": "active",
+      "strength": 3,
+      "signal": "Hacker News: 138 submissions, best 491 points",
+      "evidence": [
+        "E13"
+      ]
+    },
+    {
+      "channel": "app_store",
+      "status": "active",
+      "strength": 2,
+      "signal": "App Store: Linear Mobile — 2,445 ratings, 4.84★",
+      "evidence": [
+        "E9"
+      ]
+    },
+    {
+      "channel": "lifecycle",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No email tool visible client-side (most run server-side)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "affiliate",
+      "status": "none",
+      "strength": 0,
+      "signal": "No affiliate program found",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "sales_led",
+      "status": "active",
+      "strength": 1,
+      "signal": "demo page",
+      "evidence": [
+        "E7",
+        "E8",
+        "E4"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "observedAt": "2026-12-10T07:04:45.055Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Homepage positioning: \"Where your team plans, builds, and reviews software\"",
+      "url": "https://linear.app",
+      "data": {
+        "title": "Linear – Plan, build, and review software",
+        "metaDescription": "Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.",
+        "h1": [
+          "Where your team plans, builds, and reviews software"
+        ],
+        "h2": [
+          "Build on a shared foundation. Structured context for your software factory.",
+          "The best place to build with AI. Start, steer, and review agent work.",
+          "Review more than just code. Understand what’s changed and why.",
+          "Self-driving product operations. Automate recurring workstreams.",
+          "A platform you can build on",
+          "Built for the future. Available today."
+        ],
+        "ctas": [
+          "Product",
+          "Resources",
+          "Sign up",
+          "Get started",
+          "Request a demo",
+          "Favorites",
+          "Trip summary",
+          "Overview",
+          "Activity",
+          "Signals",
+          "Issues",
+          "Autopilot On",
+          "Agent",
+          "In Progress",
+          "High"
+        ],
+        "lang": "en",
+        "wordCount": 2945,
+        "socialProof": [
+          "50,000 companiesBuild on a shared foundation"
+        ],
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "id": "E2",
+      "observedAt": "2026-12-10T07:04:45.055Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Linked channels: x, github, youtube",
+      "url": "https://linear.app",
+      "data": {
+        "socials": {
+          "x": "linear",
+          "github": "linear",
+          "youtube": "@linear"
+        },
+        "people": [],
+        "appStoreIds": [],
+        "playIds": []
+      }
+    },
+    {
+      "id": "E3",
+      "observedAt": "2026-12-10T07:04:45.083Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "No ad pixels detected on homepage (or loaded server-side)",
+      "url": "https://linear.app",
+      "data": {
+        "pixels": [],
+        "gtmContainersScanned": []
+      }
+    },
+    {
+      "id": "E4",
+      "observedAt": "2026-12-10T07:04:45.084Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Marketing stack: Next.js",
+      "url": "https://linear.app",
+      "data": {
+        "byCategory": {
+          "site_builder": [
+            "Next.js"
+          ]
+        },
+        "tags": [
+          {
+            "id": "nextjs",
+            "name": "Next.js",
+            "category": "site_builder",
+            "ids": [],
+            "foundIn": [
+              "page"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "observedAt": "2026-12-10T07:04:45.084Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Key pages found: changelog, customers, pricing, demo, integrations, blog, about, careers",
+      "url": "https://linear.app",
+      "data": {
+        "changelog": "https://linear.app/releases/2026",
+        "customers": "https://linear.app/customers",
+        "pricing": "https://linear.app/pricing",
+        "demo": "https://linear.app/contact/demo",
+        "integrations": "https://linear.app/integrations",
+        "blog": "https://linear.app/insights",
+        "about": "https://linear.app/about",
+        "careers": "https://linear.app/careers"
+      }
+    },
+    {
+      "id": "E6",
+      "observedAt": "2026-12-10T07:04:45.668Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "About/team page",
+      "url": "https://linear.app/about",
+      "data": {
+        "h1": [
+          "Building tools for the next era of product development"
+        ],
+        "h2": [
+          "A new species of product tool",
+          "Meet the team behind Linear",
+          "Backed by the best",
+          "Built for the future. Available today."
+        ],
+        "excerpt": "Skip to content →ProductResourcesCustomersPricingNowContactDocsOpen appLog inSign upBuilding tools for the next era of product developmentAI is fundamentally changing how products get built. We are shaping what comes next.Elapsed00:00Remaining time unknown−--:--0.25×0.5×0.75×1×1.25×1.5×1.75×2×A new species of product toolSoftware development is at an inflection point. Artificial intelligence is fundamentally reshaping how products are built.AI increases what teams can create, but it also raises the bar for clarity and coordination. At Linear, we are building the tools for this new era of product development. A purpose-built system where teams and agents operate together in a shared, structured environment.Founded in 2019, Linear has become the tool of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products.Our team is distributed across North America and Europe, and we’re continuing to grow internationally. What unites us is relentless focus, fast execution, and a deep care for software craftsmanship.Meet the team behind LinearWe are designers and engineers. Problem solvers and storytellers. We are a diverse team of indi…",
+        "linkedinPeople": [
+          "https://www.linkedin.com/in/karrisaarinen",
+          "https://www.linkedin.com/in/jorilallo",
+          "https://www.linkedin.com/in/tuomasartman",
+          "https://www.linkedin.com/in/cristinajcordova",
+          "https://www.linkedin.com/in/tom-moor-b6213b1ba",
+          "https://www.linkedin.com/in/casey-bertenthal",
+          "https://www.linkedin.com/in/finnigja",
+          "https://www.linkedin.com/in/conormuirhead"
+        ]
+      }
+    },
+    {
+      "id": "E7",
+      "observedAt": "2026-12-10T07:04:45.676Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Demo / contact-sales page exists",
+      "url": "https://linear.app/contact/demo",
+      "data": {
+        "h1": [
+          "See Linear in action"
+        ],
+        "ctas": [
+          "Product",
+          "Resources",
+          "Sign up",
+          "Download",
+          "Startups"
+        ]
+      }
+    },
+    {
+      "id": "E8",
+      "observedAt": "2026-12-10T07:04:45.678Z",
+      "source": "website",
+      "kind": "derivation",
+      "title": "Monetization: prices $0, $10 · per seat",
+      "url": "https://linear.app/pricing",
+      "data": {
+        "prices": [
+          "$0",
+          "$10"
+        ],
+        "freePlan": false,
+        "freeTrial": false,
+        "moneyBack": false,
+        "contactSales": false,
+        "perSeat": true,
+        "annualDiscount": false,
+        "lifetimeDeal": false,
+        "usageBased": false,
+        "pricingPageFound": true
+      }
+    },
+    {
+      "id": "E9",
+      "observedAt": "2026-12-10T07:04:45.939Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "App Store: Linear Mobile — 2,445 ratings, 4.84★",
+      "url": "https://apps.apple.com/us/app/linear-mobile/id1645587184?uo=4",
+      "data": {
+        "appId": "1645587184",
+        "name": "Linear Mobile",
+        "seller": "Linear Orbit, Inc.",
+        "sellerUrl": "https://linear.app/mobile",
+        "genres": [
+          "Business",
+          "Productivity"
+        ],
+        "price": "Free",
+        "ratingCount": 2445,
+        "rating": 4.83845,
+        "firstReleased": "2024-09-18T07:00:00Z",
+        "lastUpdated": "2026-12-09T04:07:56Z",
+        "version": "1.112.1",
+        "releaseNotes": "Bug fixes and minor improvements",
+        "description": "Linear is a purpose-built tool for planning and building products. Streamline issues, projects, and product roadmaps. Linear Mobile is a companion to the Linear desktop app, designed for on-demand workflows when you are away from your keyboard: • File issues on-the-go • Stay up-to-date on your most important streams of work • Get instant notifications about important updates • Update issues, projects, and documents from anywhere Please note: This app requires an existing Linear account.",
+        "screenshots": 7,
+        "contentRating": "4+"
+      }
+    },
+    {
+      "id": "E10",
+      "observedAt": "2026-12-10T07:04:46.424Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "Sitemap: 1,064 URLs, 3 programmatic page families, 3 content updates in 90d",
+      "url": "https://linear.app/sitemap.xml",
+      "data": {
+        "totalUrls": 1064,
+        "sections": [
+          {
+            "path": "/integrations",
+            "count": 412,
+            "examples": [
+              "/integrations/fencer",
+              "/integrations/span",
+              "/integrations/supernormal",
+              "/integrations/secureslate"
+            ],
+            "programmatic": true,
+            "freshLast90d": 129
+          },
+          {
+            "path": "/changelog",
+            "count": 256,
+            "examples": [
+              "/changelog/2026-12-03-linear-documents",
+              "/changelog/2026-11-12-bring-your-own-key",
+              "/changelog/2026-11-04-mobile-diffs",
+              "/changelog/2026-10-22-slack-and-github-loops"
+            ],
+            "programmatic": true,
+            "freshLast90d": 8
+          },
+          {
+            "path": "/now",
+            "count": 105,
+            "examples": [
+              "/now/documents",
+              "/now/best-practices-large-workspaces-teams",
+              "/now/mobile-diffs",
+              "/now/five-principles-working-with-loops"
+            ],
+            "programmatic": false,
+            "freshLast90d": 12
+          },
+          {
+            "path": "/docs",
+            "count": 102,
+            "examples": [
+              "/docs/start-guide",
+              "/docs/conceptual-model",
+              "/docs/get-the-app",
+              "/docs/triage"
+            ],
+            "programmatic": false,
+            "freshLast90d": 68
+          },
+          {
+            "path": "/customers",
+            "count": 44,
+            "examples": [
+              "/customers/commure",
+              "/customers/craft",
+              "/customers/dandelion-chocolate",
+              "/customers/graphcms"
+            ],
+            "programmatic": true,
+            "freshLast90d": 4
+          },
+          {
+            "path": "/(root pages)",
+            "count": 39,
+            "examples": [
+              "/about",
+              "/agents",
+              "/ai",
+              "/careers"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/careers",
+            "count": 31,
+            "examples": [
+              "/careers/d3bc1ced-3ce4-4086-a050-555055dbb1ff",
+              "/careers/cd5ae036-0223-427a-b038-ba16ef9dcb32",
+              "/careers/069c4628-88d7-4e4d-b393-c996fc7f3076",
+              "/careers/12f8f208-0b9c-4569-bb3d-41c8a197029e"
+            ],
+            "programmatic": false,
+            "freshLast90d": 14
+          },
+          {
+            "path": "/developers",
+            "count": 26,
+            "examples": [
+              "/developers/graphql",
+              "/developers/pagination",
+              "/developers/filtering",
+              "/developers/rate-limiting"
+            ],
+            "programmatic": false,
+            "freshLast90d": 8
+          },
+          {
+            "path": "/method",
+            "count": 11,
+            "examples": [
+              "/method/introduction",
+              "/method/product-direction",
+              "/method/set-useful-goals",
+              "/method/prioritize-enablers-and-blockers"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/enablement",
+            "count": 10,
+            "examples": [
+              "/enablement/guide",
+              "/enablement/guides",
+              "/enablement/guide/reviews",
+              "/enablement/guide/building-dashboards"
+            ],
+            "programmatic": false,
+            "freshLast90d": 5
+          },
+          {
+            "path": "/quality",
+            "count": 10,
+            "examples": [
+              "/quality/00",
+              "/quality/01",
+              "/quality/02",
+              "/quality/03"
+            ],
+            "programmatic": false,
+            "freshLast90d": 10
+          },
+          {
+            "path": "/learn",
+            "count": 6,
+            "examples": [
+              "/learn/intro-to-linear",
+              "/learn/daily-workflows",
+              "/learn/project-planning",
+              "/learn/managing-unplanned-work"
+            ],
+            "programmatic": false,
+            "freshLast90d": 3
+          },
+          {
+            "path": "/releases",
+            "count": 4,
+            "examples": [
+              "/releases/2020-12",
+              "/releases/2021-06",
+              "/releases/2022",
+              "/releases/figma"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/switch",
+            "count": 3,
+            "examples": [
+              "/switch/migration-guide",
+              "/switch/pilot-guide",
+              "/switch/pitch-guide"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/contact",
+            "count": 2,
+            "examples": [
+              "/contact/sales",
+              "/contact/support"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          }
+        ],
+        "locales": [],
+        "patterns": {
+          "comparison": 0,
+          "alternatives": 0,
+          "integrations": 412,
+          "templates": 0,
+          "tools": 0,
+          "glossary": 1,
+          "useCases": 0,
+          "locations": 0,
+          "howTo": 1,
+          "listicles": 3
+        },
+        "blogPostsLast30d": 2,
+        "blogPostsLast90d": 3,
+        "sitemapsRead": [
+          "https://linear.app/sitemap.xml"
+        ]
+      }
+    },
+    {
+      "id": "E11",
+      "observedAt": "2026-12-10T07:04:46.424Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "AI-search stance: has llms.txt; no AI bots blocked",
+      "url": "https://linear.app/robots.txt",
+      "data": {
+        "robots": {
+          "sitemaps": [
+            "https://linear.app/sitemap.xml"
+          ],
+          "aiBots": {
+            "GPTBot": "unspecified",
+            "OAI-SearchBot": "unspecified",
+            "ChatGPT-User": "unspecified",
+            "ClaudeBot": "unspecified",
+            "Claude-SearchBot": "unspecified",
+            "PerplexityBot": "unspecified",
+            "Google-Extended": "unspecified",
+            "CCBot": "unspecified",
+            "Applebot-Extended": "unspecified",
+            "Bytespider": "unspecified"
+          },
+          "disallowCount": 2
+        },
+        "llmsTxt": "# Linear\n\n> Linear is a purpose-built tool for planning and building products. Meet the system for modern software development. Streamline issues, projects, and product roadmaps.\n\n> For agents: connect to the Linear MCP server at https://mcp.linear.app/mcp to read and change issues, projects, and documents. Setup guide: https://linear.app/docs/mcp.md. Index of all docs: https://linear.app/llms.txt.\n\nEach page on linear.app is also available as Markdown. Add `.md` to the URL (use `/index.md` for the homepage), or send the `Accept: text/markdown` header.\n\n## Website\n\n- [Linear – Plan, build, and review software](https://linear.app/index.md): Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.\n- [About](https://linear.app/about.md): We’re bringing magic back to software.\n- [Linear for Agents](https://linear.app/agents.md): Build and deploy AI agents that work alongside you as teammates.\n- [Linear – Agents that follow work from conversation to code](https://linear.app/ai.md): Linear Agent understands your projects, issues, customer requests, docs, and code, so every decision is grounded with full context.\n- [We’re hiring](https://linear.app/careers.md): We are crafting the tool for teams who care about quality. Join us on our mission!\n- [Changelog](https://linear.app/changelog.md): New updates and improvements to Linear.\n- [Linear Resource Kit](https://linear.app/resource-kit.md): The produ"
+      }
+    },
+    {
+      "id": "E12",
+      "observedAt": "2026-12-10T07:04:46.592Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: no ads for app 1645587184 in Apple's EU Ad Repository (last year)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "appId": "1645587184",
+        "note": "The repository covers EU countries only; ads elsewhere are not visible."
+      }
+    },
+    {
+      "id": "E13",
+      "observedAt": "2026-12-10T07:04:46.644Z",
+      "source": "hackernews",
+      "kind": "observation",
+      "title": "Hacker News: 138 submissions, best 491 points",
+      "url": "https://hn.algolia.com/?query=linear.app",
+      "data": [
+        {
+          "title": "Linear – A fast issue tracker",
+          "points": 491,
+          "comments": 221,
+          "date": "2020-06-30",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=23693029"
+        },
+        {
+          "title": "Settings are not a design failure",
+          "points": 488,
+          "comments": 378,
+          "date": "2022-02-02",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=30181291"
+        },
+        {
+          "title": "AI coding has made CI a bottleneck, so we reworked ours to keep up",
+          "points": 317,
+          "comments": 408,
+          "date": "2026-09-21",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=49792067"
+        },
+        {
+          "title": "The profitable startup",
+          "points": 248,
+          "comments": 89,
+          "date": "2025-11-01",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=45778984"
+        },
+        {
+          "title": "Linear.app",
+          "points": 212,
+          "comments": 125,
+          "date": "2022-10-14",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=33199304"
+        },
+        {
+          "title": "AI usage patterns in software teams",
+          "points": 199,
+          "comments": 115,
+          "date": "2026-08-18",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=49353432"
+        },
+        {
+          "title": "The Profitable Startup",
+          "points": 153,
+          "comments": 48,
+          "date": "2025-02-21",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=43130480"
+        },
+        {
+          "title": "Write tasks not user stories – Linear Method",
+          "points": 79,
+          "comments": 81,
+          "date": "2021-04-14",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=26809166"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "observedAt": "2026-12-10T07:04:46.800Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: 2 other apps advertise under names like \"Linear\" (copycats or brand bidders)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "apps": [
+          {
+            "appId": 6759180671,
+            "name": "Linear Algebra World",
+            "appStore": "https://apps.apple.com/app/id6759180671"
+          },
+          {
+            "appId": 1219074514,
+            "name": "Linearity Curve: Graphic Art",
+            "appStore": "https://apps.apple.com/app/id1219074514"
+          }
+        ],
+        "note": "Same-name apps running App Store ads. Whether they bid on the brand keyword is not public."
+      }
+    },
+    {
+      "id": "E15",
+      "observedAt": "2026-12-10T07:04:46.961Z",
+      "source": "founders",
+      "kind": "observation",
+      "title": "Founders/leaders: Tom Moor [weak match]",
+      "url": "https://www.google.com/search?q=%22Linear%22%20founder",
+      "data": [
+        {
+          "name": "Tom Moor",
+          "confidence": "low",
+          "score": 1,
+          "sources": [
+            "site_link"
+          ],
+          "evidenceUrls": [
+            "https://linear.app"
+          ],
+          "linkedin": "https://www.linkedin.com/in/tom-moor-b6213b1ba"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "observedAt": "2026-12-10T07:05:00.438Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO page templates: 5 families sampled (13 pages); /integrations \"{X} Integration – Linear\" ×412; pages say 0/3 updated in 90d",
+      "url": "https://linear.app/integrations/netlify",
+      "data": {
+        "families": [
+          {
+            "path": "/integrations",
+            "count": 412,
+            "pathPattern": "/integrations/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X} Integration – Linear",
+            "h1Pattern": "{X}",
+            "avgWords": 371,
+            "schemaTypes": [],
+            "internalLinksAvg": 42,
+            "externalLinksAvg": 7,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://linear.app/integrations/netlify",
+                "title": "Netlify Integration – Linear",
+                "h1": "Share, review, and manage feedback on your web projects",
+                "words": 306,
+                "lastmod": "2024-03-13"
+              },
+              {
+                "url": "https://linear.app/integrations/donethat",
+                "title": "DoneThat Integration – Linear",
+                "h1": "Keep your total time on each Linear issue up to date, with no timer to start",
+                "words": 470,
+                "lastmod": "2026-11-26"
+              },
+              {
+                "url": "https://linear.app/integrations/coderabbit",
+                "title": "CodeRabbit Integration – Linear",
+                "h1": "AI code reviews",
+                "words": 338,
+                "lastmod": "2025-10-07"
+              }
+            ]
+          },
+          {
+            "path": "/customers",
+            "count": 44,
+            "pathPattern": "/customers/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X}",
+            "h1Pattern": "{X}",
+            "avgWords": 463,
+            "schemaTypes": [],
+            "internalLinksAvg": 39,
+            "externalLinksAvg": 5,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://linear.app/customers/cohere",
+                "title": "Why Cohere builds with Linear",
+                "h1": "Why Cohere builds with Linear",
+                "words": 265,
+                "lastmod": "2026-04-28"
+              },
+              {
+                "url": "https://linear.app/customers/automattic",
+                "title": "How Automattic migrated to Linear and unified its product teams",
+                "h1": "How Automattic migrated to Linear and unified its product teams",
+                "words": 878,
+                "lastmod": "2026-05-26"
+              },
+              {
+                "url": "https://linear.app/customers/cashapp",
+                "title": "Linear helps Cash App manage aggressive roadmaps",
+                "h1": "Linear helps Cash App manage aggressive roadmaps",
+                "words": 247,
+                "lastmod": "2026-04-28"
+              }
+            ]
+          },
+          {
+            "path": "/now",
+            "count": 105,
+            "pathPattern": "/now/{slug}",
+            "programmatic": false,
+            "titlePattern": "{X} Linear",
+            "h1Pattern": "{X}",
+            "avgWords": 962,
+            "schemaTypes": [],
+            "internalLinksAvg": 42,
+            "externalLinksAvg": 4,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://linear.app/now/coding-sessions-for-linear-agent",
+                "title": "Now Linear writes the code, too – Linear",
+                "h1": "Now Linear writes the code, too",
+                "words": 964,
+                "published": "2026-06-11",
+                "lastmod": "2026-06-11"
+              },
+              {
+                "url": "https://linear.app/now/our-approach-to-building-the-agent-interaction-sdk",
+                "title": "Our approach to building the Agent Interaction SDK – Linear",
+                "h1": "Our approach to building the Agent Interaction SDK",
+                "words": 1492,
+                "published": "2025-08-01",
+                "lastmod": "2026-07-23"
+              },
+              {
+                "url": "https://linear.app/now/welcoming-cristina-cordova-to-linear",
+                "title": "Welcoming Cristina Cordova to Linear",
+                "h1": "Welcoming Cristina Cordova to Linear",
+                "words": 430,
+                "published": "2023-05-23",
+                "lastmod": "2026-07-23"
+              }
+            ]
+          },
+          {
+            "path": "/docs",
+            "count": 102,
+            "pathPattern": "/docs/{slug}",
+            "programmatic": false,
+            "titlePattern": "{X} – Linear Docs",
+            "h1Pattern": "{X}",
+            "avgWords": 741,
+            "schemaTypes": [],
+            "internalLinksAvg": 62,
+            "externalLinksAvg": 0,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://linear.app/docs/issue-templates",
+                "title": "Issue templates – Linear Docs",
+                "h1": "Issue templates",
+                "words": 981,
+                "lastmod": "2026-12-04"
+              },
+              {
+                "url": "https://linear.app/docs/discord",
+                "title": "Discord – Linear Docs",
+                "h1": "Discord",
+                "words": 501,
+                "lastmod": "2026-05-27"
+              }
+            ]
+          },
+          {
+            "path": "/developers",
+            "count": 26,
+            "pathPattern": "/developers/{slug}",
+            "programmatic": false,
+            "titlePattern": "{X} – Linear Developers",
+            "h1Pattern": "{X}",
+            "avgWords": 592,
+            "schemaTypes": [],
+            "internalLinksAvg": 32,
+            "externalLinksAvg": 2,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://linear.app/developers/attachments",
+                "title": "Attachments – Linear Developers",
+                "h1": "Attachments",
+                "words": 676,
+                "lastmod": "2025-04-30"
+              },
+              {
+                "url": "https://linear.app/developers/sdk-errors",
+                "title": "Errors – Linear Developers",
+                "h1": "Errors",
+                "words": 508,
+                "lastmod": "2025-04-30"
+              }
+            ]
+          }
+        ],
+        "freshness": {
+          "sitemapLast90d": 261,
+          "sitemapWithLastmod": 1011,
+          "sameDayShare": 0.06,
+          "sameDay": "2021-10-25",
+          "pagesWithDates": 3,
+          "pagesUpdatedLast90d": 0,
+          "lastmodLaterThanPage": 0,
+          "lastmodReset": false
+        },
+        "programmaticFamilies": 3,
+        "pagesWithDates": 3,
+        "pagesUpdatedLast90d": 0,
+        "homepage": {
+          "url": "https://linear.app",
+          "title": "Linear – Plan, build, and review software",
+          "h1": "Where your team plans, builds, and reviews software",
+          "words": 526,
+          "schemaTypes": [],
+          "canonicalSelf": true,
+          "noindex": false,
+          "hreflang": 0,
+          "internalLinks": 47
+        },
+        "pagesFetched": 13,
+        "pagesFailed": 0
+      }
+    },
+    {
+      "id": "E17",
+      "observedAt": "2026-12-10T07:05:00.447Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO keyword map: 6 head terms; top modifiers integration (427), for {persona} (24), AI (17)",
+      "data": {
+        "modifiers": [
+          {
+            "modifier": "integration",
+            "count": 427,
+            "examples": [
+              "/changelog/2022-06-16-integration-directory",
+              "/changelog/2022-05-05-discord-integration",
+              "/changelog/2021-11-18-front-integration-and-universal-links"
+            ]
+          },
+          {
+            "modifier": "for {persona}",
+            "count": 24,
+            "examples": [
+              "/now/coding-sessions-for-linear-agent",
+              "/now/code-intelligence-for-linear-agent",
+              "/now/how-cursor-integrated-with-linear-for-agents"
+            ],
+            "values": [
+              "agents",
+              "product management",
+              "projects",
+              "unplanned work",
+              "microsoft teams",
+              "intercom zendesk",
+              "slack",
+              "asks"
+            ]
+          },
+          {
+            "modifier": "AI",
+            "count": 17,
+            "examples": [
+              "/now/mercury-linear-ai-agents",
+              "/now/design-for-the-ai-age",
+              "/now/using-ai-to-detect-similar-issues"
+            ]
+          },
+          {
+            "modifier": "guide",
+            "count": 15,
+            "examples": [
+              "/switch/migration-guide",
+              "/switch/pilot-guide",
+              "/switch/pitch-guide"
+            ]
+          },
+          {
+            "modifier": "tool / software / app",
+            "count": 10,
+            "examples": [
+              "/changelog/2026-02-26-deeplink-to-ai-coding-tools",
+              "/changelog/2025-10-16-mobile-app-redesign",
+              "/changelog/2022-03-15-new-desktop-app"
+            ]
+          },
+          {
+            "modifier": "template",
+            "count": 10,
+            "examples": [
+              "/changelog/2025-11-20-form-templates",
+              "/changelog/2024-11-13-improvements-for-slas-templates-and-jira-and-github-issues-sync",
+              "/changelog/2023-09-21-project-templates"
+            ]
+          },
+          {
+            "modifier": "reviews",
+            "count": 9,
+            "examples": [
+              "/data/code-review",
+              "/now/code-review-should-be-fast",
+              "/changelog/2025-01-23-pull-request-reviews"
+            ]
+          },
+          {
+            "modifier": "{year}",
+            "count": 7,
+            "examples": [
+              "/releases/2022",
+              "/now/linear-incident-on-mar-24th-2026",
+              "/now/linear-incident-on-jan-24th-2024"
+            ]
+          },
+          {
+            "modifier": "best",
+            "count": 3,
+            "examples": [
+              "/now/best-practices-large-workspaces-teams",
+              "/now/dashboards-best-practices",
+              "/developers/agent-best-practices"
+            ]
+          },
+          {
+            "modifier": "pricing / cost",
+            "count": 1,
+            "examples": [
+              "/pricing"
+            ]
+          },
+          {
+            "modifier": "how to",
+            "count": 1,
+            "examples": [
+              "/developers/how-to-upload-a-file-to-linear"
+            ]
+          }
+        ],
+        "headTerms": [
+          "netlify integration",
+          "issue templates",
+          "donethat integration",
+          "our approach to building the agent interaction sdk",
+          "sdk errors",
+          "coderabbit integration"
+        ],
+        "urlsScanned": 1064
+      }
+    },
+    {
+      "id": "E18",
+      "observedAt": "2026-12-10T07:05:00.447Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO subdomains: none with a readable sitemap (checked 6 hosts)",
+      "data": {
+        "hosts": [],
+        "withoutSitemap": [],
+        "checked": [
+          "blog.linear.app",
+          "docs.linear.app",
+          "help.linear.app",
+          "support.linear.app",
+          "learn.linear.app",
+          "community.linear.app"
+        ],
+        "totalUrls": 0
+      }
+    },
+    {
+      "id": "E19",
+      "observedAt": "2026-12-10T07:05:00.447Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO authority: Tranco rank #7,538 on 2026-12-09 (was #8,428 on 2026-11-02)",
+      "url": "https://tranco-list.eu/api/ranks/domain/linear.app",
+      "data": {
+        "source": "tranco",
+        "domain": "linear.app",
+        "inTop1M": true,
+        "rank": 7538,
+        "date": "2026-12-09",
+        "rankThen": 8428,
+        "dateThen": "2026-11-02",
+        "best": 7527,
+        "worst": 8428,
+        "days": 38,
+        "note": "Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger."
+      }
+    },
+    {
+      "id": "E20",
+      "observedAt": "2026-12-10T07:05:17.335Z",
+      "source": "wayback",
+      "kind": "observation",
+      "title": "Homepage history: first archived 2019-04-18, 93 monthly snapshots",
+      "url": "https://web.archive.org/web/*/linear.app",
+      "data": {
+        "firstSeen": "20190418214204",
+        "monthlySnapshots": 93,
+        "history": [
+          {
+            "date": "2019-04-18",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          },
+          {
+            "date": "2024-12-03",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          },
+          {
+            "date": "2026-06-01",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          },
+          {
+            "date": "2026-12-01",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          }
+        ]
+      }
+    }
+  ],
+  "unknowns": [
+    {
+      "channel": "paid_tiktok",
+      "reason": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "manualCheck": "https://library.tiktok.com/ads?region=all&adv_name=Linear"
+    },
+    {
+      "channel": "paid_reddit",
+      "reason": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "manualCheck": "https://www.reddit.com/search/?q=Linear"
+    },
+    {
+      "channel": "paid_meta",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=Linear&search_type=keyword_unordered"
+    },
+    {
+      "channel": "paid_google",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://adstransparency.google.com/?region=anywhere&domain=linear.app"
+    },
+    {
+      "channel": "paid_linkedin",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.linkedin.com/ad-library/search?accountOwner=Linear"
+    },
+    {
+      "channel": "organic_tiktok",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_instagram",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_youtube",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.youtube.com/@linear"
+    },
+    {
+      "channel": "organic_x",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://x.com/linear"
+    },
+    {
+      "channel": "organic_linkedin",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "community",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "manualCheck": "https://www.reddit.com/search/?q=linear.app"
+    },
+    {
+      "channel": "reddit_marketing",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "manualCheck": "https://www.reddit.com/search/?q=Linear"
+    },
+    {
+      "channel": "founder_led",
+      "reason": "SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked",
+      "manualCheck": "https://www.google.com/search?q=%22Linear%22%20founder%20site%3Alinkedin.com%2Fin"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"netlify integration\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=netlify%20integration"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"issue templates\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=issue%20templates"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"donethat integration\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=donethat%20integration"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"our approach to building the agent interaction sdk\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=our%20approach%20to%20building%20the%20agent%20interaction%20sdk"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"sdk errors\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=sdk%20errors"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"coderabbit integration\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=coderabbit%20integration"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /integrations not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/linear.app/integrations/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /customers not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/linear.app/customers/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /now not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/linear.app/now/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /docs not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/linear.app/docs/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /developers not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/linear.app/developers/*"
+    }
+  ],
+  "sources": [
+    {
+      "source": "website",
+      "status": "ok",
+      "ms": 2357
+    },
+    {
+      "source": "paid",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "social",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "community",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "appstore",
+      "status": "ok",
+      "ms": 261
+    },
+    {
+      "source": "hackernews",
+      "status": "ok",
+      "ms": 705
+    },
+    {
+      "source": "apple_ads",
+      "status": "ok",
+      "ms": 861
+    },
+    {
+      "source": "founders",
+      "status": "ok",
+      "ms": 1283
+    },
+    {
+      "source": "seo",
+      "status": "ok",
+      "ms": 14769
+    },
+    {
+      "source": "wayback",
+      "status": "ok",
+      "ms": 31657
+    }
+  ],
+  "credits": {
+    "scrapecreators": null
+  },
+  "content": [],
+  "identity": {
+    "logo": "https://linear.app/static/apple-touch-icon.png?v=2",
+    "logos": [
+      {
+        "url": "https://linear.app/static/apple-touch-icon.png?v=2",
+        "source": "apple-touch-icon",
+        "size": 180
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/05/b8/3d/05b83dee-b725-7334-249f-3e81ed88ddf5/Linear-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://linear.app/static/favicon.svg?v=2",
+        "source": "icon",
+        "size": 512
+      },
+      {
+        "url": "https://linear.app/api/og/main?title=Linear&v=4",
+        "source": "og-image"
+      },
+      {
+        "url": "https://www.google.com/s2/favicons?sz=128&domain=linear.app",
+        "source": "favicon",
+        "size": 128
+      }
+    ],
+    "founders": [
+      {
+        "name": "Tom Moor",
+        "confidence": "low",
+        "score": 1,
+        "sources": [
+          "site_link"
+        ],
+        "evidenceUrls": [
+          "https://linear.app"
+        ],
+        "linkedin": "https://www.linkedin.com/in/tom-moor-b6213b1ba"
+      }
+    ]
+  }
+}

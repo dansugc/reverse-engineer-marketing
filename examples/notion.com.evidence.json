@@ -1,0 +1,1619 @@
+{
+  "tool": {
+    "name": "reverse-engineer-marketing",
+    "version": "0.2.0"
+  },
+  "harness": {
+    "version": "4",
+    "sha": "037a62963207"
+  },
+  "target": {
+    "input": "notion.so",
+    "kind": "website",
+    "url": "https://www.notion.com",
+    "domain": "notion.com",
+    "brand": "Notion",
+    "aliases": [
+      "notion.so"
+    ]
+  },
+  "generatedAt": "2026-12-10T07:03:00.102Z",
+  "brand": "Notion",
+  "discovered": {
+    "socials": {
+      "youtube": "channel/UCoSvlWS5XcwaSzIcbuJ-Ysg",
+      "facebook": "NotionHQ",
+      "x": "NotionHQ",
+      "linkedin": "notionhq",
+      "instagram": "notionhq"
+    },
+    "people": [],
+    "appStoreIds": [],
+    "playIds": [],
+    "logos": [
+      {
+        "url": "https://www.notion.com/front-static/logo-ios.png",
+        "source": "jsonld"
+      },
+      {
+        "url": "https://www.notion.com/front-static/shared/logos/block-sticker.svg",
+        "source": "icon",
+        "size": 512
+      },
+      {
+        "url": "https://www.notion.com/front-static/logo-ios.png",
+        "source": "apple-touch-icon",
+        "size": 180
+      },
+      {
+        "url": "https://www.notion.com/front-static/meta/homepage-dollywood.jpg",
+        "source": "og-image"
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/7b/5a/197b5a75-6c41-36b1-e313-0fdd65d22d3c/AppIconProd-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Notion-logo.svg?width=256",
+        "source": "wikidata"
+      }
+    ],
+    "founderHints": [
+      {
+        "name": "Simon Last",
+        "role": "Founder",
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q126287604",
+        "linkedin": "https://www.linkedin.com/in/simon-last-41404140",
+        "x": "simonlast"
+      },
+      {
+        "name": "Ivan Zhao",
+        "role": "Founder & CEO",
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q122903588",
+        "linkedin": "https://www.linkedin.com/in/ivanhzhao"
+      }
+    ],
+    "brandName": "Notion"
+  },
+  "scorecard": [
+    {
+      "channel": "paid_meta",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_google",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_reddit",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_apple",
+      "status": "none",
+      "strength": 0,
+      "signal": "No App Store ads in Apple's EU Ad Repository (other regions unknown)",
+      "evidence": [
+        "E10"
+      ]
+    },
+    {
+      "channel": "organic_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_instagram",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_youtube",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_x",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "seo",
+      "status": "active",
+      "strength": 3,
+      "signal": "20,328 indexed URLs (+410 on subdomains), 8 programmatic families (lead /templates: \"{X} Marketplace\"); sitemap lastmod reset suspected, pages say 0/3 updated in 90d; rankings not checked",
+      "evidence": [
+        "E14",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "channel": "geo",
+      "status": "active",
+      "strength": 1,
+      "signal": "llms.txt published",
+      "evidence": [
+        "E15"
+      ]
+    },
+    {
+      "channel": "founder_led",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Founders: Simon Last, Ivan Zhao (audience not checked)",
+      "evidence": [
+        "E12"
+      ]
+    },
+    {
+      "channel": "reddit_marketing",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "community",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "evidence": []
+    },
+    {
+      "channel": "launches",
+      "status": "active",
+      "strength": 2,
+      "signal": "Hacker News: 93 submissions, best 242 points, has Show HN launch",
+      "evidence": [
+        "E13"
+      ]
+    },
+    {
+      "channel": "app_store",
+      "status": "active",
+      "strength": 1,
+      "signal": "App Store: Notion Agents — 71 ratings, 4.75★",
+      "evidence": [
+        "E9"
+      ]
+    },
+    {
+      "channel": "lifecycle",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No email tool visible client-side (most run server-side)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "affiliate",
+      "status": "none",
+      "strength": 0,
+      "signal": "No affiliate program found",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "sales_led",
+      "status": "active",
+      "strength": 2,
+      "signal": "demo page; contact-sales tier",
+      "evidence": [
+        "E7",
+        "E8",
+        "E4"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "observedAt": "2026-12-10T07:02:40.512Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Homepage positioning: \"A shared brain for your team and agents.\"",
+      "url": "https://www.notion.com/",
+      "data": {
+        "title": "A shared brain for your team and agents | Notion",
+        "metaDescription": "Notion is where your company’s knowledge and context lives so your team and agents can get more done, faster.",
+        "h1": [
+          "A shared brain for your team and agents."
+        ],
+        "h2": [
+          "It all starts with an idea…",
+          "Notion knows what your agents don’t.",
+          "All your context, in one place.",
+          "The smartest teams already work this way.",
+          "Join the new way of working."
+        ],
+        "ctas": [
+          "Startups",
+          "Request a demo",
+          "Download",
+          "Try Notion",
+          "Get Notion free"
+        ],
+        "lang": "en-us",
+        "wordCount": 315,
+        "socialProof": [],
+        "jsonLdTypes": [
+          "Organization",
+          "WebSite",
+          "SoftwareApplication",
+          "Offer"
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "observedAt": "2026-12-10T07:02:40.512Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Linked channels: youtube, facebook, x, linkedin, instagram",
+      "url": "https://www.notion.com/",
+      "data": {
+        "socials": {
+          "youtube": "channel/UCoSvlWS5XcwaSzIcbuJ-Ysg",
+          "facebook": "NotionHQ",
+          "x": "NotionHQ",
+          "linkedin": "notionhq",
+          "instagram": "notionhq"
+        },
+        "people": [],
+        "appStoreIds": [],
+        "playIds": []
+      }
+    },
+    {
+      "id": "E3",
+      "observedAt": "2026-12-10T07:02:40.527Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "No ad pixels detected on homepage (or loaded server-side)",
+      "url": "https://www.notion.com/",
+      "data": {
+        "pixels": [],
+        "gtmContainersScanned": []
+      }
+    },
+    {
+      "id": "E4",
+      "observedAt": "2026-12-10T07:02:40.527Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Marketing stack: Next.js",
+      "url": "https://www.notion.com/",
+      "data": {
+        "byCategory": {
+          "site_builder": [
+            "Next.js"
+          ]
+        },
+        "tags": [
+          {
+            "id": "nextjs",
+            "name": "Next.js",
+            "category": "site_builder",
+            "ids": [],
+            "foundIn": [
+              "page"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "observedAt": "2026-12-10T07:02:40.528Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Key pages found: changelog, customers, templates, blog, pricing, demo, about, careers",
+      "url": "https://www.notion.com/",
+      "data": {
+        "changelog": "https://www.notion.com/releases",
+        "customers": "https://www.notion.com/customers",
+        "templates": "https://www.notion.com/templates",
+        "blog": "https://www.notion.com/blog",
+        "pricing": "https://www.notion.com/pricing",
+        "demo": "https://www.notion.com/contact-sales",
+        "about": "https://www.notion.com/about",
+        "careers": "https://www.notion.com/careers"
+      }
+    },
+    {
+      "id": "E6",
+      "observedAt": "2026-12-10T07:02:41.849Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "About/team page",
+      "url": "https://www.notion.com/about",
+      "data": {
+        "h1": [
+          "About Notion"
+        ],
+        "h2": [
+          "A story of tools and the future of work",
+          "Join us",
+          "In the news"
+        ],
+        "excerpt": "ProductHow toEnterpriseResourcesNotion forEnterpriseSmall businessesStartupsDevelopersDiscoverWhat’s NewCustomer storiesWebinarsTemplatesConsultantsBlogLearnAcademyProduct toursHelp CenterNew: Agent can build forms. See what’s newDownload the Notion appPricingRequest a demoDownloadTry NotionTry NotionRequest a demoLog inLog inAbout NotionA story of tools and the future of workHi there! If you’re reading this, you’re probably like me—spending most of your days in your office, in front of a computer.You probably have fifteen tabs open: one for email, one for Slack, one for Google Docs, and on, and on…But have you ever thought about where these “work tools” came from? Or why there are so many of them?To answer these questions, and to explain why we created Notion, we have to travel back in time.As people flooded to factories during the Industrial Revolution, many tools were invented to ease the management overload.Typewriters replaced illegible handwriting. File cabinets stored more information than any clerk could remember (and also won the gold medal at the 1893 Chicago World’s Fair!)Tools like these paved the way for offices as we know them today.Fast forward to the 1950s, when co…",
+        "linkedinPeople": []
+      }
+    },
+    {
+      "id": "E7",
+      "observedAt": "2026-12-10T07:02:41.849Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Demo / contact-sales page exists",
+      "url": "https://www.notion.com/contact-sales",
+      "data": {
+        "h1": [],
+        "ctas": []
+      }
+    },
+    {
+      "id": "E8",
+      "observedAt": "2026-12-10T07:02:41.850Z",
+      "source": "website",
+      "kind": "derivation",
+      "title": "Monetization: free plan · prices $0, $10, $20, $8/mo · per seat · usage/credits · sales-assisted tier",
+      "url": "https://www.notion.com/pricing",
+      "data": {
+        "prices": [
+          "$0",
+          "$10",
+          "$20",
+          "$8/mo",
+          "$10/mo"
+        ],
+        "freePlan": true,
+        "freeTrial": false,
+        "moneyBack": false,
+        "contactSales": true,
+        "perSeat": true,
+        "annualDiscount": false,
+        "lifetimeDeal": false,
+        "usageBased": true,
+        "pricingPageFound": true
+      }
+    },
+    {
+      "id": "E9",
+      "observedAt": "2026-12-10T07:02:42.889Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "App Store: Notion Agents — 71 ratings, 4.75★",
+      "url": "https://apps.apple.com/us/app/notion-agents/id6759811964?uo=4",
+      "data": {
+        "appId": "6759811964",
+        "name": "Notion Agents",
+        "seller": "Notion Labs, Incorporated",
+        "sellerUrl": "https://notion.com",
+        "genres": [
+          "Productivity"
+        ],
+        "price": "Free",
+        "ratingCount": 71,
+        "rating": 4.74648,
+        "firstReleased": "2026-07-07T07:00:00Z",
+        "lastUpdated": "2026-11-18T21:47:45Z",
+        "version": "1.0.20",
+        "releaseNotes": "Bug fixes and performance improvements.",
+        "description": "Chat with Notion Agents anytime, anywhere. Get answers from all your connected tools and Notion docs, databases, and projects on the go. Capture ideas with text, voice, or photos, and let agents organize them for you. Take quick actions like creating pages, drafting updates, or searching across your connected tools—all from a simple chat. Why Notion Agents? • Knows your work: Connected to your Notion workspace and tech stack, so answers come from your real docs and data. • Capture anything, instantly: Text a thought, snap a photo, or record a voice note. Notion Agents figures out where it goes. • Custom Agents on the go: Chat with your team's shared Custom Agents to get answers, triage tasks, or run workflows from anywhere. • No model lock-in: Choose between leading AI models including Claude, GPT, and Gemini. Notion Agents requires a Notion account. All plan types supported.",
+        "screenshots": 4,
+        "contentRating": "4+"
+      }
+    },
+    {
+      "id": "E10",
+      "observedAt": "2026-12-10T07:02:43.484Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: no ads for app 6759811964 in Apple's EU Ad Repository (last year)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "appId": "6759811964",
+        "note": "The repository covers EU countries only; ads elsewhere are not visible."
+      }
+    },
+    {
+      "id": "E11",
+      "observedAt": "2026-12-10T07:02:44.672Z",
+      "source": "wikidata",
+      "kind": "observation",
+      "title": "Wikidata: Notion, founded 2016 by Simon Last, Ivan Zhao",
+      "url": "https://www.wikidata.org/wiki/Q89269703",
+      "data": {
+        "item": "Q60747998",
+        "organization": "Q89269703",
+        "description": "collaboration software company",
+        "inception": "2016",
+        "founders": [
+          {
+            "name": "Simon Last",
+            "role": "Founder",
+            "x": "simonlast",
+            "linkedin": "https://www.linkedin.com/in/simon-last-41404140",
+            "wikidata": "https://www.wikidata.org/wiki/Q126287604"
+          },
+          {
+            "name": "Ivan Zhao",
+            "role": "Founder & CEO",
+            "linkedin": "https://www.linkedin.com/in/ivanhzhao",
+            "wikidata": "https://www.wikidata.org/wiki/Q122903588"
+          }
+        ],
+        "ceos": [],
+        "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Notion-logo.svg?width=256"
+      }
+    },
+    {
+      "id": "E12",
+      "observedAt": "2026-12-10T07:02:44.673Z",
+      "source": "founders",
+      "kind": "observation",
+      "title": "Founders/leaders: Simon Last (Founder); Ivan Zhao (Founder & CEO)",
+      "url": "https://www.google.com/search?q=%22Notion%22%20founder",
+      "data": [
+        {
+          "name": "Simon Last",
+          "confidence": "high",
+          "score": 3,
+          "sources": [
+            "wikidata"
+          ],
+          "evidenceUrls": [
+            "https://www.wikidata.org/wiki/Q126287604"
+          ],
+          "role": "Founder",
+          "linkedin": "https://www.linkedin.com/in/simon-last-41404140",
+          "x": {
+            "handle": "simonlast",
+            "followers": null,
+            "url": "https://x.com/simonlast"
+          }
+        },
+        {
+          "name": "Ivan Zhao",
+          "confidence": "high",
+          "score": 3,
+          "sources": [
+            "wikidata"
+          ],
+          "evidenceUrls": [
+            "https://www.wikidata.org/wiki/Q122903588"
+          ],
+          "role": "Founder & CEO",
+          "linkedin": "https://www.linkedin.com/in/ivanhzhao"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "observedAt": "2026-12-10T07:02:45.168Z",
+      "source": "hackernews",
+      "kind": "observation",
+      "title": "Hacker News: 93 submissions, best 242 points, has Show HN launch",
+      "url": "https://hn.algolia.com/?query=notion.com",
+      "data": [
+        {
+          "title": "Notion releases offline mode",
+          "points": 242,
+          "comments": 183,
+          "date": "2025-08-19",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=44954665"
+        },
+        {
+          "title": "Fireworks AI security breach impacts Notion and their customers",
+          "points": 167,
+          "comments": 65,
+          "date": "2026-11-10",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=50437106"
+        },
+        {
+          "title": "Notion Mail is out",
+          "points": 101,
+          "comments": 132,
+          "date": "2025-04-15",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=43694310"
+        },
+        {
+          "title": "Notion 3.0",
+          "points": 60,
+          "comments": 66,
+          "date": "2025-09-19",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=45304816"
+        },
+        {
+          "title": "The Great Re-shard: adding Postgres capacity (again) with zero downtime (2023)",
+          "points": 30,
+          "comments": 8,
+          "date": "2025-02-24",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=43157296"
+        },
+        {
+          "title": "Notion 3.0: Agents",
+          "points": 14,
+          "comments": 2,
+          "date": "2025-09-18",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=45294643"
+        },
+        {
+          "title": "Notion's API Is Live",
+          "points": 11,
+          "comments": 0,
+          "date": "2021-05-13",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=27141204"
+        },
+        {
+          "title": "/Dev/Notion",
+          "points": 9,
+          "comments": 2,
+          "date": "2026-05-13",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=48124546"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "observedAt": "2026-12-10T07:02:45.908Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "Sitemap: 20,328 URLs, 8 programmatic page families, 70 content updates in 90d",
+      "url": "https://www.notion.com/sitemap.xml",
+      "data": {
+        "totalUrls": 20328,
+        "sections": [
+          {
+            "path": "/templates",
+            "count": 17247,
+            "examples": [
+              "/templates/category/personal",
+              "/templates/category/free-personal-templates",
+              "/templates/category/work",
+              "/templates/category/free-work-templates"
+            ],
+            "programmatic": true,
+            "freshLast90d": 4801
+          },
+          {
+            "path": "/help",
+            "count": 1152,
+            "examples": [
+              "/help/reference",
+              "/help/results",
+              "/help/system-requirements-for-notion",
+              "/help/guides"
+            ],
+            "programmatic": true,
+            "freshLast90d": 1093
+          },
+          {
+            "path": "/blog",
+            "count": 873,
+            "examples": [
+              "/blog/research-on-the-shape-of-ai-at-work",
+              "/blog/rebuilding-notion-calendar-for-ios",
+              "/blog/connect-meeting-notes-to-projects",
+              "/blog/ai-note-taking"
+            ],
+            "programmatic": true,
+            "freshLast90d": 70
+          },
+          {
+            "path": "/releases",
+            "count": 313,
+            "examples": [
+              "/releases/rss.xml",
+              "/releases/2026-12-01",
+              "/releases/2026-10-19",
+              "/releases/2026-10-13"
+            ],
+            "programmatic": true,
+            "freshLast90d": 10
+          },
+          {
+            "path": "/(root pages)",
+            "count": 208,
+            "examples": [
+              "/login",
+              "/signup",
+              "/about",
+              "/affiliates"
+            ],
+            "programmatic": true,
+            "freshLast90d": 10
+          },
+          {
+            "path": "/product",
+            "count": 135,
+            "examples": [
+              "/product/ai",
+              "/product/ai-meeting-notes",
+              "/product/notetaker",
+              "/product/try-ai-meeting-notes"
+            ],
+            "programmatic": true,
+            "freshLast90d": 12
+          },
+          {
+            "path": "/customers",
+            "count": 135,
+            "examples": [
+              "/customers/render",
+              "/customers/parloa",
+              "/customers/codecademy",
+              "/customers/brainlabs"
+            ],
+            "programmatic": true,
+            "freshLast90d": 94
+          },
+          {
+            "path": "/use-case",
+            "count": 80,
+            "examples": [
+              "/use-case/data-agents",
+              "/use-case/self-improving-answer-bot",
+              "/use-case/project-management/engineering-workflow",
+              "/use-case/project-management/product-specs"
+            ],
+            "programmatic": false,
+            "freshLast90d": 6
+          },
+          {
+            "path": "/md",
+            "count": 42,
+            "examples": [
+              "/es-es/md/security",
+              "/es-es/md/notes",
+              "/es-es/md/personal",
+              "/es-es/md/ai-test"
+            ],
+            "programmatic": true,
+            "freshLast90d": 14
+          },
+          {
+            "path": "/compare-against",
+            "count": 30,
+            "examples": [
+              "/compare-against/confluence",
+              "/compare-against/granola",
+              "/compare-against/confluence",
+              "/compare-against/clickup"
+            ],
+            "programmatic": false,
+            "freshLast90d": 3
+          },
+          {
+            "path": "/partners",
+            "count": 24,
+            "examples": [
+              "/partners/solutions-partner-program",
+              "/partners/become-a-partner",
+              "/partners/ai-sales-demo",
+              "/partners/claude"
+            ],
+            "programmatic": false,
+            "freshLast90d": 6
+          },
+          {
+            "path": "/feature",
+            "count": 18,
+            "examples": [
+              "/feature/enterprise-search/the-hidden-cost-of-ill-find-it-later-and-how-to-cut-it",
+              "/feature/enterprise-search/enterprise-search-security-the-complete-guide",
+              "/feature/enterprise-search/enterprise-search-implementation-a-practical-guide-to-deployment-in-60-days",
+              "/feature/enterprise-search/product-managers-making-sense-of-scattered-feedback"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/lp",
+            "count": 16,
+            "examples": [
+              "/es-es/lp/linkedin-existing",
+              "/es-es/lp/linkedin-new",
+              "/es-es/lp/notion-vs-airtable",
+              "/es-es/lp/ent"
+            ],
+            "programmatic": false,
+            "freshLast90d": 6
+          },
+          {
+            "path": "/desktop",
+            "count": 9,
+            "examples": [
+              "/desktop/mac",
+              "/desktop/windows",
+              "/desktop/whats-new",
+              "/es-es/desktop/mac"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/security",
+            "count": 6,
+            "examples": [
+              "/security/advisories",
+              "/security/advisories/rss.xml",
+              "/es-es/security/advisories",
+              "/es-es/security/advisories/rss.xml"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          }
+        ],
+        "locales": [
+          "ko",
+          "ja",
+          "fr",
+          "de",
+          "es-es",
+          "es",
+          "pt",
+          "fi",
+          "da",
+          "nl",
+          "nb",
+          "sv",
+          "zh-cn",
+          "zh-tw",
+          "en-gb",
+          "id",
+          "vi",
+          "th",
+          "he",
+          "ar",
+          "it",
+          "md",
+          "lp"
+        ],
+        "patterns": {
+          "comparison": 18,
+          "alternatives": 0,
+          "integrations": 0,
+          "templates": 17247,
+          "tools": 0,
+          "glossary": 22,
+          "useCases": 80,
+          "locations": 0,
+          "howTo": 83,
+          "listicles": 1938
+        },
+        "blogPostsLast30d": 27,
+        "blogPostsLast90d": 70,
+        "sitemapsRead": [
+          "https://www.notion.com/sitemap.xml",
+          "https://sitemaps.notion.com/sitemap-categories.xml",
+          "https://sitemaps.notion.com/sitemap-collections.xml",
+          "https://www.notion.com/sitemap-root.xml",
+          "https://www.notion.com/blog/sitemap.xml",
+          "https://www.notion.com/customers/sitemap.xml",
+          "https://www.notion.com/help/sitemap.xml",
+          "https://www.notion.com/md/sitemap.xml",
+          "https://www.notion.com/releases/sitemap.xml",
+          "https://www.notion.com/use-case/sitemap.xml"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "observedAt": "2026-12-10T07:02:45.908Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "AI-search stance: has llms.txt; no AI bots blocked",
+      "url": "https://www.notion.com/robots.txt",
+      "data": {
+        "robots": {
+          "sitemaps": [
+            "https://www.notion.com/sitemap.xml",
+            "https://sitemaps.notion.com/sitemap-categories.xml",
+            "https://sitemaps.notion.com/sitemap-collections.xml",
+            "https://www.notion.com/sitemap-root.xml",
+            "https://www.notion.com/blog/sitemap.xml",
+            "https://www.notion.com/customers/sitemap.xml",
+            "https://www.notion.com/help/sitemap.xml",
+            "https://www.notion.com/md/sitemap.xml",
+            "https://www.notion.com/releases/sitemap.xml",
+            "https://www.notion.com/use-case/sitemap.xml",
+            "https://www.notion.com/feature/sitemap.xml",
+            "https://www.notion.com/front-static/sitemap.xml"
+          ],
+          "aiBots": {
+            "GPTBot": "unspecified",
+            "OAI-SearchBot": "unspecified",
+            "ChatGPT-User": "unspecified",
+            "ClaudeBot": "unspecified",
+            "Claude-SearchBot": "unspecified",
+            "PerplexityBot": "unspecified",
+            "Google-Extended": "unspecified",
+            "CCBot": "unspecified",
+            "Applebot-Extended": "unspecified",
+            "Bytespider": "unspecified"
+          },
+          "disallowCount": 28
+        },
+        "llmsTxt": "# Notion\n\n> Notion is the connected workspace where better, faster work happens. From notes and docs to projects and wikis, Notion's highly customizable building blocks make it the all-in-one workspace for modern teams. More than 50 million people and teams around the world use Notion to organize their work and get more done.\n\nKey terms: Workspace, Knowledge Management, Project Management, Wiki, Documents, Database, Collaboration, Team Productivity, AI Writing Assistant, API, Templates, Blocks, Wikis, Notes, Tasks, Knowledge Base\n\n## Core Products\n\n- [AI](https://www.notion.com/product/ai): AI-powered writing, analysis, and productivity assistance built right into your workspace.\n- [Enterprise Search](https://www.notion.com/product/notion-ai-for-work): Get the right information, wherever it lives\n- [Calendar](https://www.notion.com/product/calendar): Connected calendar that brings your tasks, meetings, and deadlines into one view.\n- [Notes & Docs](https://www.notion.com/product/docs): Powerful and beautiful docs with AI assistance, real-time collaboration, and rich media support.\n- [Projects](https://www.notion.com/product/projects): Flexible project management with customizable views, automation, and team collaboration.\n- [Sites](https://www.notion.com/product/sites): The easiest way to get a website up and running.\n- [Wikis](https://www.notion.com/product/wikis): Create a comprehensive knowledge base that grows with your team.\n- [Forms](https://www.notion.com/product/forms)"
+      }
+    },
+    {
+      "id": "E16",
+      "observedAt": "2026-12-10T07:03:00.001Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO page templates: 5 families sampled (13 pages); /templates \"{X} Marketplace\" ×17,247; pages say 0/3 updated in 90d; sitemap lastmod reset suspected",
+      "url": "https://www.notion.com/templates/category/free-product-knowledge-base-templates",
+      "data": {
+        "families": [
+          {
+            "path": "/templates",
+            "count": 17247,
+            "pathPattern": "/templates/category/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X} Marketplace",
+            "h1Pattern": "{X}",
+            "avgWords": 533,
+            "schemaTypes": [
+              "BreadcrumbList",
+              "ListItem",
+              "Article",
+              "Person"
+            ],
+            "internalLinksAvg": 74,
+            "externalLinksAvg": 1,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 24,
+            "sampled": [
+              {
+                "url": "https://www.notion.com/templates/category/free-product-knowledge-base-templates",
+                "title": "Free Product Knowledge Base Templates from Notion | Notion Marketplace",
+                "h1": "Free Product Knowledge Base templates",
+                "words": 434,
+                "lastmod": "2026-06-26"
+              },
+              {
+                "url": "https://www.notion.com/templates/collections/top-10-paid-music-templates-in-notion",
+                "title": "Top 10 Paid Music Templates | Notion Template Marketplace",
+                "h1": "Top 10 Paid Music Templates",
+                "words": 545,
+                "lastmod": "2024-01-01"
+              },
+              {
+                "url": "https://www.notion.com/templates/collections/top-creators-templates-for-freelancers",
+                "title": "Top Creators Templates for Freelancers | Notion Template Marketplace",
+                "h1": "Top Creators Templates for Freelancers",
+                "words": 619,
+                "lastmod": "2024-02-24"
+              }
+            ]
+          },
+          {
+            "path": "/help",
+            "count": 1152,
+            "pathPattern": "/help/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X} | Notion Help",
+            "h1Pattern": "{X}",
+            "avgWords": 1330,
+            "schemaTypes": [
+              "BreadcrumbList",
+              "ListItem",
+              "Article",
+              "WebPage",
+              "Organization",
+              "FAQPage",
+              "Question",
+              "Answer"
+            ],
+            "internalLinksAvg": 89,
+            "externalLinksAvg": 2,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 24,
+            "sampled": [
+              {
+                "url": "https://www.notion.com/help/connect-mail-to-custom-agents",
+                "title": "Connect Mail to Notion Custom Agents | Notion Help",
+                "h1": "Connect Mail to Custom Agents",
+                "words": 1229,
+                "lastmod": "2026-12-10"
+              },
+              {
+                "url": "https://www.notion.com/help/create-integrations-with-the-notion-api",
+                "title": "Create integrations with the Notion API | Notion Help",
+                "h1": "Notion API connections",
+                "words": 1734,
+                "lastmod": "2026-12-09"
+              },
+              {
+                "url": "https://www.notion.com/help/set-up-notion-notetaker-for-zoom",
+                "title": "Get speaker labels in Zoom calls | Notion Help",
+                "h1": "Set up Notion Notetaker for Zoom",
+                "words": 1028,
+                "lastmod": "2026-12-04"
+              }
+            ]
+          },
+          {
+            "path": "/blog",
+            "count": 873,
+            "pathPattern": "/blog/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X}",
+            "h1Pattern": "{X}",
+            "avgWords": 969,
+            "schemaTypes": [
+              "BreadcrumbList",
+              "ListItem",
+              "Article",
+              "Person"
+            ],
+            "internalLinksAvg": 57,
+            "externalLinksAvg": 10,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 2,
+            "sampled": [
+              {
+                "url": "https://www.notion.com/blog/back-to-school-notion-now-free-for-student-organizations",
+                "title": "Back to school: Notion is now free for student organizations",
+                "h1": "Back to school: Notion is now free for student organizations",
+                "words": 517,
+                "published": "2023-09-12",
+                "modified": "2023-09-12",
+                "lastmod": "2026-02-26"
+              },
+              {
+                "url": "https://www.notion.com/blog/decision-making-matrix",
+                "title": "The decision-making matrix: How to make better choices",
+                "h1": "The decision-making matrix: How to make better choices",
+                "words": 1180,
+                "published": "2023-04-27",
+                "modified": "2023-04-27",
+                "lastmod": "2024-03-05"
+              },
+              {
+                "url": "https://www.notion.com/blog/training-plan-templat",
+                "title": "Find the perfect training plan template: 3 effective designs",
+                "h1": "Find the perfect training plan template: 3 effective designs",
+                "words": 1210,
+                "published": "2023-04-17",
+                "modified": "2023-04-17",
+                "lastmod": "2023-06-22"
+              }
+            ]
+          },
+          {
+            "path": "/(root pages)",
+            "count": 208,
+            "pathPattern": "/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X}",
+            "h1Pattern": "{X}",
+            "avgWords": 283,
+            "schemaTypes": [
+              "Organization",
+              "WebSite",
+              "SoftwareApplication",
+              "Offer"
+            ],
+            "internalLinksAvg": 71,
+            "externalLinksAvg": 1,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 24,
+            "sampled": [
+              {
+                "url": "https://www.notion.com/events",
+                "title": "A shared brain for your team and agents | Notion",
+                "h1": "A shared brain for your team and agents.",
+                "words": 354
+              },
+              {
+                "url": "https://www.notion.com/explore-templates",
+                "title": "Explore Notion templates for school, work, and life",
+                "h1": "Get started faster with templates",
+                "words": 211
+              }
+            ]
+          },
+          {
+            "path": "/product",
+            "count": 135,
+            "pathPattern": "/product/{slug}",
+            "programmatic": true,
+            "titlePattern": "Notion {X}",
+            "h1Pattern": "{X}.",
+            "avgWords": 487,
+            "schemaTypes": [],
+            "internalLinksAvg": 57,
+            "externalLinksAvg": 2,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 24,
+            "sampled": [
+              {
+                "url": "https://www.notion.com/product/notion-for-product-development",
+                "title": "Notion for Engineering & Product Development",
+                "h1": "Product development, simplified.",
+                "words": 577
+              },
+              {
+                "url": "https://www.notion.com/product/ai-meeting-notes",
+                "title": "Notion Notetaker — Perfect Meeting Memory.",
+                "h1": "The notetaker built for teams.",
+                "words": 396,
+                "lastmod": "2026-08-07"
+              }
+            ]
+          }
+        ],
+        "freshness": {
+          "sitemapLast90d": 6128,
+          "sitemapWithLastmod": 19975,
+          "sameDayShare": 0.44,
+          "sameDay": "2026-05-01",
+          "pagesWithDates": 3,
+          "pagesUpdatedLast90d": 0,
+          "lastmodLaterThanPage": 3,
+          "lastmodReset": true,
+          "lastmodResetReason": "3/3 sampled pages carry a sitemap lastmod 45+ days newer than their own dateModified"
+        },
+        "programmaticFamilies": 8,
+        "pagesWithDates": 3,
+        "pagesUpdatedLast90d": 0,
+        "homepage": {
+          "url": "https://www.notion.com",
+          "title": "A shared brain for your team and agents | Notion",
+          "h1": "A shared brain for your team and agents.",
+          "words": 307,
+          "schemaTypes": [
+            "Organization",
+            "WebSite",
+            "SoftwareApplication",
+            "Offer"
+          ],
+          "canonicalSelf": true,
+          "noindex": false,
+          "hreflang": 24,
+          "internalLinks": 62
+        },
+        "pagesFetched": 13,
+        "pagesFailed": 0
+      }
+    },
+    {
+      "id": "E17",
+      "observedAt": "2026-12-10T07:03:00.097Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO keyword map: 5 head terms; top modifiers template (17,348), free (8,067), top N (1,293)",
+      "data": {
+        "modifiers": [
+          {
+            "modifier": "template",
+            "count": 17348,
+            "examples": [
+              "/templates/category/personal",
+              "/templates/category/free-personal-templates",
+              "/templates/category/work"
+            ]
+          },
+          {
+            "modifier": "free",
+            "count": 8067,
+            "examples": [
+              "/templates/category/free-personal-templates",
+              "/templates/category/free-work-templates",
+              "/templates/category/free-personal-productivity-templates"
+            ]
+          },
+          {
+            "modifier": "top N",
+            "count": 1293,
+            "examples": [
+              "/templates/collections/top-10-budget-templates-in-notion",
+              "/templates/collections/top-10-free-itinerary-templates-in-notion",
+              "/templates/collections/top-10-most-popular-notion-templates"
+            ]
+          },
+          {
+            "modifier": "for {persona}",
+            "count": 987,
+            "examples": [
+              "/templates/collections/for-teams-that-ship",
+              "/templates/collections/ai-skills-for-writing-and-editing",
+              "/templates/collections/build-your-2026-with-top-notion-templates-for-work"
+            ],
+            "values": [
+              "email marketing",
+              "product designers",
+              "brand managers",
+              "social media",
+              "seo specialists",
+              "marketing communications",
+              "growth marketers",
+              "product marketing"
+            ]
+          },
+          {
+            "modifier": "AI",
+            "count": 608,
+            "examples": [
+              "/templates/category/ai",
+              "/templates/category/free-ai-templates",
+              "/templates/category/ai-skills"
+            ]
+          },
+          {
+            "modifier": "guide",
+            "count": 387,
+            "examples": [
+              "/templates/category/destination-guides",
+              "/templates/category/free-destination-guides-templates",
+              "/templates/category/interview-guide"
+            ]
+          },
+          {
+            "modifier": "best",
+            "count": 370,
+            "examples": [
+              "/templates/collections/systems-to-build-your-best-self",
+              "/templates/collections/plan-the-best-spring-break-ever",
+              "/templates/collections/best-fitness-tracking-templates-for-personal-trainers"
+            ]
+          },
+          {
+            "modifier": "reviews",
+            "count": 193,
+            "examples": [
+              "/templates/category/performance-reviews",
+              "/templates/category/free-performance-reviews-templates",
+              "/templates/category/business-reviews"
+            ]
+          },
+          {
+            "modifier": "tool / software / app",
+            "count": 119,
+            "examples": [
+              "/templates/category/ai-powered-tools",
+              "/templates/category/free-ai-powered-tools-templates",
+              "/ko/templates/category/ai-powered-tools"
+            ]
+          },
+          {
+            "modifier": "how to",
+            "count": 83,
+            "examples": [
+              "/blog/how-to-turn-tribal-knowledge-into-sops-with-notion-notetaker",
+              "/blog/how-to-create-a-landing-page",
+              "/blog/how-to-engage-stakeholders"
+            ]
+          },
+          {
+            "modifier": "pricing / cost",
+            "count": 64,
+            "examples": [
+              "/templates/category/pricing-strategy",
+              "/templates/category/free-pricing-strategy-templates",
+              "/ko/templates/category/pricing-strategy"
+            ]
+          },
+          {
+            "modifier": "integration",
+            "count": 60,
+            "examples": [
+              "/templates/category/integrations",
+              "/templates/category/free-integrations-templates",
+              "/ko/templates/category/integrations"
+            ]
+          },
+          {
+            "modifier": "what is",
+            "count": 23,
+            "examples": [
+              "/blog/what-is-lead-time",
+              "/blog/what-is-scope-creep",
+              "/blog/what-is-project-scope"
+            ]
+          },
+          {
+            "modifier": "{year}",
+            "count": 18,
+            "examples": [
+              "/templates/collections/build-your-2026",
+              "/templates/collections/new-year-templates-kr-creator-meetup-2025",
+              "/templates/collections/build-your-2026-with-top-notion-templates-for-work"
+            ]
+          },
+          {
+            "modifier": "vs",
+            "count": 16,
+            "examples": [
+              "/blog/agile-vs-waterfall",
+              "/blog/tactical-vs-strategic",
+              "/blog/kanban-vs-scrum"
+            ]
+          }
+        ],
+        "headTerms": [
+          "back to school",
+          "a shared brain for your team and agents",
+          "the decision-making matrix",
+          "get speaker labels in zoom calls",
+          "find the perfect training plan template"
+        ],
+        "urlsScanned": 20000
+      }
+    },
+    {
+      "id": "E18",
+      "observedAt": "2026-12-10T07:03:00.097Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO subdomains: developers.notion.com (322 URLs), academy.notion.com (88 URLs)",
+      "url": "https://developers.notion.com/sitemap.xml",
+      "data": {
+        "hosts": [
+          {
+            "host": "developers.notion.com",
+            "urls": 322,
+            "sitemap": "https://developers.notion.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "academy.notion.com",
+            "urls": 88,
+            "sitemap": "https://academy.notion.com/sitemap.xml",
+            "source": "referenced"
+          }
+        ],
+        "withoutSitemap": [],
+        "checked": [
+          "sitemaps.notion.com",
+          "academy.notion.com",
+          "developers.notion.com",
+          "blog.notion.com",
+          "docs.notion.com",
+          "help.notion.com",
+          "support.notion.com",
+          "learn.notion.com"
+        ],
+        "totalUrls": 410
+      }
+    },
+    {
+      "id": "E19",
+      "observedAt": "2026-12-10T07:03:00.097Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO authority: Tranco rank #1,310 on 2026-12-09 (was #1,407 on 2026-11-02)",
+      "url": "https://tranco-list.eu/api/ranks/domain/notion.com",
+      "data": {
+        "source": "tranco",
+        "domain": "notion.com",
+        "inTop1M": true,
+        "rank": 1310,
+        "date": "2026-12-09",
+        "rankThen": 1407,
+        "dateThen": "2026-11-02",
+        "best": 1295,
+        "worst": 1407,
+        "days": 38,
+        "note": "Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger."
+      }
+    }
+  ],
+  "unknowns": [
+    {
+      "channel": "paid_tiktok",
+      "reason": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "manualCheck": "https://library.tiktok.com/ads?region=all&adv_name=Notion"
+    },
+    {
+      "channel": "paid_reddit",
+      "reason": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "manualCheck": "https://www.reddit.com/search/?q=Notion"
+    },
+    {
+      "channel": "paid_meta",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=Notion&search_type=keyword_unordered"
+    },
+    {
+      "channel": "paid_google",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://adstransparency.google.com/?region=anywhere&domain=notion.com"
+    },
+    {
+      "channel": "paid_linkedin",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.linkedin.com/ad-library/search?accountOwner=Notion"
+    },
+    {
+      "channel": "organic_tiktok",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_instagram",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.instagram.com/notionhq/"
+    },
+    {
+      "channel": "organic_youtube",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.youtube.com/channel/UCoSvlWS5XcwaSzIcbuJ-Ysg"
+    },
+    {
+      "channel": "organic_x",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://x.com/NotionHQ"
+    },
+    {
+      "channel": "organic_linkedin",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.linkedin.com/company/notionhq"
+    },
+    {
+      "channel": "community",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "manualCheck": "https://www.reddit.com/search/?q=notion.com"
+    },
+    {
+      "channel": "reddit_marketing",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "manualCheck": "https://www.reddit.com/search/?q=Notion"
+    },
+    {
+      "channel": "founder_led",
+      "reason": "SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked",
+      "manualCheck": "https://www.google.com/search?q=%22Notion%22%20founder%20site%3Alinkedin.com%2Fin"
+    },
+    {
+      "channel": "positioning_history",
+      "reason": "No Wayback Machine snapshots",
+      "manualCheck": "https://web.archive.org/web/*/notion.com"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"back to school\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=back%20to%20school"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"a shared brain for your team and agents\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=a%20shared%20brain%20for%20your%20team%20and%20agents"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"the decision-making matrix\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=the%20decision-making%20matrix"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"get speaker labels in zoom calls\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=get%20speaker%20labels%20in%20zoom%20calls"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"find the perfect training plan template\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=find%20the%20perfect%20training%20plan%20template"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /templates not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/notion.com/templates/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /help not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/notion.com/help/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /blog not available (HTTP 503)",
+      "manualCheck": "https://web.archive.org/web/*/notion.com/blog/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /product not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/notion.com/product/*"
+    }
+  ],
+  "sources": [
+    {
+      "source": "website",
+      "status": "ok",
+      "ms": 2499
+    },
+    {
+      "source": "paid",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "social",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "community",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "appstore",
+      "status": "ok",
+      "ms": 1038
+    },
+    {
+      "source": "apple_ads",
+      "status": "ok",
+      "ms": 816
+    },
+    {
+      "source": "founders",
+      "status": "ok",
+      "ms": 2822
+    },
+    {
+      "source": "hackernews",
+      "status": "ok",
+      "ms": 2279
+    },
+    {
+      "source": "wayback",
+      "status": "ok",
+      "ms": 5824
+    },
+    {
+      "source": "seo",
+      "status": "ok",
+      "ms": 18246
+    }
+  ],
+  "credits": {
+    "scrapecreators": null
+  },
+  "content": [],
+  "identity": {
+    "logo": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/7b/5a/197b5a75-6c41-36b1-e313-0fdd65d22d3c/AppIconProd-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "logos": [
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/19/7b/5a/197b5a75-6c41-36b1-e313-0fdd65d22d3c/AppIconProd-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://www.notion.com/front-static/logo-ios.png",
+        "source": "jsonld"
+      },
+      {
+        "url": "https://www.notion.com/front-static/shared/logos/block-sticker.svg",
+        "source": "icon",
+        "size": 512
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Notion-logo.svg?width=256",
+        "source": "wikidata"
+      },
+      {
+        "url": "https://www.notion.com/front-static/meta/homepage-dollywood.jpg",
+        "source": "og-image"
+      },
+      {
+        "url": "https://www.google.com/s2/favicons?sz=128&domain=notion.com",
+        "source": "favicon",
+        "size": 128
+      }
+    ],
+    "founders": [
+      {
+        "name": "Simon Last",
+        "confidence": "high",
+        "score": 3,
+        "sources": [
+          "wikidata"
+        ],
+        "evidenceUrls": [
+          "https://www.wikidata.org/wiki/Q126287604"
+        ],
+        "role": "Founder",
+        "linkedin": "https://www.linkedin.com/in/simon-last-41404140",
+        "x": {
+          "handle": "simonlast",
+          "followers": null,
+          "url": "https://x.com/simonlast"
+        }
+      },
+      {
+        "name": "Ivan Zhao",
+        "confidence": "high",
+        "score": 3,
+        "sources": [
+          "wikidata"
+        ],
+        "evidenceUrls": [
+          "https://www.wikidata.org/wiki/Q122903588"
+        ],
+        "role": "Founder & CEO",
+        "linkedin": "https://www.linkedin.com/in/ivanhzhao"
+      }
+    ]
+  }
+}

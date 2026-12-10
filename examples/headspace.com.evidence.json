@@ -1,0 +1,2103 @@
+{
+  "tool": {
+    "name": "reverse-engineer-marketing",
+    "version": "0.2.0"
+  },
+  "harness": {
+    "version": "4",
+    "sha": "037a62963207"
+  },
+  "target": {
+    "input": "headspace.com",
+    "kind": "website",
+    "url": "https://headspace.com",
+    "domain": "headspace.com",
+    "brand": "Headspace"
+  },
+  "generatedAt": "2026-12-10T07:07:17.209Z",
+  "brand": "Headspace",
+  "discovered": {
+    "socials": {
+      "facebook": "Headspace",
+      "instagram": "headspace",
+      "linkedin": "headspaceapp",
+      "x": "Headspace",
+      "youtube": "user/Getsomeheadspace"
+    },
+    "people": [],
+    "appStoreIds": [],
+    "playIds": [],
+    "logos": [
+      {
+        "url": "https://www.headspace.com/favicon.ico",
+        "source": "icon",
+        "size": 32
+      },
+      {
+        "url": "https://static-2.headspace.com/4NcF0eXixKLYQFKIQ0pXWV/802a953e11a4f70ef3c5aaf8df27dbfc/Headspace_Opengraph.png?ixlib=js-3.8.0",
+        "source": "og-image"
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/8a/17/8b8a17cc-56aa-8941-53bf-91ad299641c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/c8/86/0fc88629-e18e-e370-85ec-36f84f5d2465/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Headspace%20text%20logo.png?width=256",
+        "source": "wikidata"
+      }
+    ],
+    "founderHints": [
+      {
+        "name": "Andy Puddicombe",
+        "role": "Founder",
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q16214139",
+        "x": "andypuddicombe",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Andy%20Puddicombe%20(cropped).jpg?width=256"
+      }
+    ],
+    "brandName": "Headspace"
+  },
+  "scorecard": [
+    {
+      "channel": "paid_meta",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_google",
+      "status": "likely",
+      "strength": 1,
+      "signal": "Google Ads conversion tag installed (no ad-library confirmation)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_reddit",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_apple",
+      "status": "active",
+      "strength": 3,
+      "signal": "996 App Store ads in the EU last year, 31 live in sample",
+      "evidence": [
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "channel": "organic_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_instagram",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_youtube",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_x",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "seo",
+      "status": "active",
+      "strength": 3,
+      "signal": "2,728 indexed URLs (+1,914 on subdomains), 3 programmatic families (lead /content: \"{X} | Headspace\"); 1 content updates/90d; rankings not checked",
+      "evidence": [
+        "E13",
+        "E20",
+        "E21",
+        "E22",
+        "E23"
+      ]
+    },
+    {
+      "channel": "geo",
+      "status": "active",
+      "strength": 1,
+      "signal": "llms.txt published",
+      "evidence": [
+        "E14"
+      ]
+    },
+    {
+      "channel": "founder_led",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Founders: Andy Puddicombe (audience not checked)",
+      "evidence": [
+        "E17"
+      ]
+    },
+    {
+      "channel": "reddit_marketing",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "community",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "evidence": []
+    },
+    {
+      "channel": "launches",
+      "status": "active",
+      "strength": 1,
+      "signal": "Hacker News: 10 submissions, best 6 points",
+      "evidence": [
+        "E15"
+      ]
+    },
+    {
+      "channel": "app_store",
+      "status": "active",
+      "strength": 3,
+      "signal": "App Store: Headspace: Sleep & Meditation — 973,701 ratings, 4.84★; App Store: Headspace Care (Ginger) — 1,934 ratings, 3.89★",
+      "evidence": [
+        "E11",
+        "E12"
+      ]
+    },
+    {
+      "channel": "lifecycle",
+      "status": "active",
+      "strength": 1,
+      "signal": "Email/lifecycle tools: Braze",
+      "evidence": [
+        "E5"
+      ]
+    },
+    {
+      "channel": "affiliate",
+      "status": "active",
+      "strength": 1,
+      "signal": "program page",
+      "evidence": [
+        "E8",
+        "E5"
+      ]
+    },
+    {
+      "channel": "sales_led",
+      "status": "active",
+      "strength": 2,
+      "signal": "demo page; contact-sales tier",
+      "evidence": [
+        "E9",
+        "E10",
+        "E5"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "observedAt": "2026-12-10T07:06:59.358Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Homepage positioning: \"Mental Health App for Meditation & Sleep - Headspace\"",
+      "url": "https://www.headspace.com/",
+      "data": {
+        "title": "Mental Health App for Meditation & Sleep - Headspace",
+        "metaDescription": "Live a healthier, happier, more well-rested life in just a few minutes a day. Get the science-backed mental health app for every moment. Try for free.",
+        "h1": [],
+        "h2": [
+          "all with Headspace",
+          "What kind of headspace are you looking for?",
+          "Members are enjoying happier and healthier lives",
+          "Trusted by thousands of employers, health plans, and partners globally",
+          "Explore our library",
+          "Frequently asked questions"
+        ],
+        "ctas": [
+          "Get started with therapy",
+          "Request a demo",
+          "Try for free",
+          "Try for $0",
+          "Sign up for a Headspace account",
+          "subscribed",
+          "Subscribe",
+          "Try 14-days free"
+        ],
+        "lang": "en",
+        "wordCount": 4847,
+        "socialProof": [
+          "Trusted by thousands of employers, health plans, and partners globallyS",
+          "backed by research and delivered by trained mindfulness experts You ca"
+        ],
+        "rating": {
+          "value": 4.7,
+          "count": 1284000
+        },
+        "jsonLdTypes": [
+          "SoftwareApplication",
+          "AggregateRating",
+          "Offer",
+          "FAQPage",
+          "Question",
+          "Answer"
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "observedAt": "2026-12-10T07:06:59.358Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Linked channels: facebook, instagram, linkedin, x, youtube",
+      "url": "https://www.headspace.com/",
+      "data": {
+        "socials": {
+          "facebook": "Headspace",
+          "instagram": "headspace",
+          "linkedin": "headspaceapp",
+          "x": "Headspace",
+          "youtube": "user/Getsomeheadspace"
+        },
+        "people": [],
+        "appStoreIds": [],
+        "playIds": []
+      }
+    },
+    {
+      "id": "E3",
+      "observedAt": "2026-12-10T07:06:59.360Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "1 tagged links (utm/ref) on homepage",
+      "url": "https://www.headspace.com/",
+      "data": [
+        {
+          "url": "https://get.headspace.com/2026-workforce-state-of-mind",
+          "source": "website",
+          "campaign": "43883552-b2b-growth_Workforce_State_of_Mind_2026-May_report"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "observedAt": "2026-12-10T07:06:59.927Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Ad/attribution pixels: Branch, Google Ads conversion tag, Google Floodlight / DV360",
+      "url": "https://www.headspace.com/",
+      "data": {
+        "pixels": [
+          {
+            "id": "branch",
+            "name": "Branch",
+            "category": "attribution",
+            "implies": "app_install_ads",
+            "ids": [],
+            "foundIn": [
+              "page"
+            ]
+          },
+          {
+            "id": "google_ads",
+            "name": "Google Ads conversion tag",
+            "category": "ads_pixel",
+            "implies": "paid_google",
+            "ids": [
+              "AW-853908637"
+            ],
+            "foundIn": [
+              "GTM-M92JXMV"
+            ]
+          },
+          {
+            "id": "google_dv360",
+            "name": "Google Floodlight / DV360",
+            "category": "ads_pixel",
+            "implies": "paid_programmatic",
+            "ids": [],
+            "foundIn": [
+              "GTM-M92JXMV"
+            ]
+          }
+        ],
+        "gtmContainersScanned": [
+          "GTM-M92JXMV"
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "observedAt": "2026-12-10T07:06:59.927Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Marketing stack: Google Tag Manager, Statsig, Next.js, Braze",
+      "url": "https://www.headspace.com/",
+      "data": {
+        "byCategory": {
+          "tag_manager": [
+            "Google Tag Manager (GTM-M92JXMV)"
+          ],
+          "experimentation": [
+            "Statsig"
+          ],
+          "site_builder": [
+            "Next.js"
+          ],
+          "email": [
+            "Braze"
+          ]
+        },
+        "tags": [
+          {
+            "id": "gtm",
+            "name": "Google Tag Manager",
+            "category": "tag_manager",
+            "ids": [
+              "GTM-M92JXMV"
+            ],
+            "foundIn": [
+              "page"
+            ]
+          },
+          {
+            "id": "statsig",
+            "name": "Statsig",
+            "category": "experimentation",
+            "ids": [],
+            "foundIn": [
+              "page"
+            ]
+          },
+          {
+            "id": "nextjs",
+            "name": "Next.js",
+            "category": "site_builder",
+            "ids": [],
+            "foundIn": [
+              "page"
+            ]
+          },
+          {
+            "id": "braze",
+            "name": "Braze",
+            "category": "email",
+            "implies": "lifecycle",
+            "ids": [],
+            "foundIn": [
+              "GTM-M92JXMV"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E6",
+      "observedAt": "2026-12-10T07:06:59.927Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Key pages found: demo, blog, about, affiliate",
+      "url": "https://www.headspace.com/",
+      "data": {
+        "demo": "https://organizations.headspace.com/demo",
+        "blog": "https://www.headspace.com/articles/can-you-use-hsa-or-fsa-for-mental-health",
+        "about": "https://www.headspace.com/about-us",
+        "affiliate": "https://www.headspace.com/partners"
+      }
+    },
+    {
+      "id": "E7",
+      "observedAt": "2026-12-10T07:07:01.616Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "About/team page",
+      "url": "https://www.headspace.com/about-us",
+      "data": {
+        "h1": [
+          "Our Teachers"
+        ],
+        "h2": [
+          "About Headspace",
+          "Evidence-based outcomes"
+        ],
+        "excerpt": "HSA/FSA eligible: save with pre-tax dollarsFor YouWhat we offerMeditationOnline therapyMindfulnessSleepMental health coachingEbb AI companionHow we helpAnxietyStressSleep betterMental healthMindful familiesExplore our libraryNew and popularGuided coursesBeginning meditationCalming everyday anxietyMindful parentingMindfulness at workSleep musicWhite noiseView allGet started with therapy For BusinessWho we serveEmployersSmall businessesHealth plansConsultantsMembersWhat we offerFull EAP replacementComprehensive mental health careMeditation and mindfulnessOur approachOur care modelHeadspace cultureResourcesCustomer storiesWhite papers and researchEvents and webinarsRequest a demoFor ProvidersOur PlansHeadspace app subscriptionsAnnualMonthlyPay with HSA/FSAFamily planGiftsRefer a friendRedeem a codeHuman care servicesOnline therapyMental health coachingBusinessesPlans for businessesPlans for small businesses Try for freeResourcesExplore the blogMeditationMindfulnessSleepMental HealthView allMental health articlesWhat is mental health coaching?What can a mental health coach help me with?How do I get started with mental health coaching?View allMeditation articlesWhat is meditation?Medit…",
+        "linkedinPeople": []
+      }
+    },
+    {
+      "id": "E8",
+      "observedAt": "2026-12-10T07:07:01.627Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Affiliate / partner program page exists",
+      "url": "https://www.headspace.com/partners",
+      "data": {
+        "h1": [],
+        "h2": [
+          "You're in good company",
+          "Custom-made partnerships",
+          "Grow with us",
+          "Ready to partner with Headspace?"
+        ],
+        "excerpt": "HSA/FSA eligible: save with pre-tax dollarsFor YouWhat we offerMeditationOnline therapyMindfulnessSleepMental health coachingEbb AI companionHow we helpAnxietyStressSleep betterMental healthMindful familiesExplore our libraryNew and popularGuided coursesBeginning meditationCalming everyday anxietyMindful parentingMindfulness at workSleep musicWhite noiseView allGet started with therapy For BusinessWho we serveEmployersSmall businessesHealth plansConsultantsMembersWhat we offerFull EAP replacementComprehensive mental health careMeditation and mindfulnessOur approachOur care modelHeadspace cultureResourcesCustomer storiesWhite papers and researchEvents and webinarsRequest a demoFor ProvidersOur PlansHeadspace app subscriptionsAnnualMonthlyPay with HSA/FSAFamily planGiftsRefer a friendRedeem…"
+      }
+    },
+    {
+      "id": "E9",
+      "observedAt": "2026-12-10T07:07:01.633Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Demo / contact-sales page exists",
+      "url": "https://organizations.headspace.com/demo",
+      "data": {
+        "h1": [],
+        "ctas": [
+          "Request A Demo",
+          "Request a demo",
+          "Accept",
+          "Deny"
+        ]
+      }
+    },
+    {
+      "id": "E10",
+      "observedAt": "2026-12-10T07:07:01.634Z",
+      "source": "website",
+      "kind": "derivation",
+      "title": "Monetization: prices $0 · sales-assisted tier",
+      "url": "https://www.headspace.com/",
+      "data": {
+        "prices": [
+          "$0"
+        ],
+        "freePlan": false,
+        "freeTrial": false,
+        "moneyBack": false,
+        "contactSales": true,
+        "perSeat": false,
+        "annualDiscount": false,
+        "lifetimeDeal": false,
+        "usageBased": false,
+        "pricingPageFound": false
+      }
+    },
+    {
+      "id": "E11",
+      "observedAt": "2026-12-10T07:07:02.759Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "App Store: Headspace: Sleep & Meditation — 973,701 ratings, 4.84★",
+      "url": "https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4",
+      "data": {
+        "appId": "493145008",
+        "name": "Headspace: Sleep & Meditation",
+        "seller": "Headspace Inc.",
+        "sellerUrl": "https://www.headspace.com/",
+        "genres": [
+          "Health & Fitness",
+          "Productivity"
+        ],
+        "price": "Free",
+        "ratingCount": 973701,
+        "rating": 4.84206,
+        "firstReleased": "2012-02-02T18:57:49Z",
+        "lastUpdated": "2026-12-08T15:19:40Z",
+        "version": "8.44.1",
+        "releaseNotes": "Thanks for using Headspace! This update includes bug fixes and performance improvements. As always, if you run into any troubles, let us know at help@headspace.com",
+        "description": "Welcome to Headspace, your expert-led guide to mental health, mindfulness, and meditation. Whether you're navigating stress, anxiety, sleep trouble, or life’s ups and downs, Headspace is here to support you. Explore science-backed exercises, courses, and programs that help you build everyday skills to care for your mind. For more support, you have access to licensed therapists, mental health coaches or Ebb, your empathetic AI companion. Headspace is always here, so you can always put your mind first. DAILY MEDITATIONS Discover mental wellness and mindfulness with over 500+ guided meditations. From quick 3-minute mental resets to longer sessions, we'll help you make meditation a daily practice. Meditate, practice mindfulness and relax. Headspace is proven to increase happiness and reduce stress in just 10 days. BETTER SLEEP Headspace helps improve your sleep with expert-led sleep tools, guided sleep meditations, sleep sounds, sleepcasts, and more. Explore sleep music and meditation for sleeping to reduce stress and anxiety. ANXIETY & STRESS RELIEF Headspace is the mental health app here to help you manage your stress through personalized recommendations, guided meditations, and exercises. Learn calming breathwork and breathing techniques to help with panic attacks, anxiety relief and calm. Just 2 weeks of Headspace reduces anxiety. AFFORDABLE THERAPY From finding the right therapist to easy scheduling, Headspace therapy makes it easier to start feeling better. You’ll also get…",
+        "screenshots": 8,
+        "contentRating": "12+"
+      }
+    },
+    {
+      "id": "E12",
+      "observedAt": "2026-12-10T07:07:02.759Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "App Store: Headspace Care (Ginger) — 1,934 ratings, 3.89★",
+      "url": "https://apps.apple.com/us/app/headspace-care-ginger/id515118602?uo=4",
+      "data": {
+        "appId": "515118602",
+        "name": "Headspace Care (Ginger)",
+        "seller": "Ginger.io, Inc.",
+        "sellerUrl": "https://organizations.headspace.com/members",
+        "genres": [
+          "Health & Fitness"
+        ],
+        "price": "Free",
+        "ratingCount": 1934,
+        "rating": 3.894,
+        "firstReleased": "2012-04-24T00:03:02Z",
+        "lastUpdated": "2026-10-28T16:34:14Z",
+        "version": "6.70.6",
+        "releaseNotes": "We’re taking a moment to reintroduce ourselves with a new name: Ginger is now Headspace Care. The app looks a little different, but you’ll still have the same support by your side. Schedule a text chat with a mental health coach who can help with what you’re going through, from work stress to relationships to finding balance. Plus, explore our library of skill-building tools and resources — so you can get the right support in the moments you need it most. Members like you inspire us to find new…",
+        "description": "Ginger is now Headspace Care Headspace Care offers confidential mental health support with live, text-based coaching, video-based therapy and psychiatry, and a library of skill-building resources — all from the privacy of your smartphone. Our coaching model Coaches provide support through real-time, text-based conversations in the app, so you can easily and privately chat with a coach anytime, anywhere. Coaches are available 24/7 for immediate in-the-moment care and via regularly scheduled sessions. We know texting isn’t easy for everyone, which is why we also offer a speech-to-text option. Coaches also help you get the right level of care and can connect you to a Headspace Care therapist or psychiatrist if you need extra support. About our mental health coaches Headspace Care coaches are trained professionals with an advanced degree and/or coaching certification. Headspace Care coaches have at least two years of professional work experience and undergo an additional 100+ hours of specialized training every year. Coaches are full-time employees of Headspace Care, and yes — they’re real people. Therapy and psychiatry When more support is needed, video-based sessions with a licensed therapist and/or psychiatrist are available, with evening and weekend hours. If you feel therapy and psychiatry may be helpful, please reach out to a coach. Guided resources Our in-app library of skill-building resources includes activities, podcasts, videos, articles, and more. New recommendations…",
+        "screenshots": 10,
+        "contentRating": "12+"
+      }
+    },
+    {
+      "id": "E13",
+      "observedAt": "2026-12-10T07:07:03.146Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "Sitemap: 2,728 URLs, 3 programmatic page families, 1 content updates in 90d",
+      "url": "https://www.headspace.com/sitemap.xml",
+      "data": {
+        "totalUrls": 2728,
+        "sections": [
+          {
+            "path": "/content",
+            "count": 1236,
+            "examples": [
+              "/content/workout/wfh-reset/1044",
+              "/content/workout/stress-release/622",
+              "/content/workout/seated-stretch-break/4485",
+              "/content/workout/rise-and-shine/1243"
+            ],
+            "programmatic": true,
+            "freshLast90d": 1236
+          },
+          {
+            "path": "/articles",
+            "count": 1113,
+            "examples": [
+              "/articles/headspace-and-sword-a-new-era-for-mental-health",
+              "/articles/make-friends-as-adult",
+              "/articles/one-in-three-uk-employees-have-checked-out-at-work-and-distrust-their-leaders",
+              "/articles/headspace-expands-specialty-care-ecosystem"
+            ],
+            "programmatic": true,
+            "freshLast90d": 1
+          },
+          {
+            "path": "/(root pages)",
+            "count": 147,
+            "examples": [
+              "/integrations",
+              "/terms-and-conditions-ru",
+              "/terms-and-conditions-pt",
+              "/terms-and-conditions-pl"
+            ],
+            "programmatic": false,
+            "freshLast90d": 69
+          },
+          {
+            "path": "/meditation",
+            "count": 58,
+            "examples": [
+              "/meditation/meditation-for-beginners",
+              "/meditation/body-scan",
+              "/meditation/sleep",
+              "/meditation/quotes"
+            ],
+            "programmatic": true,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/mindfulness",
+            "count": 47,
+            "examples": [
+              "/mindfulness/stop-procrastinating",
+              "/mindfulness/journaling",
+              "/mindfulness/stop-negative-self-talk",
+              "/mindfulness/bouncing-forward-with-resilience"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/work",
+            "count": 29,
+            "examples": [
+              "/work/2021-trends-report",
+              "/work/product-updates",
+              "/work/mindful-performance",
+              "/work/partner-spotlight"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/sleep",
+            "count": 28,
+            "examples": [
+              "/sleep/best-worst-foods-before-bed",
+              "/sleep/why-do-i-wake-up-tired",
+              "/sleep/reset-your-sleep-schedule",
+              "/sleep/stress"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/legal",
+            "count": 21,
+            "examples": [
+              "/legal/language-assistance-accessibility-resources",
+              "/legal/notice-of-availability",
+              "/legal/notice-of-non-discrimination-ja",
+              "/legal/notice-of-non-discrimination-ko"
+            ],
+            "programmatic": false,
+            "freshLast90d": 21
+          },
+          {
+            "path": "/stress",
+            "count": 10,
+            "examples": [
+              "/stress/travel-anxiety",
+              "/stress/tragedy-tragic-events",
+              "/stress/high-cortisol",
+              "/stress/climate-anxiety"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/teachers",
+            "count": 6,
+            "examples": [
+              "/teachers/andy-puddicombe",
+              "/teachers/sam",
+              "/teachers/eve",
+              "/teachers/kessonga"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/partners",
+            "count": 5,
+            "examples": [
+              "/partners/pvolve",
+              "/partners/cocomelon",
+              "/partners/national-park",
+              "/partners/raheem"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/mental-health",
+            "count": 4,
+            "examples": [
+              "/mental-health/uncertainty",
+              "/mental-health/anxiety",
+              "/mental-health/stress",
+              "/mental-health/nurturing-your-mind-and-body-on-your-fertility-journey"
+            ],
+            "programmatic": false,
+            "freshLast90d": 1
+          },
+          {
+            "path": "/integrations",
+            "count": 3,
+            "examples": [
+              "/integrations/oura",
+              "/integrations/apple",
+              "/integrations/apple-watch"
+            ],
+            "programmatic": false,
+            "freshLast90d": 1
+          },
+          {
+            "path": "/app",
+            "count": 3,
+            "examples": [
+              "/app/mindful-families",
+              "/app/fertility-support",
+              "/app/star-wars"
+            ],
+            "programmatic": false,
+            "freshLast90d": 1
+          },
+          {
+            "path": "/buy",
+            "count": 3,
+            "examples": [
+              "/buy/gift",
+              "/buy/black-friday-gift",
+              "/buy/gift-hs"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          }
+        ],
+        "locales": [
+          "xr"
+        ],
+        "patterns": {
+          "comparison": 14,
+          "alternatives": 2,
+          "integrations": 3,
+          "templates": 0,
+          "tools": 0,
+          "glossary": 32,
+          "useCases": 0,
+          "locations": 3,
+          "howTo": 96,
+          "listicles": 17
+        },
+        "blogPostsLast30d": 0,
+        "blogPostsLast90d": 1,
+        "sitemapsRead": [
+          "https://www.headspace.com/sitemap.xml"
+        ]
+      }
+    },
+    {
+      "id": "E14",
+      "observedAt": "2026-12-10T07:07:03.146Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "AI-search stance: has llms.txt; no AI bots blocked",
+      "url": "https://headspace.com/robots.txt",
+      "data": {
+        "robots": {
+          "sitemaps": [
+            "https://www.headspace.com/sitemap.xml"
+          ],
+          "aiBots": {
+            "GPTBot": "unspecified",
+            "OAI-SearchBot": "unspecified",
+            "ChatGPT-User": "unspecified",
+            "ClaudeBot": "unspecified",
+            "Claude-SearchBot": "unspecified",
+            "PerplexityBot": "unspecified",
+            "Google-Extended": "unspecified",
+            "CCBot": "unspecified",
+            "Applebot-Extended": "unspecified",
+            "Bytespider": "unspecified"
+          },
+          "disallowCount": 27
+        },
+        "llmsTxt": "# Mental Health App for Meditation & Sleep - Headspace\n\nLive a healthier, happier, more well-rested life in just a few minutes a day. Get the science-backed mental health app for every moment. Try for free.\n\n## General Information\n\n- [Home] (https://www.headspace.com/): The mental health app for every moment, online therapy, guided meditations, AI Guidance, Sleep Resources, & Expert-led Programs\n- [For You](https://www.headspace.com/app): A personalized section of the app that curates content based on user preferences and needs.\n- [New and popular](https://www.headspace.com/content/topics/100): Highlights the latest and most popular features and content available in the app.\n- [Try for free](https://checkout.headspace.com/checkout): An invitation to experience the app without any initial cost.\n\n## Meditation Resources\n\n- [Meditation](https://www.headspace.com/articles/meditation): A comprehensive section dedicated to various meditation practices and techniques.\n- [Beginning meditation](https://www.headspace.com/content/topics/93): Resources and guidance for those new to meditation.\n- [Meditation techniques](https://www.headspace.com/meditation-101/what-is-meditation): Detailed descriptions of different meditation methods.\n- [How to meditate](https://www.headspace.com/articles/how-to-meditate-in-ten-minutes): Step-by-step instructions for effective meditation practices.\n- [Quick meditations](https://www.headspace.com/content/topics/104): Short meditation sessions designed for "
+      }
+    },
+    {
+      "id": "E15",
+      "observedAt": "2026-12-10T07:07:03.488Z",
+      "source": "hackernews",
+      "kind": "observation",
+      "title": "Hacker News: 10 submissions, best 6 points",
+      "url": "https://hn.algolia.com/?query=headspace.com",
+      "data": [
+        {
+          "title": "How to Relax",
+          "points": 6,
+          "comments": 2,
+          "date": "2020-09-23",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=24569768"
+        },
+        {
+          "title": "2021 toolkit for workplace wellbeing [pdf]",
+          "points": 3,
+          "comments": 0,
+          "date": "2021-11-09",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=29162918"
+        },
+        {
+          "title": "Headspace – Meditation made simple",
+          "points": 2,
+          "comments": 0,
+          "date": "2017-09-09",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=15209392"
+        },
+        {
+          "title": "HeadSpace – Meditation App",
+          "points": 2,
+          "comments": 0,
+          "date": "2016-09-19",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=12533283"
+        },
+        {
+          "title": "Learn Meditation with HeadSpace",
+          "points": 2,
+          "comments": 0,
+          "date": "2016-01-06",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=10849618"
+        },
+        {
+          "title": "Technology: the Middle Way",
+          "points": 1,
+          "comments": 0,
+          "date": "2014-09-23",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=8356097"
+        },
+        {
+          "title": "Headspace - Meditation, the gym membership for the mind",
+          "points": 1,
+          "comments": 0,
+          "date": "2014-07-26",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=8089713"
+        },
+        {
+          "title": "How to use “process goals” when you’re feeling deflated",
+          "points": 1,
+          "comments": 0,
+          "date": "2020-10-16",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=24800654"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "observedAt": "2026-12-10T07:07:04.158Z",
+      "source": "wikidata",
+      "kind": "observation",
+      "title": "Wikidata: Headspace, founded 2010 by Andy Puddicombe",
+      "url": "https://www.wikidata.org/wiki/Q16927669",
+      "data": {
+        "item": "Q16927669",
+        "description": "meditation company",
+        "inception": "2010",
+        "founders": [
+          {
+            "name": "Andy Puddicombe",
+            "role": "Founder",
+            "x": "andypuddicombe",
+            "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Andy%20Puddicombe%20(cropped).jpg?width=256",
+            "wikidata": "https://www.wikidata.org/wiki/Q16214139"
+          }
+        ],
+        "ceos": [],
+        "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Headspace%20text%20logo.png?width=256"
+      }
+    },
+    {
+      "id": "E17",
+      "observedAt": "2026-12-10T07:07:04.158Z",
+      "source": "founders",
+      "kind": "observation",
+      "title": "Founders/leaders: Andy Puddicombe (Founder)",
+      "url": "https://www.google.com/search?q=%22Headspace%22%20founder",
+      "data": [
+        {
+          "name": "Andy Puddicombe",
+          "confidence": "high",
+          "score": 3,
+          "sources": [
+            "wikidata"
+          ],
+          "evidenceUrls": [
+            "https://www.wikidata.org/wiki/Q16214139"
+          ],
+          "role": "Founder",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Andy%20Puddicombe%20(cropped).jpg?width=256",
+          "x": {
+            "handle": "andypuddicombe",
+            "followers": null,
+            "url": "https://x.com/andypuddicombe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "observedAt": "2026-12-10T07:07:04.288Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: 996 App Store ads for Headspace: Schlaf & Meditation in the EU over the last year (31 of 146 sampled still serving)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "appId": "493145008",
+        "appName": "Headspace: Schlaf & Meditation",
+        "developer": "Headspace Inc.",
+        "totalAdsLastYear": 996,
+        "sampled": 146,
+        "liveInSample": 31,
+        "window": {
+          "start": "2025-12-05",
+          "end": "2026-12-05"
+        },
+        "firstImpressionInSample": "2025-12-02",
+        "startedByMonth": {
+          "2026-05": 49,
+          "2025-12": 46,
+          "2026-11": 39,
+          "2026-12": 11,
+          "2026-06": 1
+        },
+        "countries": {
+          "FR": 40,
+          "DE": 30,
+          "NL": 23,
+          "AT": 16,
+          "ES": 16,
+          "SE": 8,
+          "DK": 5,
+          "IE": 4,
+          "BE": 3,
+          "IT": 1
+        },
+        "placements": {
+          "APPSTORE_SEARCH_RESULTS": 146
+        },
+        "formats": {
+          "Icon + Asset Ad": 112,
+          "Icon Ad": 34
+        },
+        "messages": {
+          "Relax, Mindfulness & Wellbeing": 34,
+          "Relax, Stress & Anxiety Relief": 27,
+          "Mental Health, Stress, Anxiety": 19,
+          "Medita, Relájate y Duerme": 16,
+          "Schlafhilfe Stress Achtsamkeit": 15,
+          "Entspannung Stress Atemübungen": 12,
+          "Respire, Relax, Santé & Dormir": 8,
+          "Méditation Sommeil Relaxation": 7,
+          "Entspannung Achtsamkeit Stress": 5,
+          "Méditation, Sommeil, Anxiété": 3
+        },
+        "promotionalTexts": {
+          "Relax with soundscapes, orange and white noise, binaural beats, and meditation music. Heal your mind, improve mental he…": 28,
+          "Unlock deep focus with calming music and science-backed meditations. Block distractions, clear your mind, and boost pro…": 11,
+          "Experience the power of breathwork: manage stress and improve well-being with guided exercises. Try Headspace today for…": 10,
+          "Reduce your stress with mindfulness meditation from Headspace. Start your next chapter today!": 9
+        },
+        "languages": {
+          "en-GB": 80,
+          "de-DE": 32,
+          "fr-FR": 18,
+          "es-ES": 16
+        },
+        "targeting": {
+          "age": 0,
+          "gender": 0,
+          "location": 0,
+          "customerType": 0,
+          "of": 146
+        },
+        "withVideo": 0,
+        "note": "Apple's Ad Repository covers App Store ads served in EU countries only (DSA). Counts outside the EU are unknown."
+      }
+    },
+    {
+      "id": "E19",
+      "observedAt": "2026-12-10T07:07:04.487Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: no ads for app 515118602 in Apple's EU Ad Repository (last year)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "appId": "515118602",
+        "note": "The repository covers EU countries only; ads elsewhere are not visible."
+      }
+    },
+    {
+      "id": "E20",
+      "observedAt": "2026-12-10T07:07:17.178Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO page templates: 5 families sampled (13 pages); /content \"{X} | Headspace\" ×1,236; pages say 0/9 updated in 90d",
+      "url": "https://www.headspace.com/content/sleepcast/moonlit-olympic/8009",
+      "data": {
+        "families": [
+          {
+            "path": "/content",
+            "count": 1236,
+            "pathPattern": "/content/{slug}/{slug}/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X} | Headspace",
+            "h1Pattern": "{X}",
+            "avgWords": 646,
+            "schemaTypes": [
+              "WebPage",
+              "BreadcrumbList",
+              "ListItem"
+            ],
+            "internalLinksAvg": 23,
+            "externalLinksAvg": 0,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://www.headspace.com/content/sleepcast/moonlit-olympic/8009",
+                "title": "Moonlit Olympic - Sleepcast | Headspace",
+                "h1": "Moonlit Olympic",
+                "words": 861,
+                "lastmod": "2026-12-10"
+              },
+              {
+                "url": "https://www.headspace.com/content/mindful-activity/take-your-time/1170",
+                "title": "Take Your Time - Mindful Activity | Headspace",
+                "h1": "Take Your Time",
+                "words": 704,
+                "lastmod": "2026-12-10"
+              },
+              {
+                "url": "https://www.headspace.com/content/focus-music/erykah-badus-playlist/1380",
+                "title": "Erykah Badu's Playlist - Focus Music | Headspace",
+                "h1": "Erykah Badu's Playlist",
+                "words": 374,
+                "lastmod": "2026-12-10"
+              }
+            ]
+          },
+          {
+            "path": "/articles",
+            "count": 1113,
+            "pathPattern": "/articles/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X} - Headspace",
+            "h1Pattern": "{X}",
+            "avgWords": 969,
+            "schemaTypes": [
+              "NewsArticle",
+              "Person",
+              "BreadcrumbList",
+              "ListItem"
+            ],
+            "internalLinksAvg": 74,
+            "externalLinksAvg": 10,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://www.headspace.com/articles/why-does-it-hurt-to-be-unfollowed",
+                "title": "Why Does It Hurt To Be Unfollowed? - Headspace",
+                "h1": "Why does it hurt to be unfollowed?",
+                "words": 1371,
+                "published": "2023-10-13",
+                "modified": "2023-10-13",
+                "lastmod": "2024-01-03"
+              },
+              {
+                "url": "https://www.headspace.com/articles/how-to-get-through-a-bad-hair-day",
+                "title": "A bald man's guide to bad hair days - Headspace",
+                "h1": "A bald man's guide to bad hair days",
+                "words": 868,
+                "published": "2023-10-25",
+                "modified": "2023-11-15",
+                "lastmod": "2023-10-25"
+              },
+              {
+                "url": "https://www.headspace.com/articles/right-amount-meditation",
+                "title": "What’s The Right Amount Of Time To Meditate? - Headspace",
+                "h1": "What’s the right amount of time to meditate?",
+                "words": 668,
+                "published": "2023-10-13",
+                "modified": "2023-10-13",
+                "lastmod": "2023-10-13"
+              }
+            ]
+          },
+          {
+            "path": "/meditation",
+            "count": 58,
+            "pathPattern": "/meditation/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X}",
+            "h1Pattern": "{X}",
+            "avgWords": 1725,
+            "schemaTypes": [
+              "NewsArticle",
+              "Person",
+              "BreadcrumbList",
+              "ListItem"
+            ],
+            "internalLinksAvg": 77,
+            "externalLinksAvg": 11,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://www.headspace.com/meditation/creativity",
+                "title": "Meditation for creativity",
+                "h1": "Meditation for creativity",
+                "words": 1554,
+                "published": "2023-10-16",
+                "modified": "2023-10-16",
+                "lastmod": "2024-04-23"
+              },
+              {
+                "url": "https://www.headspace.com/meditation/stress",
+                "title": "Meditation For Stress - Headspace",
+                "h1": "Meditation for stress",
+                "words": 2275,
+                "published": "2023-10-13",
+                "modified": "2023-10-13",
+                "lastmod": "2023-10-30"
+              },
+              {
+                "url": "https://www.headspace.com/meditation/guided-imagery",
+                "title": "Guided Imagery and Visualization Meditation - Headspace",
+                "h1": "Guided imagery and visualization meditation",
+                "words": 1346,
+                "published": "2023-10-13",
+                "modified": "2024-10-04",
+                "lastmod": "2023-10-13"
+              }
+            ]
+          },
+          {
+            "path": "/mindfulness",
+            "count": 47,
+            "pathPattern": "/mindfulness/{slug}",
+            "programmatic": false,
+            "titlePattern": "{X} - Headspace",
+            "h1Pattern": "{X}",
+            "avgWords": 1929,
+            "schemaTypes": [
+              "NewsArticle",
+              "Person",
+              "BreadcrumbList",
+              "ListItem"
+            ],
+            "internalLinksAvg": 66,
+            "externalLinksAvg": 11,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://www.headspace.com/mindfulness/getting-outside-benefits",
+                "title": "How Getting Outside Can Help You (And Your Mind) Get Fit - Headspace",
+                "h1": "How getting outside can help you (and your mind) get fit",
+                "words": 1412,
+                "published": "2023-10-23",
+                "modified": "2024-04-16",
+                "lastmod": "2024-04-16"
+              },
+              {
+                "url": "https://www.headspace.com/mindfulness/personal-pronouns-inclusive-language",
+                "title": "Mindful Ways To Use Personal Pronouns and Inclusive Language - Headspace",
+                "h1": "Mindful ways to use personal pronouns and inclusive language",
+                "words": 2445,
+                "published": "2023-10-18",
+                "modified": "2023-10-18",
+                "lastmod": "2023-10-18"
+              }
+            ]
+          },
+          {
+            "path": "/work",
+            "count": 29,
+            "pathPattern": "/work/{slug}",
+            "programmatic": false,
+            "titlePattern": "{X} - Headspace",
+            "h1Pattern": "{X}",
+            "avgWords": 1362,
+            "schemaTypes": [
+              "NewsArticle",
+              "Person",
+              "BreadcrumbList",
+              "ListItem"
+            ],
+            "internalLinksAvg": 63,
+            "externalLinksAvg": 8,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://www.headspace.com/work/mindfulness-at-work",
+                "title": "How To Be Mindful At Work - Headspace",
+                "h1": "How to be mindful at work",
+                "words": 1433,
+                "published": "2023-10-30",
+                "modified": "2023-11-17",
+                "lastmod": "2023-11-03"
+              },
+              {
+                "url": "https://www.headspace.com/work/mindful-workplace-award-winners",
+                "title": "Announcing the 2022 Mindful Workplace Award Winners - Headspace",
+                "h1": "Announcing the 2022 Mindful Workplace Award Winners",
+                "words": 1290,
+                "lastmod": "2022-05-05"
+              }
+            ]
+          }
+        ],
+        "freshness": {
+          "sitemapLast90d": 1331,
+          "sitemapWithLastmod": 2728,
+          "sameDayShare": 0.45,
+          "sameDay": "2026-12-10",
+          "pagesWithDates": 9,
+          "pagesUpdatedLast90d": 0,
+          "lastmodLaterThanPage": 2,
+          "lastmodReset": false
+        },
+        "programmaticFamilies": 3,
+        "pagesWithDates": 9,
+        "pagesUpdatedLast90d": 0,
+        "homepage": {
+          "url": "https://headspace.com",
+          "title": "Mental Health App for Meditation & Sleep - Headspace",
+          "h1": "",
+          "words": 828,
+          "schemaTypes": [
+            "SoftwareApplication",
+            "AggregateRating",
+            "Offer",
+            "FAQPage",
+            "Question",
+            "Answer"
+          ],
+          "canonicalSelf": true,
+          "noindex": false,
+          "hreflang": 0,
+          "internalLinks": 104
+        },
+        "pagesFetched": 13,
+        "pagesFailed": 0
+      }
+    },
+    {
+      "id": "E21",
+      "observedAt": "2026-12-10T07:07:17.206Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO keyword map: 10 head terms; top modifiers how to (97), for {persona} (69), vs (17)",
+      "data": {
+        "modifiers": [
+          {
+            "modifier": "how to",
+            "count": 97,
+            "examples": [
+              "/articles/sleep-health-3-how-to-build-a-perfect-wind-down-routine",
+              "/articles/how-to-know-if-therapy-is-working",
+              "/articles/how-to-set-healthy-relationship-boundaries"
+            ]
+          },
+          {
+            "modifier": "for {persona}",
+            "count": 69,
+            "examples": [
+              "/articles/headspace-and-sword-a-new-era-for-mental-health",
+              "/articles/therapy-for-insecurity-in-relationships",
+              "/articles/therapy-for-bipolar-disorder"
+            ],
+            "values": [
+              "mental health",
+              "kids",
+              "better sleep",
+              "pets",
+              "work",
+              "insecurity",
+              "bipolar disorder",
+              "social phobia"
+            ]
+          },
+          {
+            "modifier": "vs",
+            "count": 17,
+            "examples": [
+              "/articles/group-therapy-vs-individual-therapy",
+              "/articles/behavioral-health-vs-mental-health",
+              "/articles/psychotherapy-vs-therapy"
+            ]
+          },
+          {
+            "modifier": "tips",
+            "count": 17,
+            "examples": [
+              "/articles/mental-health-tips-for-wellbeing",
+              "/articles/andys-tips-on-generous-giving",
+              "/mindfulness/holiday-self-care-tips"
+            ]
+          },
+          {
+            "modifier": "best",
+            "count": 16,
+            "examples": [
+              "/sleep/best-worst-foods-before-bed",
+              "/articles/is-laughter-the-best-medicine",
+              "/articles/should-spouse-be-best-friend"
+            ]
+          },
+          {
+            "modifier": "what is",
+            "count": 10,
+            "examples": [
+              "/articles/what-is-attachment-based-therapy",
+              "/articles/what-is-mental-health-coaching",
+              "/articles/what-is-a-psychotherapist"
+            ]
+          },
+          {
+            "modifier": "guide",
+            "count": 10,
+            "examples": [
+              "/articles/individual-therapy-guide",
+              "/work/return-to-work-guide",
+              "/articles/extroverts-guide-to-being-alone"
+            ]
+          },
+          {
+            "modifier": "{year}",
+            "count": 8,
+            "examples": [
+              "/articles/headspace-2025-year-in-review",
+              "/articles/why-you-have-no-idea-what-2016-has-in-store-for-you-and-thats-fine",
+              "/work/2021-trends-report"
+            ]
+          },
+          {
+            "modifier": "free",
+            "count": 7,
+            "examples": [
+              "/articles/headspace-releases-free-mental-health-resources-to-address-escalating-global-stress-and-anxiety",
+              "/articles/romance-free-valentines-day",
+              "/articles/ambitious-work-free-time"
+            ]
+          },
+          {
+            "modifier": "integration",
+            "count": 5,
+            "examples": [
+              "/integrations/oura",
+              "/integrations/apple",
+              "/integrations/apple-watch"
+            ]
+          },
+          {
+            "modifier": "tool / software / app",
+            "count": 5,
+            "examples": [
+              "/app/mindful-families",
+              "/app/fertility-support",
+              "/app/star-wars"
+            ]
+          },
+          {
+            "modifier": "ideas",
+            "count": 4,
+            "examples": [
+              "/articles/4-completely-un-materialistic-gift-ideas",
+              "/articles/fresh-ideas-brainwriting-might-just-need",
+              "/mindfulness/self-care-ideas-for-mom"
+            ]
+          },
+          {
+            "modifier": "online",
+            "count": 3,
+            "examples": [
+              "/articles/is-online-therapy-effective",
+              "/articles/nice-irl-mean-online",
+              "/online-therapy"
+            ]
+          },
+          {
+            "modifier": "AI",
+            "count": 3,
+            "examples": [
+              "/articles/headspace-brings-empathetic-ai-companion-ebb-to-uk-members",
+              "/ai-mental-health-companion",
+              "/ai"
+            ]
+          },
+          {
+            "modifier": "reviews",
+            "count": 3,
+            "examples": [
+              "/articles/headspace-2025-year-in-review",
+              "/articles/punkt-phone-review",
+              "/content/mindful-activity/give-your-kids-a-glowing-review/8449"
+            ]
+          }
+        ],
+        "headTerms": [
+          "moonlit olympic",
+          "why does it hurt to be unfollowed",
+          "meditation for creativity",
+          "getting outside benefits",
+          "how to be mindful at work",
+          "take your time",
+          "a bald man's guide to bad hair days",
+          "meditation for stress",
+          "personal pronouns inclusive language",
+          "announcing the 2022 mindful workplace award winners"
+        ],
+        "urlsScanned": 2728
+      }
+    },
+    {
+      "id": "E22",
+      "observedAt": "2026-12-10T07:07:17.206Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO subdomains: help.headspace.com (1,642 URLs), organizations.headspace.com (272 URLs)",
+      "url": "https://help.headspace.com/hc/sitemap.xml",
+      "data": {
+        "hosts": [
+          {
+            "host": "help.headspace.com",
+            "urls": 1642,
+            "sitemap": "https://help.headspace.com/hc/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "organizations.headspace.com",
+            "urls": 272,
+            "sitemap": "https://organizations.headspace.com/sitemap.xml",
+            "source": "referenced"
+          }
+        ],
+        "withoutSitemap": [
+          "work.headspace.com",
+          "get.headspace.com"
+        ],
+        "checked": [
+          "organizations.headspace.com",
+          "get.headspace.com",
+          "help.headspace.com",
+          "work.headspace.com",
+          "trust.headspace.com",
+          "blog.headspace.com",
+          "docs.headspace.com",
+          "support.headspace.com"
+        ],
+        "totalUrls": 1914
+      }
+    },
+    {
+      "id": "E23",
+      "observedAt": "2026-12-10T07:07:17.206Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO authority: Tranco rank #9,656 on 2026-12-09 (was #10,622 on 2026-11-02)",
+      "url": "https://tranco-list.eu/api/ranks/domain/headspace.com",
+      "data": {
+        "source": "tranco",
+        "domain": "headspace.com",
+        "inTop1M": true,
+        "rank": 9656,
+        "date": "2026-12-09",
+        "rankThen": 10622,
+        "dateThen": "2026-11-02",
+        "best": 9643,
+        "worst": 10884,
+        "days": 38,
+        "note": "Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger."
+      }
+    }
+  ],
+  "unknowns": [
+    {
+      "channel": "paid_tiktok",
+      "reason": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "manualCheck": "https://library.tiktok.com/ads?region=all&adv_name=Headspace"
+    },
+    {
+      "channel": "paid_reddit",
+      "reason": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "manualCheck": "https://www.reddit.com/search/?q=Headspace"
+    },
+    {
+      "channel": "paid_meta",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=Headspace&search_type=keyword_unordered"
+    },
+    {
+      "channel": "paid_google",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://adstransparency.google.com/?region=anywhere&domain=headspace.com"
+    },
+    {
+      "channel": "paid_linkedin",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.linkedin.com/ad-library/search?accountOwner=Headspace"
+    },
+    {
+      "channel": "organic_tiktok",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_instagram",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.instagram.com/headspace/"
+    },
+    {
+      "channel": "organic_youtube",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.youtube.com/user/Getsomeheadspace"
+    },
+    {
+      "channel": "organic_x",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://x.com/Headspace"
+    },
+    {
+      "channel": "organic_linkedin",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.linkedin.com/company/headspaceapp"
+    },
+    {
+      "channel": "community",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "manualCheck": "https://www.reddit.com/search/?q=headspace.com"
+    },
+    {
+      "channel": "reddit_marketing",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "manualCheck": "https://www.reddit.com/search/?q=Headspace"
+    },
+    {
+      "channel": "founder_led",
+      "reason": "SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked",
+      "manualCheck": "https://www.google.com/search?q=%22Headspace%22%20founder%20site%3Alinkedin.com%2Fin"
+    },
+    {
+      "channel": "positioning_history",
+      "reason": "No Wayback Machine snapshots",
+      "manualCheck": "https://web.archive.org/web/*/headspace.com"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"moonlit olympic\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=moonlit%20olympic"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"why does it hurt to be unfollowed\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=why%20does%20it%20hurt%20to%20be%20unfollowed"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"meditation for creativity\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=meditation%20for%20creativity"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"getting outside benefits\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=getting%20outside%20benefits"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"how to be mindful at work\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=how%20to%20be%20mindful%20at%20work"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"take your time\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=take%20your%20time"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /content not available (HTTP 503)",
+      "manualCheck": "https://web.archive.org/web/*/headspace.com/content/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /articles not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/headspace.com/articles/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /meditation not available (HTTP 503)",
+      "manualCheck": "https://web.archive.org/web/*/headspace.com/meditation/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /mindfulness not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/headspace.com/mindfulness/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /work not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/headspace.com/work/*"
+    }
+  ],
+  "sources": [
+    {
+      "source": "website",
+      "status": "ok",
+      "ms": 4428
+    },
+    {
+      "source": "paid",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "social",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "community",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "appstore",
+      "status": "ok",
+      "ms": 1125
+    },
+    {
+      "source": "hackernews",
+      "status": "ok",
+      "ms": 728
+    },
+    {
+      "source": "founders",
+      "status": "ok",
+      "ms": 2524
+    },
+    {
+      "source": "apple_ads",
+      "status": "ok",
+      "ms": 1920
+    },
+    {
+      "source": "wayback",
+      "status": "ok",
+      "ms": 5829
+    },
+    {
+      "source": "seo",
+      "status": "ok",
+      "ms": 15572
+    }
+  ],
+  "credits": {
+    "scrapecreators": null
+  },
+  "content": [
+    {
+      "id": "apple:1f079b875eb6dcef085078acd7efa051",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Schlaf & Meditation — Schlafhilfe Stress Achtsamkeit",
+      "text": "Icon + Asset Ad · search results · AT",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/c7/c6/aac7c691-d6c0-6a8c-5f7f-f6919afe17e4/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-11-28",
+      "status": "active",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "AT",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:210d8d2765b682a44833501e15a49ef8",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Schlaf & Meditation — Schlafhilfe Stress Achtsamkeit",
+      "text": "Icon Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/c7/c6/aac7c691-d6c0-6a8c-5f7f-f6919afe17e4/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-11-28",
+      "status": "active",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "DE",
+        "Icon Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:26fbcaf55ab52866da05d6c759905d98",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sleep & Meditation — Mental Health, Stress, Anxiety",
+      "text": "Icon + Asset Ad · search results · FR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f6/4d/22/f64d2266-8a47-7e72-de01-2e8a43d74f6c/Screen_1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-11-28",
+      "status": "active",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "FR",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:27e09c4649ebcdce6745d5db38fd4562",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sueño y Meditación — Medita, Relájate y Duerme",
+      "text": "Icon + Asset Ad · search results · ES",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/f3/70/f5f37049-933f-da72-67d0-9171e84158c6/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-11-28",
+      "status": "active",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "ES",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:579c54a532fa35fa989d9ffbecfb90c7",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sleep & Meditation — Mental Health, Stress, Anxiety",
+      "text": "Icon + Asset Ad · search results · NL",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/f3/70/f5f37049-933f-da72-67d0-9171e84158c6/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-11-28",
+      "status": "active",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "NL",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:59d4767bcbefd2f21439836f4a137543",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sueño y Meditación — Medita, Relájate y Duerme",
+      "text": "Icon Ad · search results · ES",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/f3/70/f5f37049-933f-da72-67d0-9171e84158c6/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-12-05",
+      "status": "active",
+      "metrics": {
+        "runningDays": 1
+      },
+      "tags": [
+        "ES",
+        "Icon Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:948affda5099532c3015f999b50c863c",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sleep & Meditation — Mental Health, Stress, Anxiety",
+      "text": "Icon + Asset Ad · search results · FR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/53/90/89539029-f34c-8fa7-2332-356d2aa5dc67/screen_1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-11-28",
+      "status": "active",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "FR",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:c236ff8c3ad54f2d6477d1b8cc5e82c6",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace Méditation & Sommeil — Respire, Relax, Santé & Dormir",
+      "text": "Icon + Asset Ad · search results · FR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/23/34/34/23343489-2ac5-54a7-8b3c-d33f3bc7c32a/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-11-28",
+      "status": "active",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "FR",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:cf0f8cab608a4678317c630e46beafd6",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sleep & Meditation — Mental Health, Stress, Anxiety",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/35/8d/ef/358defe8-fb1c-8db5-4c27-256d4db154ea/40518c05-ec0f-4a6d-a4d4-e7d1c77cc1e9_1.png/2778x1284.png",
+      "author": "Headspace Inc.",
+      "date": "2026-12-05",
+      "status": "active",
+      "metrics": {
+        "runningDays": 1
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:3fa3dbf0b2131c8232fe00e975d00606",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace Méditation & Sommeil — Respire, Relax, Santé & Dormir",
+      "text": "Icon Ad · search results · FR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/23/34/34/23343489-2ac5-54a7-8b3c-d33f3bc7c32a/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-12-03",
+      "status": "active",
+      "metrics": {
+        "runningDays": 1
+      },
+      "tags": [
+        "FR",
+        "Icon Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:93493a9164666612a1b5d12a1fd19a29",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sleep & Meditation — Relax, Stress & Anxiety Relief",
+      "text": "Icon + Asset Ad · search results · AT",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f6/4d/22/f64d2266-8a47-7e72-de01-2e8a43d74f6c/Screen_1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-05-30",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 3
+      },
+      "tags": [
+        "AT",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:02f2cac7c918889b3f8c7921c5957cb4",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Mindfulness & Santé — Méditation Sommeil Relaxation",
+      "text": "Icon + Asset Ad · search results · FR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/23/34/34/23343489-2ac5-54a7-8b3c-d33f3bc7c32a/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-05-25",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "FR",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:0fbdc2f6ff4214052cd6d3c4d9c3fbaf",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sleep & Meditation — Relax, Stress & Anxiety Relief",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/35/8d/ef/358defe8-fb1c-8db5-4c27-256d4db154ea/40518c05-ec0f-4a6d-a4d4-e7d1c77cc1e9_1.png/2778x1284.png",
+      "author": "Headspace Inc.",
+      "date": "2026-05-25",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:22bf80d9f5e5cd2b6179c6a38d3d4de7",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Sleep & Meditation — Relax, Stress & Anxiety Relief",
+      "text": "Icon + Asset Ad · search results · NL",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/71/d4/ef/71d4efce-be48-9ea8-807d-30bc2a1a5bd9/ce31721f-4ecc-4ff4-8ca2-08f310f187ea_Screen_1.1.jpg/2796x1290.jpg",
+      "author": "Headspace Inc.",
+      "date": "2026-05-25",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "NL",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:53195524f887b7641c37622f52e19da2",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Schlaf & Meditation — Entspannung Stress Atemübungen",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/c7/c6/aac7c691-d6c0-6a8c-5f7f-f6919afe17e4/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-05-25",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E18"
+    },
+    {
+      "id": "apple:8e89842b3cc29e3fb7ac741c4e3567a3",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Headspace: Schlaf & Meditation — Entspannung Stress Atemübungen",
+      "text": "Icon Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/c7/c6/aac7c691-d6c0-6a8c-5f7f-f6919afe17e4/1.png/2796x1290.png",
+      "author": "Headspace Inc.",
+      "date": "2026-06-01",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 1
+      },
+      "tags": [
+        "DE",
+        "Icon Ad"
+      ],
+      "evidence": "E18"
+    }
+  ],
+  "identity": {
+    "logo": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/8a/17/8b8a17cc-56aa-8941-53bf-91ad299641c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+    "logos": [
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/8a/17/8b8a17cc-56aa-8941-53bf-91ad299641c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/c8/86/0fc88629-e18e-e370-85ec-36f84f5d2465/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Headspace%20text%20logo.png?width=256",
+        "source": "wikidata"
+      },
+      {
+        "url": "https://static-2.headspace.com/4NcF0eXixKLYQFKIQ0pXWV/802a953e11a4f70ef3c5aaf8df27dbfc/Headspace_Opengraph.png?ixlib=js-3.8.0",
+        "source": "og-image"
+      },
+      {
+        "url": "https://www.google.com/s2/favicons?sz=128&domain=headspace.com",
+        "source": "favicon",
+        "size": 128
+      }
+    ],
+    "founders": [
+      {
+        "name": "Andy Puddicombe",
+        "confidence": "high",
+        "score": 3,
+        "sources": [
+          "wikidata"
+        ],
+        "evidenceUrls": [
+          "https://www.wikidata.org/wiki/Q16214139"
+        ],
+        "role": "Founder",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Andy%20Puddicombe%20(cropped).jpg?width=256",
+        "x": {
+          "handle": "andypuddicombe",
+          "followers": null,
+          "url": "https://x.com/andypuddicombe"
+        }
+      }
+    ]
+  }
+}

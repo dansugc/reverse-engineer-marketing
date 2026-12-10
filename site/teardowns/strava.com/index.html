@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'sha256-8t+VH6UR8eHmZaWdvzr8hW+NtH9AnfSMwPdQTF1S15U='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How Strava does marketing: ads, SEO, social (December 2026)</title>
+<meta name="description" content="A free, self-serve mobile app whose installs are captured through scaled Apple Search Ads and sign-up CTAs, sitting on a legacy asset of indexable…">
+<link rel="canonical" href="https://dansugc.github.io/reverse-engineer-marketing/teardowns/strava.com/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Strava does marketing: ads, SEO, social (December 2026)">
+<meta property="og:description" content="A free, self-serve mobile app whose installs are captured through scaled Apple Search Ads and sign-up CTAs, sitting on a legacy asset of indexable…">
+<meta property="og:url" content="https://dansugc.github.io/reverse-engineer-marketing/teardowns/strava.com/">
+<meta property="og:image" content="https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8">
+<meta property="og:site_name" content="REM: Reverse Engineer Marketing">
+<meta property="article:published_time" content="2026-12-10T07:09:27.534Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Strava does marketing: ads, SEO, social (December 2026)">
+<meta name="twitter:description" content="A free, self-serve mobile app whose installs are captured through scaled Apple Search Ads and sign-up CTAs, sitting on a legacy asset of indexable…">
+<meta name="twitter:image" content="https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8">
+<meta name="generator" content="reverse-engineer-marketing 0.2.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Strava does marketing: ads, SEO, social (December 2026)","description":"A free, self-serve mobile app whose installs are captured through scaled Apple Search Ads and sign-up CTAs, sitting on a legacy asset of indexable…","datePublished":"2026-12-10T07:09:27.534Z","dateModified":"2026-12-10T07:09:27.534Z","mainEntityOfPage":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/strava.com/","url":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/strava.com/","image":"https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8","about":{"@type":"Organization","name":"Strava","url":"https://strava.com"},"author":{"@type":"Organization","name":"REM (Reverse Engineer Marketing)","url":"https://github.com/dansugc/reverse-engineer-marketing"},"publisher":{"@type":"Organization","name":"DansUGC","url":"https://dansugc.com"}}</script>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--surface-2:#f1f1ee;--border:#e4e4df;--text:#171717;--muted:#6b6b66;--faint:#9a9a94;--accent:#ff4f00;--accent-soft:#fff0e8;--ok:#15803d;--warn:#b45309;--radius:14px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0c;--surface:#161615;--surface-2:#1d1d1b;--border:#2a2a27;--text:#ededea;--muted:#a3a39d;--faint:#6f6f69;--accent:#ff6a24;--accent-soft:#2a1608;--ok:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+.nav{font-size:14px;margin-bottom:18px;display:inline-block}
+header.hero{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.logo,.logo-fallback{width:56px;height:56px;border-radius:14px;flex:none;object-fit:contain;background:var(--surface-2);border:1px solid var(--border)}
+.logo-fallback{display:grid;place-items:center;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.logo-fallback[hidden],.logo[hidden]{display:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.summary{font-size:18px;color:color-mix(in srgb,var(--text) 85%,var(--muted));margin:18px 0 22px;max-width:760px;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.stats span{font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 11px}
+.stats b{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3.5vw,36px);margin:0 0 18px}
+.card>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:22px;letter-spacing:-.5px;margin:36px 0 12px;padding-top:20px;border-top:1px solid var(--border)}
+h3{font-size:17px;margin:26px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+.report>:first-child{margin-top:0;padding-top:0;border-top:0}
+.report p,.report li{color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+ul,ol{padding-left:22px}li{margin:5px 0}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+pre{background:var(--surface-2);padding:14px;border-radius:10px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.table{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.muted{color:var(--muted);font-size:14px}
+.status{font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-active{color:var(--ok)}.s-likely{color:var(--accent)}.s-dormant{color:var(--warn)}.s-none,.s-unknown{color:var(--faint)}
+.bars{display:inline-flex;gap:3px}.bars i{width:14px;height:6px;border-radius:3px;background:var(--border)}.bars i.on{background:var(--accent)}
+.cites{white-space:nowrap}
+.cite{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:600 11.5px/18px ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:1px;text-decoration:none}
+.cite:hover{text-decoration:none;filter:brightness(.95)}.cite[aria-expanded=true]{background:var(--accent);color:#fff}
+.cite:focus-visible,.ev summary:focus-visible,.ev-close:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ev-inline{margin:10px 0 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:var(--bg);padding:12px 14px}
+.ev-head{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:6px}
+.ev-close{margin-left:auto;flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.ev-inline pre{max-height:320px}
+.ev-meta{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+details.ev{border-top:1px solid var(--border)}
+details.ev summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;font-size:14px;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"▸";color:var(--faint);width:10px;flex:none}
+details.ev[open] summary::before{content:"▾"}
+details.ev .ev-body{padding:0 0 14px 20px}
+details.ev:target{background:var(--accent-soft);border-radius:8px}
+.eid{font:600 12px/22px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);flex:none;min-width:34px}
+.et{min-width:0}
+.unknowns li{margin:8px 0}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.post{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);background:var(--bg);padding:0 0 12px}
+.post:hover{text-decoration:none;border-color:var(--faint)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface-2)}
+.post>span,.post>b{padding:0 12px}.post .pl{font-size:12px;color:var(--muted);padding-top:10px}.post b{font-size:14px;line-height:1.35}
+.post .tx{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.post .st{font-size:12px;color:var(--faint)}
+.cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));margin:0 0 18px}
+.cta b{display:block}.cta span{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{text-decoration:none;opacity:.9}
+footer{margin-top:28px;color:var(--muted);font-size:13.5px;text-align:center}
+footer p{margin:4px 0}
+@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}
+.scorecard thead{display:none}.scorecard,.scorecard tbody{display:block}.scorecard tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.scorecard td{border:0;padding:0}.scorecard td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:14px}.scorecard td:nth-child(5){grid-column:1/-1}}
+@media print{
+:root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f2;--border:#ddd;--text:#111;--muted:#555;--faint:#777;--accent:#c2410c;--accent-soft:#fff3ec}
+body{font-size:12pt}.wrap{max-width:none;padding:0}.card{border:0;padding:0;margin-bottom:12pt}.nav,.ev-close,.cta{display:none}
+details.ev{break-inside:avoid}pre{white-space:pre-wrap;max-height:none}a{color:inherit}.report a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#777;word-break:break-all}
+h2{break-after:avoid}.posts{display:none}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="nav" href="../../">← All teardowns</a>
+<header class="hero"><img class="logo" src="https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8" data-next="https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-152x152.png?v=dLlWydWlG8 https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-144x144.png?v=dLlWydWlG8 https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-120x120.png?v=dLlWydWlG8 https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-114x114.png?v=dLlWydWlG8" alt="Strava logo" width="56" height="56" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>S</span><div><h1>How Strava does marketing</h1><p class="sub">strava.com · teardown from 2026-12-10 · public evidence only</p></div></header>
+<p class="summary">A free, self-serve mobile app whose installs are captured through scaled Apple Search Ads and sign-up CTAs, sitting on a legacy asset of indexable user-generated club pages. Most other channels (Meta, Google, TikTok, Reddit, organic social) were not checked in this run, so this is a partial picture.</p>
+<div class="stats"><span><b>20</b> evidence items</span><span><b>17</b> unknowns</span><span><b>16</b> posts &amp; ads</span><span>Likely engines: <b>Paid · Apple Search Ads, SEO, App stores, Launches (HN / PH)</b></span><span>Harness <b>v4</b></span></div>
+<section class="card" id="scorecard"><h2>Channel scorecard</h2><p class="muted">Deterministic, no AI: what was observed per channel, with the evidence behind each row.</p><div class="table"><table class="scorecard"><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td><b>Paid · Apple Search Ads</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>2,722 App Store ads in the EU last year, 50 live in sample</td><td class="cites"><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a></td></tr><tr><td><b>SEO</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>50,000 indexed URLs (+6,141 on subdomains), 1 programmatic families (lead /clubs: &quot;{X} | Strava&quot;); 0 content updates/90d; rankings not checked</td><td class="cites"><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></td></tr><tr><td><b>App stores</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>App Store: Strava: Run, Bike, Walk — 383,188 ratings, 4.81★; Google Play: Strava: Run, Bike, Walk — 100M+ downloads</td><td class="cites"><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a></td></tr><tr><td><b>Launches (HN / PH)</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></td><td>Hacker News: 52 submissions, best 258 points</td><td class="cites"><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></td></tr><tr><td><b>Paid · Meta</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Meta Pixel installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>Paid · Google</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Google Ads conversion tag installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>Paid · Reddit</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Reddit Pixel installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>Paid · TikTok</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>TikTok Pixel installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>Reddit marketing</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>SCRAPECREATORS_API_KEY not set — Reddit not checked</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>AI search (GEO)</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>no llms.txt; blocks GPTBot, ClaudeBot, Google-Extended</td><td class="cites"><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td><b>Affiliate / referral</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No affiliate program found</td><td class="cites"><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr><tr><td><b>Sales-led motion</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>Self-serve only</td><td class="cites"><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr></tbody></table></div></section>
+<section class="card report" id="report"><h2 id="tl-dr">TL;DR</h2>
+<ul><li><strong>App Store search is the one confirmed paid engine.</strong> Apple&#39;s EU repository shows 2,722 App Store ads over the last year, with 50 of 122 sampled still serving <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Likely this works because it intercepts people already searching for a tracker, and the listing carries 383,188 ratings at 4.81★ <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>One message won, and it is the social one.</strong> &quot;Track &amp; share with friends&quot; appears on 91 of 122 sampled ads, with local-language variants in Dutch, Spanish and Swedish <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. The homepage H1 is &quot;Community-Powered Motivation&quot; and an H2 reads &quot;Join for the tracking, stay for the community.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Probably the pitch is the network, not the tracker.</li><li><strong>The product is the top of the funnel.</strong> The app is free on the App Store and has 100M+ downloads on Google Play <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>. Homepage CTAs are &quot;Sign Up&quot;, &quot;Get the App&quot; and &quot;Join us for free.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. The subscription is sold afterwards: release notes end with &quot;Available to subscribers.&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>User-generated club pages are a large, old SEO surface.</strong> 49,999 of the 50,000 sitemap URLs are <code>/clubs/{slug}</code> pages titled &quot;{X} | Strava&quot; <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. None were updated in the last 90 days and sampled lastmods are from 2016 <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. Rankings were not checked, so its current pull is unproven <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Four more ad pixels are installed but unconfirmed.</strong> Meta, Google Ads, TikTok, Reddit and Floodlight/DV360 tags all fire from one GTM container <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. That shows intent or past use, not current spend; the ad libraries were not checked <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li></ul>
+<h2 id="channel-scorecard">Channel scorecard</h2>
+<div class="table"><table><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td>Apple Search Ads</td><td>active</td><td>3</td><td>2,722 App Store ads in the EU in the last year; 50 of 122 sampled still serving; 118 of 122 in search results</td><td><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a></td></tr><tr><td>App Store / Play</td><td>active</td><td>3</td><td>iOS: 383,188 ratings, 4.81★, live since 2011, updated 2026-12-09. Google Play: 100M+ downloads</td><td><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a></td></tr><tr><td>SEO</td><td>active</td><td>3</td><td>50,000 sitemap URLs, 49,999 of them <code>/clubs/{slug}</code>; 6,141 more on subdomains; 0 updates in 90 days; rankings not checked</td><td><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></td></tr><tr><td>Launches (Hacker News)</td><td>active</td><td>2</td><td>52 submissions, best 258 points (2014 heatmap); none are Show HN</td><td><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></td></tr><tr><td>Paid Meta</td><td>likely</td><td>1</td><td>Meta Pixel in GTM; ad library not checked</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Paid Google</td><td>likely</td><td>1</td><td>Google Ads tag AW-982294032 plus Floodlight/DV360 in GTM; transparency centre not checked</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Paid TikTok</td><td>likely</td><td>1</td><td>TikTok Pixel in GTM; no ad library confirmation</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Paid Reddit / Reddit marketing</td><td>likely</td><td>1</td><td>Reddit Pixel in GTM; Reddit itself not checked</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>AI search (GEO)</td><td>none</td><td>0</td><td>No llms.txt; GPTBot, ClaudeBot and Google-Extended blocked</td><td><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td>Founder-led</td><td>unknown</td><td>0</td><td>Founders named via Wikidata; audience and posting not checked</td><td><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a></td></tr><tr><td>Affiliate</td><td>none</td><td>0</td><td>No affiliate program or tracking tool found client-side</td><td><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr><tr><td>Sales-led</td><td>none</td><td>0</td><td>Consumer funnel is self-serve; a separate business.strava.com exists (85 URLs)</td><td><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td>Lifecycle</td><td>unknown</td><td>0</td><td>No email tool visible client-side (most run server-side)</td><td><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr></tbody></table></div>
+<h2 id="the-engine">The engine</h2>
+<p><strong>Entry offer:</strong> a free app. It is &quot;Free&quot; on the App Store, and the homepage says &quot;Join us for free.&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</p>
+<p><strong>Main CTA:</strong> account creation, not a demo or a pricing page. The homepage repeats &quot;Sign Up&quot;, &quot;Sign Up With Google&quot;, &quot;Sign Up With Apple&quot;, &quot;Sign Up With Email&quot; and &quot;Get the App&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</p>
+<p><strong>The loop the evidence supports:</strong></p>
+<ol><li><strong>Demand capture.</strong> Apple Search Ads put the listing in front of App Store searchers across at least 10 EU markets <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Landing page.</strong> The App Store listing is the landing page for those ads, with &quot;App Store Award Winner -Apple Watch App of the Year&quot; and 383,188 ratings as proof <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Activation.</strong> Users join free and record activities; the description leads with &quot;Record everything – runs, rides, hikes, yoga and over 50+ other sport types&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Network content.</strong> Users create clubs, and each club becomes an indexable public page on strava.com <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. Likely these pages pull in club members and searchers of club names, but this is unverified because rankings were not checked <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Monetization.</strong> A subscription upsell sits on top: &quot;Here&#39;s how a Strava subscription takes your experience to the next level.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Retention messaging.</strong> Likely product shipping doubles as marketing: the app is on version 493.0.0, was updated the day before this report, and App Store ad promo text announces new features <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li></ol>
+<p>Whether Meta, Google, TikTok or Reddit ads feed the same loop is unknown; only the pixels are visible <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</p>
+<h2 id="paid">Paid</h2>
+<h3 id="apple-search-ads-confirmed">Apple Search Ads (confirmed)</h3>
+<ul><li><strong>Volume:</strong> 2,722 ads in the EU repository for the window 2025-12-05 to 2026-12-05 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. In the sample of 122, 50 are still serving (41%) <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Counts outside the EU are unknown <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Launch pattern:</strong> sampled ads started in bursts: 22 in 2025-12, 50 in 2026-06, 38 in 2026-11 and 12 so far in 2026-12 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Probably these are campaign refreshes rather than continuous testing.</li><li><strong>Longest runners:</strong> the earliest first impression in the sample is 2025-12-02 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. The bundle does not say which individual ads are still live, so no specific 60+ day winner can be named <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Placement:</strong> 118 of 122 sampled ads run in search results and 4 in the Search tab <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. This is intent capture, not browse inventory.</li><li><strong>Formats:</strong> 90 &quot;Icon + Asset Ad&quot; and 32 &quot;Icon Ad&quot;; 48 of 122 include video <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Messages (subtitles), quoted from the sample <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>:</strong><ul><li>&quot;Track &amp; share with friends&quot; (91)</li><li>&quot;Erleben. Aufzeichnen. Teilen.&quot; (12)</li><li>&quot;Houd bij en deel met vrienden&quot; (6)</li><li>&quot;Registra y comparte con amigos&quot; (5)</li><li>&quot;Suivez vos activités sportives&quot; (5)</li><li>&quot;Registrera och dela med vänner&quot; (3)</li></ul></li><li><strong>Reading the messages:</strong> one line dominates and most local versions carry the same track-and-share idea <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Likely message testing is settled.</li><li><strong>Promo text is product news, not discounts</strong> <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>:<ul><li>&quot;New! Subscribers with Suunto watches can receive real-time notifications when entering a Strava segment…&quot; (32)</li><li>&quot;We heard you loud and clear! You can now set default gear (like walking shoes) by sport…&quot; (17)</li></ul></li><li><strong>Markets in the sample:</strong> NL 17, FI 17, GR 16, AT 16, DK 15, SE 14, IE 12, ES 5, DE 5, FR 5 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Language:</strong> 91 of 122 ads are en-GB <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Probably smaller markets get the English creative, while German, Spanish, French, Dutch and Swedish get localized subtitles <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Targeting:</strong> broad. No sampled ad uses age, gender or location targeting; 5 of 122 use customer-type targeting <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Target user:</strong> likely anyone searching the App Store for run, ride or walk tracking; the EU listing name itself is localized (&quot;Strava: spring, cykla, vandra&quot;) <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li></ul>
+<h3 id="meta-google-tiktok-reddit-programmatic-pixels-only">Meta, Google, TikTok, Reddit, programmatic (pixels only)</h3>
+<ul><li>Meta Pixel, Google Ads tag (AW-982294032), TikTok Pixel, Reddit Pixel and Google Floodlight/DV360 are all in GTM-TP845S <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li>No ad library was checked for any of them, so creatives, hooks, volumes and landing pages are unknown <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li>Floodlight/DV360 suggests programmatic display or video has probably been bought at some point <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li>No AppsFlyer, Adjust or Branch tag was seen on the website <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>. That says nothing about SDKs inside the app.</li><li>The only tagged homepage links are internal referrals to <code>/bulk-subscriptions</code> (source &quot;subsfooter&quot;) and business.strava.com (source &quot;footer&quot;) <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. No paid UTM naming is visible.</li></ul>
+<h3 id="linkedin">LinkedIn</h3>
+<p>Not checked <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</p>
+<h2 id="organic-social">Organic social</h2>
+<ul><li>The site links X (@strava), Instagram (@strava), LinkedIn (strava-inc.), Facebook and GitHub <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li>The about-page footer also lists &quot;Youtube&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>. No YouTube or TikTok handle was captured, so those accounts are unknown rather than absent <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li>Cadence, reach, formats and top hooks were not collected for any platform. Whether organic winners are reused as ads is unknown.</li></ul>
+<h2 id="seo-ai-search">SEO &amp; AI search</h2>
+<p><strong>The template.</strong></p>
+<ul><li>One programmatic family: <code>/clubs/{slug}</code>, 49,999 URLs <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>Title pattern &quot;{X} | Strava&quot;, H1 &quot;{X}&quot;, where X is the user-given club name <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>Pages are thin: 119 words on average, <code>Organization</code> schema, 26 internal links, 7 external links and 28 hreflang alternates per page <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>All 3 sampled pages are indexable, with no noindex and no canonical pointing elsewhere <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>The sitemap holds exactly 50,000 URLs <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. That is probably a cap, so treat the club count as a floor.</li></ul>
+<p><strong>Launch and growth.</strong></p>
+<ul><li>The Wayback timeline for <code>/clubs</code> timed out, so its launch date is unknown.</li><li>The sitemap files sit under a path dated 2018-05-10, and sampled lastmods are October 2016 <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. Likely the sitemap has not been regenerated in years.</li></ul>
+<p><strong>Rankings.</strong></p>
+<ul><li>Not checked <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li>The only head terms extracted are club names: &quot;單車甜心 cycle sweety asia&quot; and &quot;rss murfreesboro poolees&quot; <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li>Likely this family captures long-tail searches for club and group names, not category terms like &quot;running app&quot;. That is a target, not a verified result.</li><li>The scorecard rates SEO 3 on indexed size <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. Read that as surface area, not proven ranking strength.</li></ul>
+<p><strong>Competitors.</strong> Unknown; no SERP data.</p>
+<p><strong>Keyword map.</strong></p>
+<ul><li>No comparison, alternatives, integrations, templates, tools or location pages appear in the sitemap <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li>The only modifier found is <code>{year}</code> (2 URLs, e.g. <code>/clubs/2020</code>, <code>/clubs/2026</code>), which are probably club slugs, not a real pattern <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li></ul>
+<p><strong>Freshness.</strong></p>
+<ul><li>The sitemap shows 0 URLs updated in the last 90 days out of 46,731 with a lastmod <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>None of the sampled pages carries its own date, so page-level freshness is 0 of 0 <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>It is not a mass reset: only 1% of URLs share the same day <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>This is a legacy asset, not a publishing program <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li></ul>
+<p><strong>Off-domain surface.</strong> Subdomain sitemaps add 6,141 URLs <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>:</p>
+<div class="table"><table><thead><tr><th>Host</th><th>URLs</th></tr></thead><tbody><tr><td>support.strava.com</td><td>5,730</td></tr><tr><td>stories.strava.com</td><td>163</td></tr><tr><td>press.strava.com</td><td>103</td></tr><tr><td>business.strava.com</td><td>85</td></tr><tr><td>partners.strava.com</td><td>60</td></tr></tbody></table></div>
+<p>The help centre is the biggest content library Strava writes itself <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>.</p>
+<p><strong>Authority.</strong> Tranco rank is #2,029 on 2026-12-09, against #1,996 on 2026-11-02, within a 38-day range of #1,959 to #2,073 <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. That is flat. It is a popularity proxy, not traffic.</p>
+<p><strong>Money pages.</strong> Not collected. The homepage title targets the category: &quot;Strava | Running, Cycling &amp; Hiking App - Train, Track &amp; Share&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</p>
+<p><strong>AI search.</strong></p>
+<ul><li>No llms.txt <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li>robots.txt blocks GPTBot, ClaudeBot and Google-Extended; OAI-SearchBot, ChatGPT-User, PerplexityBot and others are unspecified <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li>robots.txt has 44 disallow rules <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li>Likely this is a data-protection stance against model training, not a play for AI citations <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li></ul>
+<p><strong>Copy this first.</strong></p>
+<ul><li>Build a public, indexable page for every user-created group or object: path <code>/clubs/{id}</code>, title &quot;{Name} | Brand&quot;, H1 &quot;{Name}&quot; <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>Strava has 49,999+ of these with about 26 internal links each and hreflang across 28 locales <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>Study <a href="https://www.strava.com/clubs/234144" rel="noopener noreferrer" target="_blank">https://www.strava.com/clubs/234144</a>, <a href="https://www.strava.com/clubs/229541" rel="noopener noreferrer" target="_blank">https://www.strava.com/clubs/229541</a> and <a href="https://www.strava.com/clubs/229999" rel="noopener noreferrer" target="_blank">https://www.strava.com/clubs/229999</a> <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>Verify the family ranks before investing; that evidence is missing here <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li>Strava blocks AI training crawlers; decide your own stance on purpose <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li></ul>
+<h2 id="founders-people">Founders &amp; people</h2>
+<ul><li><strong>Michael Horvath, Founder.</strong> High confidence per the bundle; the source is Wikidata only <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Mark Gainey, Founder.</strong> High confidence per the bundle; the source is Wikidata only <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>Wikidata gives the company&#39;s inception as 2009 and lists no CEO <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li><li>The about page exposed no people or LinkedIn profiles <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li>Audience size, posting cadence and topics were not checked, so founder-led distribution is unknown.</li></ul>
+<h2 id="reddit">Reddit</h2>
+<ul><li>A Reddit Pixel is installed, which means Reddit ads have been tested or run at some point <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li>Reddit itself was not checked <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. Brand or founder replies, an owned subreddit, recommendation threads, Google-ranking threads and sentiment are all unknown.</li></ul>
+<h2 id="community-launches">Community &amp; launches</h2>
+<p><strong>Hacker News.</strong> 52 submissions and no Show HN posts <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. Attention comes from data products and news, not launches:</p>
+<ul><li>&quot;Global heatmap of cycling and running routes&quot;: 258 points, 139 comments, 2014-05-02 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li>&quot;The World&#39;s Athletic Activity Mapped&quot;: 77 points, 2017-11-24 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li>&quot;Addressing the recent attention focused on Strava and our global heatmap&quot;: 52 points, 66 comments, 2018-01-31 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li>Engineering posts (&quot;Mesos at Strava&quot;, &quot;How Strava Merges Code (Butler Merge Queue)&quot;) got 5 points each <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li></ul>
+<p>Likely the lesson is that visualizations of aggregate user data earn tech-audience attention that engineering blog posts do not <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. The heatmap also drew critical attention that the company answered publicly in 2018 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. The top sampled items are all from 2014–2018; nothing recent appears in the sample <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</p>
+<p><strong>Owned community.</strong></p>
+<ul><li>The product is the community: clubs are public pages in the tens of thousands <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>No Discord, Slack or forum link was captured <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li>A partners subdomain (60 URLs) and a GitHub org exist <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a><a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>. Probably they serve a developer and partner ecosystem, but their content was not read.</li></ul>
+<p><strong>Product Hunt and ambassador programs.</strong> Not checked.</p>
+<h2 id="funnel-monetization">Funnel &amp; monetization</h2>
+<ul><li><strong>Entry:</strong> free account and free app <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. The automated check flagged no free plan and no pricing page, but the copy &quot;Join us for free.&quot; and the App Store price &quot;Free&quot; indicate a free tier <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Pricing:</strong> no public prices were found, so the subscription price and any trial length are unknown <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. A &quot;Try&quot; CTA exists on the homepage; what it tries is not visible <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Upsell:</strong> a subscription pitched from the homepage, with new features gated to it <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. The HYROX and guided-series release notes end with &quot;Available to subscribers.&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Subscription variants:</strong> the footer lists Family Plan, Bulk Subscriptions, Student Discount, &quot;Teacher, Military &amp; Medical Discount (US Only)&quot; and &quot;Send a Gift&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>. Likely these are segmented price points to widen conversion without discounting the main plan.</li><li><strong>Motion:</strong> self-serve for consumers, with no contact-sales signal on the main site <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. business.strava.com (85 URLs) and <code>/bulk-subscriptions</code> point to a separate B2B line whose motion was not examined <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>.</li><li><strong>Sign-up friction:</strong> Google, Apple and email sign-up are offered directly on the homepage <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Social proof:</strong> none detected on the homepage <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. On the App Store it is the award line and 383,188 ratings at 4.81★ <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. The meta description claims &quot;millions of runners, cyclists, hikers, walkers&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Lifecycle:</strong> no email or CRM tool is visible client-side, so it is unknown <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li><li><strong>Affiliate or referral:</strong> none found <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li><li><strong>Experimentation tools:</strong> none seen client-side; only GTM and Next.js were detected <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li></ul>
+<h2 id="positioning-over-time">Positioning over time</h2>
+<ul><li>No Wayback snapshots were retrieved, so the homepage history is unknown.</li><li>Current positioning is community first: &quot;Community-Powered Motivation&quot; and &quot;Join for the tracking, stay for the community.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li>The app name is &quot;Strava: Run, Bike, Walk&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. The description puts strength training second, right after &quot;Record everything&quot;, and the latest release adds Hybrid Racing/HYROX and &quot;Strength for Runners&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Probably Strava is widening from run and ride into gym and hybrid training. This is inferred from the current listing only, not from a dated change <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>&quot;Powered by AI, Athlete Intelligence&quot; is now part of the listing pitch <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li></ul>
+<h2 id="steal-this-playbook">Steal this playbook</h2>
+<ol><li><strong>Make the entry free and the CTA account creation.</strong> Put Google, Apple and email sign-up on the homepage, with no pricing gate in front <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Run App Store search ads before anything else if you are an app.</strong> Stay in search results (118 of 122 for Strava) and keep targeting broad (117 of 122 had no audience targeting) <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Test 5–6 subtitles, then consolidate on the winner.</strong> Strava&#39;s sample shows six, with one on 75% of ads. Lead with the social benefit: &quot;Track &amp; share with friends&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Localize the subtitle for your biggest languages only.</strong> Strava does German, Dutch, Spanish, French and Swedish, and runs English creative elsewhere (91 of 122) <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Use an asset format and video.</strong> Favour &quot;Icon + Asset&quot; (74% of Strava&#39;s sample) and add video to roughly 4 in 10 ads <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Use promo text for shipped features and &quot;we heard you&quot; updates, not discounts.</strong> Example: &quot;We heard you loud and clear! You can now set default gear…&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Ship visibly and gate new features to the paid tier.</strong> Close release notes with a line like &quot;Available to subscribers.&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Turn every user-created group into an indexable page.</strong> Use <code>/clubs/{id}</code>, title &quot;{Name} | Brand&quot;, about 26 internal links and hreflang; Strava has 49,999+ <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. Check after 30 days that they rank.</li><li><strong>Add segmented subscription offers.</strong> Family, student, teacher/military/medical, gift and bulk each get their own footer link <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Publish one data visualization built from aggregate user data.</strong> Strava&#39;s heatmap got 258 HN points against 5 for engineering posts <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. Review privacy first, since the heatmap also drew critical attention in 2018 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li></ol>
+<h2 id="unknowns-how-to-check">Unknowns &amp; how to check</h2>
+<ul><li><strong>Meta ads:</strong> only the pixel was seen; the library was not checked. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Strava&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Strava&amp;search_type=keyword_unordered</a></li><li><strong>Google ads:</strong> conversion tag and Floodlight only. <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=strava.com" rel="noopener noreferrer" target="_blank">https://adstransparency.google.com/?region=anywhere&amp;domain=strava.com</a></li><li><strong>TikTok ads:</strong> pixel only; there is no global ad library API. <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Strava" rel="noopener noreferrer" target="_blank">https://library.tiktok.com/ads?region=all&amp;adv_name=Strava</a></li><li><strong>Reddit ads:</strong> pixel only; Reddit&#39;s ad library was shut down. <a href="https://www.reddit.com/search/?q=Strava" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=Strava</a></li><li><strong>Reddit marketing and community:</strong> not checked. <a href="https://www.reddit.com/search/?q=strava.com" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=strava.com</a></li><li><strong>LinkedIn ads:</strong> not checked. <a href="https://www.linkedin.com/ad-library/search?accountOwner=Strava" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/ad-library/search?accountOwner=Strava</a></li><li><strong>Apple Search Ads outside the EU:</strong> the repository is EU-only, so US and other markets are unknown <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">https://adrepository.apple.com/</a></li><li><strong>Instagram:</strong> account found, no stats. <a href="https://www.instagram.com/strava/" rel="noopener noreferrer" target="_blank">https://www.instagram.com/strava/</a></li><li><strong>X:</strong> account found, no stats. <a href="https://x.com/strava" rel="noopener noreferrer" target="_blank">https://x.com/strava</a></li><li><strong>LinkedIn page:</strong> account found, no stats. <a href="https://www.linkedin.com/company/strava-inc" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/company/strava-inc</a>.</li><li><strong>TikTok and YouTube organic:</strong> no handle captured from the site, though the footer lists &quot;Youtube&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>. Check the footer links on <a href="https://www.strava.com/about" rel="noopener noreferrer" target="_blank">https://www.strava.com/about</a></li><li><strong>Founder audiences:</strong> names come from Wikidata only; audience and posting were not checked. <a href="https://www.google.com/search?q=%22Strava%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=%22Strava%22%20founder%20site%3Alinkedin.com%2Fin</a></li><li><strong>SEO rankings for club pages:</strong> not checked. <a href="https://www.google.com/search?q=%E5%96%AE%E8%BB%8A%E7%94%9C%E5%BF%83%20cycle%20sweety%20asia" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=%E5%96%AE%E8%BB%8A%E7%94%9C%E5%BF%83%20cycle%20sweety%20asia</a> and <a href="https://www.google.com/search?q=rss%20murfreesboro%20poolees" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=rss%20murfreesboro%20poolees</a></li><li><strong><code>/clubs</code> launch and growth timeline:</strong> the Wayback lookup timed out. <a href="https://web.archive.org/web/*/strava.com/clubs/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/strava.com/clubs/*</a></li><li><strong>True club page count and other page families:</strong> the sitemap is probably capped at 50,000 and dated 2018 <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. Check <a href="https://sitemap.strava.com/sitemap.xml" rel="noopener noreferrer" target="_blank">https://sitemap.strava.com/sitemap.xml</a></li><li><strong>Positioning history:</strong> no Wayback snapshots. <a href="https://web.archive.org/web/*/strava.com" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/strava.com</a></li><li><strong>Subscription price and trial:</strong> no pricing page found <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. Check the &quot;Subscription&quot; link on <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">https://www.strava.com/</a></li><li><strong>Lifecycle email, in-app SDKs and experimentation:</strong> not visible client-side <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>. Sign up and inspect the emails received.</li><li><strong>B2B motion:</strong> business.strava.com and partners.strava.com content was not read <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>. <a href="https://business.strava.com/" rel="noopener noreferrer" target="_blank">https://business.strava.com/</a></li></ul></section>
+<aside class="cta"><div><b>Run this teardown on any company</b><span>REM is free and open source. One command pulls ads, SEO, social, founders and funnel from public sources: npx reverse-engineer-marketing &lt;url&gt;</span></div><a class="btn" href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">Get REM on GitHub</a></aside>
+<section class="card" id="posts"><h2>Posts &amp; ads sample</h2><p class="muted">The top 12 of 16 collected. Thumbnails are the platforms' own links and can expire.</p><div class="posts"><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: spring, cykla, vandra — Registrera och dela med vänner</b><span class="tx">Icon + Asset Ad · search results · SE</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/55/c3/de/55c3dead-16cf-730d-97a8-450bbc6c209f/Group_2087327923__U00281_U0029.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Run, Bike, Walk — Track &amp; share with friends</b><span class="tx">Icon + Asset Ad · search results · IE</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/20/e4/2a20e460-3a85-e284-6894-74bbf8a22c12/AppIcon-Primary-0-0-1x_U007ephone-0-1-0-0-sRGB-85-220.png/1024x1024.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Run, Bike, Walk — Track &amp; share with friends</b><span class="tx">Icon + Asset Ad · search results · SE</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/ce/66/4f/ce664f92-0e40-fed0-1ca0-cf2e580730ab/53b8578c-53e0-4d5f-99d8-acc72e7cb0d2_AppStore-Primary-en-US-Card-03-Ride.png/2778x1284.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Run, Bike, Walk — Track &amp; share with friends</b><span class="tx">Icon + Asset Ad · search results · SE</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/5d/38/d85d3879-493c-5ba6-36cd-1ca6e44e8f07/AppStore-TodayTab-6.5-en-US.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Run, Bike, Walk — Track &amp; share with friends</b><span class="tx">Icon Ad · search results · GR</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Run, Bike, Walk — Track &amp; share with friends</b><span class="tx">Icon + Asset Ad · search results · FI</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: corre, camina, pedalea — Registra y comparte con amigos</b><span class="tx">Icon Ad · search results · ES</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/78/a0/dc/78a0dcb8-4f57-ddc2-35e3-1bdf77958ea6/13-ASO-6.5-StrengthADP-de-DE.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Laufen &amp; Radfahren — Erleben. Aufzeichnen. Teilen.</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava : course, vélo, rando — Suivez vos activités sportives</b><span class="tx">Icon + Asset Ad · search results · FR</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/78/a0/dc/78a0dcb8-4f57-ddc2-35e3-1bdf77958ea6/13-ASO-6.5-StrengthADP-de-DE.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Laufen &amp; Radfahren — Erleben. Aufzeichnen. Teilen.</b><span class="tx">Icon Ad · search results · DE</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/5d/38/d85d3879-493c-5ba6-36cd-1ca6e44e8f07/AppStore-TodayTab-6.5-en-US.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-30</span><b>Strava: Run, Bike, Walk — Track &amp; share with friends</b><span class="tx">Icon + Asset Ad · search results · GR</span><span class="st">5d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-12-01</span><b>Strava: hardlopen en fietsen — Houd bij en deel met vrienden</b><span class="tx">Icon Ad · search tab · NL</span><span class="st">4d running</span></a></div></section>
+<section class="card" id="unknowns"><h2>Unknowns &amp; how to check</h2><p class="muted">Not checked, blocked or unavailable. Unknown never means "they don't do it".</p><ul class="unknowns"><li><b>Paid · TikTok</b> TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking) <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Strava" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Reddit</b> Reddit&#39;s ad library was shut down; Reddit pixel presence (tracking) is the only signal <a href="https://www.reddit.com/search/?q=Strava" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Meta</b> SCRAPECREATORS_API_KEY not set <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Strava&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Google</b> SCRAPECREATORS_API_KEY not set <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=strava.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · LinkedIn</b> SCRAPECREATORS_API_KEY not set <a href="https://www.linkedin.com/ad-library/search?accountOwner=Strava" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · TikTok</b> No account linked from the site</li><li><b>Organic · Instagram</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.instagram.com/strava/" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · YouTube</b> No account linked from the site</li><li><b>Organic · X</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://x.com/strava" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · LinkedIn page</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.linkedin.com/company/strava-inc." rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Community</b> SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped <a href="https://www.reddit.com/search/?q=strava.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Reddit marketing</b> SCRAPECREATORS_API_KEY not set — Reddit not checked <a href="https://www.reddit.com/search/?q=Strava" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Founder-led</b> SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked <a href="https://www.google.com/search?q=%22Strava%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>positioning_history</b> No Wayback Machine snapshots <a href="https://web.archive.org/web/*/strava.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;單車甜心 cycle sweety asia&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=%E5%96%AE%E8%BB%8A%E7%94%9C%E5%BF%83%20cycle%20sweety%20asia" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;rss murfreesboro poolees&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=rss%20murfreesboro%20poolees" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /clubs not available (timed out) <a href="https://web.archive.org/web/*/strava.com/clubs/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li></ul></section>
+<section class="card" id="evidence"><h2>Evidence</h2><p class="muted">Every item is an observation (seen at a URL or API) or a derivation (computed from observations).</p><h3>Website, offer &amp; funnel</h3><details class="ev" id="ev-E1"><summary><span class="eid">E1</span><span class="et">Homepage positioning: &quot;Community-Powered Motivation&quot;</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;title&quot;: &quot;Strava | Running, Cycling &amp; Hiking App - Train, Track &amp; Share&quot;,
+  &quot;metaDescription&quot;: &quot;Strava connects millions of runners, cyclists, hikers, walkers and other active people through the sports they love – all on our mobile app and website.&quot;,
+  &quot;h1&quot;: [
+    &quot;Community-Powered Motivation&quot;,
+    &quot;Community-Powered Motivation&quot;,
+    &quot;Community-Powered Motivation&quot;
+  ],
+  &quot;h2&quot;: [
+    &quot;Top Sports&quot;,
+    &quot;Join for the tracking, stay for the community.&quot;,
+    &quot;Explore our features.&quot;,
+    &quot;Feature highlight: Beacon.&quot;,
+    &quot;Here&#39;s how a Strava subscription takes your experience to the next level.&quot;,
+    &quot;Join for the tracking, stay for the community.&quot;,
+    &quot;Explore our features.&quot;,
+    &quot;Feature highlight: Beacon.&quot;,
+    &quot;Here&#39;s how a Strava subscription takes your experience to the next level.&quot;
+  ],
+  &quot;ctas&quot;: [
+    &quot;Sign Up&quot;,
+    &quot;Get the App&quot;,
+    &quot;Sign Up With Google&quot;,
+    &quot;Sign Up With Apple&quot;,
+    &quot;Sign Up With Email&quot;,
+    &quot;Join Us Now&quot;,
+    &quot;Join us for free.&quot;,
+    &quot;Try&quot;
+  ],
+  &quot;lang&quot;: &quot;en-US&quot;,
+  &quot;wordCount&quot;: 51824,
+  &quot;socialProof&quot;: [],
+  &quot;jsonLdTypes&quot;: [
+    &quot;Organization&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E2"><summary><span class="eid">E2</span><span class="et">Linked channels: x, instagram, linkedin, facebook, github</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;socials&quot;: {
+    &quot;x&quot;: &quot;strava&quot;,
+    &quot;instagram&quot;: &quot;strava&quot;,
+    &quot;linkedin&quot;: &quot;strava-inc.&quot;,
+    &quot;facebook&quot;: &quot;Strava&quot;,
+    &quot;github&quot;: &quot;strava&quot;
+  },
+  &quot;people&quot;: [],
+  &quot;appStoreIds&quot;: [],
+  &quot;playIds&quot;: [
+    &quot;com.strava&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E3"><summary><span class="eid">E3</span><span class="et">2 tagged links (utm/ref) on homepage</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;url&quot;: &quot;https://www.strava.com/bulk-subscriptions&quot;,
+    &quot;source&quot;: &quot;subsfooter&quot;,
+    &quot;medium&quot;: &quot;referral&quot;
+  },
+  {
+    &quot;url&quot;: &quot;https://business.strava.com/&quot;,
+    &quot;source&quot;: &quot;footer&quot;,
+    &quot;medium&quot;: &quot;referral&quot;
+  }
+]</pre></div></details><details class="ev" id="ev-E4"><summary><span class="eid">E4</span><span class="et">Ad/attribution pixels: Meta Pixel, Google Ads conversion tag, TikTok Pixel, Reddit Pixel, Google Floodlight / DV360</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;pixels&quot;: [
+    {
+      &quot;id&quot;: &quot;meta_pixel&quot;,
+      &quot;name&quot;: &quot;Meta Pixel&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_meta&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TP845S&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;google_ads&quot;,
+      &quot;name&quot;: &quot;Google Ads conversion tag&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_google&quot;,
+      &quot;ids&quot;: [
+        &quot;AW-982294032&quot;
+      ],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TP845S&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;tiktok_pixel&quot;,
+      &quot;name&quot;: &quot;TikTok Pixel&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_tiktok&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TP845S&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;reddit_pixel&quot;,
+      &quot;name&quot;: &quot;Reddit Pixel&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_reddit&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TP845S&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;google_dv360&quot;,
+      &quot;name&quot;: &quot;Google Floodlight / DV360&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_programmatic&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TP845S&quot;
+      ]
+    }
+  ],
+  &quot;gtmContainersScanned&quot;: [
+    &quot;GTM-TP845S&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E5"><summary><span class="eid">E5</span><span class="et">Marketing stack: Google Tag Manager, Next.js</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;byCategory&quot;: {
+    &quot;tag_manager&quot;: [
+      &quot;Google Tag Manager (GTM-TP845S)&quot;
+    ],
+    &quot;site_builder&quot;: [
+      &quot;Next.js&quot;
+    ]
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: &quot;gtm&quot;,
+      &quot;name&quot;: &quot;Google Tag Manager&quot;,
+      &quot;category&quot;: &quot;tag_manager&quot;,
+      &quot;ids&quot;: [
+        &quot;GTM-TP845S&quot;
+      ],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;nextjs&quot;,
+      &quot;name&quot;: &quot;Next.js&quot;,
+      &quot;category&quot;: &quot;site_builder&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E6"><summary><span class="eid">E6</span><span class="et">Key pages found: changelog, about, careers</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;changelog&quot;: &quot;https://www.strava.com/whats-new&quot;,
+  &quot;about&quot;: &quot;https://www.strava.com/about&quot;,
+  &quot;careers&quot;: &quot;https://www.strava.com/careers&quot;
+}</pre></div></details><details class="ev" id="ev-E7"><summary><span class="eid">E7</span><span class="et">About/team page</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.strava.com/about" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [],
+  &quot;h2&quot;: [
+    &quot;Menu&quot;,
+    &quot;Follow&quot;,
+    &quot;Get Started&quot;
+  ],
+  &quot;excerpt&quot;: &quot;Menu Home Features Subscription More Stories Support Sign Up Log In Menu Sign Up Join Us About Us What&#39;s New Subscribe Careers Log In Sign Up © 2026 Strava, Inc. All rights reserved Privacy Policy Do Not Share My Personal Information Menu Features Subscription Family Plan Bulk Subscriptions Student Discount Teacher, Military &amp; Medical Discount (US Only) Send a Gift Routes About Stories Support Careers Press Business Follow Facebook Instagram Twitter Youtube LinkedIn Get Started Sign UP Login&quot;,
+  &quot;linkedinPeople&quot;: []
+}</pre></div></details><details class="ev" id="ev-E8"><summary><span class="eid">E8</span><span class="et">Monetization: no public pricing found</span></summary><div class="ev-body"><p class="ev-meta">website · derived 2026-12-10 · <a href="https://www.strava.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;prices&quot;: [],
+  &quot;freePlan&quot;: false,
+  &quot;freeTrial&quot;: false,
+  &quot;moneyBack&quot;: false,
+  &quot;contactSales&quot;: false,
+  &quot;perSeat&quot;: false,
+  &quot;annualDiscount&quot;: false,
+  &quot;lifetimeDeal&quot;: false,
+  &quot;usageBased&quot;: false,
+  &quot;pricingPageFound&quot;: false
+}</pre></div></details><h3>Paid</h3><details class="ev" id="ev-E16"><summary><span class="eid">E16</span><span class="et">Apple Search Ads: 2,722 App Store ads for Strava: spring, cykla, vandra in the EU over the last year (50 of 122 sampled still serving)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;426826309&quot;,
+  &quot;appName&quot;: &quot;Strava: spring, cykla, vandra&quot;,
+  &quot;developer&quot;: &quot;Strava, Inc.&quot;,
+  &quot;totalAdsLastYear&quot;: 2722,
+  &quot;sampled&quot;: 122,
+  &quot;liveInSample&quot;: 50,
+  &quot;window&quot;: {
+    &quot;start&quot;: &quot;2025-12-05&quot;,
+    &quot;end&quot;: &quot;2026-12-05&quot;
+  },
+  &quot;firstImpressionInSample&quot;: &quot;2025-12-02&quot;,
+  &quot;startedByMonth&quot;: {
+    &quot;2026-06&quot;: 50,
+    &quot;2026-11&quot;: 38,
+    &quot;2025-12&quot;: 22,
+    &quot;2026-12&quot;: 12
+  },
+  &quot;countries&quot;: {
+    &quot;NL&quot;: 17,
+    &quot;FI&quot;: 17,
+    &quot;GR&quot;: 16,
+    &quot;AT&quot;: 16,
+    &quot;DK&quot;: 15,
+    &quot;SE&quot;: 14,
+    &quot;IE&quot;: 12,
+    &quot;ES&quot;: 5,
+    &quot;DE&quot;: 5,
+    &quot;FR&quot;: 5
+  },
+  &quot;placements&quot;: {
+    &quot;APPSTORE_SEARCH_RESULTS&quot;: 118,
+    &quot;APPSTORE_SEARCH_TAB&quot;: 4
+  },
+  &quot;formats&quot;: {
+    &quot;Icon + Asset Ad&quot;: 90,
+    &quot;Icon Ad&quot;: 32
+  },
+  &quot;messages&quot;: {
+    &quot;Track &amp; share with friends&quot;: 91,
+    &quot;Erleben. Aufzeichnen. Teilen.&quot;: 12,
+    &quot;Houd bij en deel met vrienden&quot;: 6,
+    &quot;Registra y comparte con amigos&quot;: 5,
+    &quot;Suivez vos activités sportives&quot;: 5,
+    &quot;Registrera och dela med vänner&quot;: 3
+  },
+  &quot;promotionalTexts&quot;: {
+    &quot;New! Subscribers with Suunto watches can receive real-time notifications when entering a Strava segment. See your segme…&quot;: 32,
+    &quot;We heard you loud and clear! You can now set default gear (like walking shoes) by sport. Track gear accurately to keep …&quot;: 17
+  },
+  &quot;languages&quot;: {
+    &quot;en-GB&quot;: 91,
+    &quot;de-DE&quot;: 12,
+    &quot;nl&quot;: 6,
+    &quot;es-ES&quot;: 5,
+    &quot;fr-FR&quot;: 5,
+    &quot;sv&quot;: 3
+  },
+  &quot;targeting&quot;: {
+    &quot;age&quot;: 0,
+    &quot;gender&quot;: 0,
+    &quot;location&quot;: 0,
+    &quot;customerType&quot;: 5,
+    &quot;of&quot;: 122
+  },
+  &quot;withVideo&quot;: 48,
+  &quot;note&quot;: &quot;Apple&#39;s Ad Repository covers App Store ads served in EU countries only (DSA). Counts outside the EU are unknown.&quot;
+}</pre></div></details><h3>SEO &amp; AI search</h3><details class="ev" id="ev-E14"><summary><span class="eid">E14</span><span class="et">Sitemap: 50,000 URLs, 1 programmatic page families, 0 content updates in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://sitemap.strava.com/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;totalUrls&quot;: 50000,
+  &quot;sections&quot;: [
+    {
+      &quot;path&quot;: &quot;/clubs&quot;,
+      &quot;count&quot;: 49999,
+      &quot;examples&quot;: [
+        &quot;/clubs/61404&quot;,
+        &quot;/clubs/62342&quot;,
+        &quot;/clubs/62524&quot;,
+        &quot;/clubs/62584&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    }
+  ],
+  &quot;locales&quot;: [],
+  &quot;patterns&quot;: {
+    &quot;comparison&quot;: 0,
+    &quot;alternatives&quot;: 0,
+    &quot;integrations&quot;: 0,
+    &quot;templates&quot;: 0,
+    &quot;tools&quot;: 0,
+    &quot;glossary&quot;: 0,
+    &quot;useCases&quot;: 0,
+    &quot;locations&quot;: 0,
+    &quot;howTo&quot;: 0,
+    &quot;listicles&quot;: 0
+  },
+  &quot;blogPostsLast30d&quot;: 0,
+  &quot;blogPostsLast90d&quot;: 0,
+  &quot;sitemapsRead&quot;: [
+    &quot;https://sitemap.strava.com/sitemap.xml&quot;,
+    &quot;https://sitemap.strava.com/2018-05-10-09-59-02/sitemap1.xml&quot;,
+    &quot;https://sitemap.strava.com/2018-05-10-09-59-02/sitemap2.xml&quot;,
+    &quot;https://sitemap.strava.com/2018-05-10-09-59-02/sitemap3.xml&quot;,
+    &quot;https://sitemap.strava.com/2018-05-10-09-59-02/sitemap4.xml&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E15"><summary><span class="eid">E15</span><span class="et">AI-search stance: no llms.txt; GPTBot, ClaudeBot, Google-Extended</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://strava.com/robots.txt" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;robots&quot;: {
+    &quot;sitemaps&quot;: [
+      &quot;https://sitemap.strava.com/sitemap.xml&quot;
+    ],
+    &quot;aiBots&quot;: {
+      &quot;GPTBot&quot;: &quot;blocked&quot;,
+      &quot;OAI-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;ChatGPT-User&quot;: &quot;unspecified&quot;,
+      &quot;ClaudeBot&quot;: &quot;blocked&quot;,
+      &quot;Claude-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;PerplexityBot&quot;: &quot;unspecified&quot;,
+      &quot;Google-Extended&quot;: &quot;blocked&quot;,
+      &quot;CCBot&quot;: &quot;unspecified&quot;,
+      &quot;Applebot-Extended&quot;: &quot;unspecified&quot;,
+      &quot;Bytespider&quot;: &quot;unspecified&quot;
+    },
+    &quot;disallowCount&quot;: 44
+  },
+  &quot;llmsTxt&quot;: null
+}</pre></div></details><details class="ev" id="ev-E17"><summary><span class="eid">E17</span><span class="et">SEO page templates: 1 family sampled (3 pages); /clubs &quot;{X} | Strava&quot; ×49,999; no page dates</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://www.strava.com/clubs/234144" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;families&quot;: [
+    {
+      &quot;path&quot;: &quot;/clubs&quot;,
+      &quot;count&quot;: 49999,
+      &quot;pathPattern&quot;: &quot;/clubs/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X} | Strava&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 119,
+      &quot;schemaTypes&quot;: [
+        &quot;Organization&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 26,
+      &quot;externalLinksAvg&quot;: 7,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 28,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.strava.com/clubs/234144&quot;,
+          &quot;title&quot;: &quot;cadet | Strava&quot;,
+          &quot;h1&quot;: &quot;cadet&quot;,
+          &quot;words&quot;: 116,
+          &quot;lastmod&quot;: &quot;2016-10-27&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.strava.com/clubs/229541&quot;,
+          &quot;title&quot;: &quot;單車甜心 Cycle Sweety Asia - 天元區 | Strava&quot;,
+          &quot;h1&quot;: &quot;單車甜心 Cycle Sweety Asia - 天元區&quot;,
+          &quot;words&quot;: 127,
+          &quot;lastmod&quot;: &quot;2016-10-04&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.strava.com/clubs/229999&quot;,
+          &quot;title&quot;: &quot;RSS Murfreesboro Poolees | Strava&quot;,
+          &quot;h1&quot;: &quot;RSS Murfreesboro Poolees&quot;,
+          &quot;words&quot;: 115,
+          &quot;lastmod&quot;: &quot;2016-10-07&quot;
+        }
+      ]
+    }
+  ],
+  &quot;freshness&quot;: {
+    &quot;sitemapLast90d&quot;: 0,
+    &quot;sitemapWithLastmod&quot;: 46731,
+    &quot;sameDayShare&quot;: 0.01,
+    &quot;sameDay&quot;: &quot;2016-10-07&quot;,
+    &quot;pagesWithDates&quot;: 0,
+    &quot;pagesUpdatedLast90d&quot;: 0,
+    &quot;lastmodLaterThanPage&quot;: 0,
+    &quot;lastmodReset&quot;: false
+  },
+  &quot;programmaticFamilies&quot;: 1,
+  &quot;pagesWithDates&quot;: 0,
+  &quot;pagesUpdatedLast90d&quot;: 0,
+  &quot;homepage&quot;: {
+    &quot;url&quot;: &quot;https://strava.com&quot;,
+    &quot;title&quot;: &quot;Strava | Running, Cycling &amp; Hiking App - Train, Track &amp; Share&quot;,
+    &quot;h1&quot;: &quot;Community-Powered Motivation&quot;,
+    &quot;words&quot;: 892,
+    &quot;schemaTypes&quot;: [
+      &quot;Organization&quot;
+    ],
+    &quot;canonicalSelf&quot;: true,
+    &quot;noindex&quot;: false,
+    &quot;hreflang&quot;: 28,
+    &quot;internalLinks&quot;: 26
+  },
+  &quot;pagesFetched&quot;: 3,
+  &quot;pagesFailed&quot;: 0
+}</pre></div></details><details class="ev" id="ev-E18"><summary><span class="eid">E18</span><span class="et">SEO keyword map: 2 head terms; top modifiers {year} (2)</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10</p><pre>{
+  &quot;modifiers&quot;: [
+    {
+      &quot;modifier&quot;: &quot;{year}&quot;,
+      &quot;count&quot;: 2,
+      &quot;examples&quot;: [
+        &quot;/clubs/2020&quot;,
+        &quot;/clubs/2026&quot;
+      ]
+    }
+  ],
+  &quot;headTerms&quot;: [
+    &quot;單車甜心 cycle sweety asia&quot;,
+    &quot;rss murfreesboro poolees&quot;
+  ],
+  &quot;urlsScanned&quot;: 20000
+}</pre></div></details><details class="ev" id="ev-E19"><summary><span class="eid">E19</span><span class="et">SEO subdomains: support.strava.com (5,730 URLs), stories.strava.com (163 URLs), press.strava.com (103 URLs), business.strava.com (85 URLs), partners.strava.com (60 URLs)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://support.strava.com/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;hosts&quot;: [
+    {
+      &quot;host&quot;: &quot;support.strava.com&quot;,
+      &quot;urls&quot;: 5730,
+      &quot;sitemap&quot;: &quot;https://support.strava.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;stories.strava.com&quot;,
+      &quot;urls&quot;: 163,
+      &quot;sitemap&quot;: &quot;https://stories.strava.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;press.strava.com&quot;,
+      &quot;urls&quot;: 103,
+      &quot;sitemap&quot;: &quot;https://press.strava.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;business.strava.com&quot;,
+      &quot;urls&quot;: 85,
+      &quot;sitemap&quot;: &quot;https://business.strava.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;partners.strava.com&quot;,
+      &quot;urls&quot;: 60,
+      &quot;sitemap&quot;: &quot;https://partners.strava.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    }
+  ],
+  &quot;withoutSitemap&quot;: [],
+  &quot;checked&quot;: [
+    &quot;sitemap.strava.com&quot;,
+    &quot;support.strava.com&quot;,
+    &quot;stories.strava.com&quot;,
+    &quot;business.strava.com&quot;,
+    &quot;partners.strava.com&quot;,
+    &quot;press.strava.com&quot;,
+    &quot;blog.strava.com&quot;,
+    &quot;docs.strava.com&quot;
+  ],
+  &quot;totalUrls&quot;: 6141
+}</pre></div></details><details class="ev" id="ev-E20"><summary><span class="eid">E20</span><span class="et">SEO authority: Tranco rank #2,029 on 2026-12-09 (was #1,996 on 2026-11-02)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://tranco-list.eu/api/ranks/domain/strava.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;source&quot;: &quot;tranco&quot;,
+  &quot;domain&quot;: &quot;strava.com&quot;,
+  &quot;inTop1M&quot;: true,
+  &quot;rank&quot;: 2029,
+  &quot;date&quot;: &quot;2026-12-09&quot;,
+  &quot;rankThen&quot;: 1996,
+  &quot;dateThen&quot;: &quot;2026-11-02&quot;,
+  &quot;best&quot;: 1959,
+  &quot;worst&quot;: 2073,
+  &quot;days&quot;: 38,
+  &quot;note&quot;: &quot;Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger.&quot;
+}</pre></div></details><h3>Founders &amp; people</h3><details class="ev" id="ev-E12"><summary><span class="eid">E12</span><span class="et">Wikidata: Strava, founded 2009 by Michael Horvath, Mark Gainey</span></summary><div class="ev-body"><p class="ev-meta">wikidata · observed 2026-12-10 · <a href="https://www.wikidata.org/wiki/Q13884156" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;item&quot;: &quot;Q13884156&quot;,
+  &quot;description&quot;: &quot;fitness tracking app for iOS and Android&quot;,
+  &quot;inception&quot;: &quot;2009&quot;,
+  &quot;founders&quot;: [
+    {
+      &quot;name&quot;: &quot;Michael Horvath&quot;,
+      &quot;role&quot;: &quot;Founder&quot;,
+      &quot;wikidata&quot;: &quot;https://www.wikidata.org/wiki/Q102645919&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Mark Gainey&quot;,
+      &quot;role&quot;: &quot;Founder&quot;,
+      &quot;wikidata&quot;: &quot;https://www.wikidata.org/wiki/Q139666222&quot;
+    }
+  ],
+  &quot;ceos&quot;: [],
+  &quot;logo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Strava%20Logo.svg?width=256&quot;
+}</pre></div></details><details class="ev" id="ev-E13"><summary><span class="eid">E13</span><span class="et">Founders/leaders: Michael Horvath (Founder); Mark Gainey (Founder)</span></summary><div class="ev-body"><p class="ev-meta">founders · observed 2026-12-10 · <a href="https://www.google.com/search?q=%22Strava%22%20founder" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;name&quot;: &quot;Michael Horvath&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 3,
+    &quot;sources&quot;: [
+      &quot;wikidata&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.wikidata.org/wiki/Q102645919&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;
+  },
+  {
+    &quot;name&quot;: &quot;Mark Gainey&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 3,
+    &quot;sources&quot;: [
+      &quot;wikidata&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.wikidata.org/wiki/Q139666222&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;
+  }
+]</pre></div></details><h3>Community &amp; launches</h3><details class="ev" id="ev-E11"><summary><span class="eid">E11</span><span class="et">Hacker News: 52 submissions, best 258 points</span></summary><div class="ev-body"><p class="ev-meta">hackernews · observed 2026-12-10 · <a href="https://hn.algolia.com/?query=strava.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;title&quot;: &quot;Global heatmap of cycling and running routes&quot;,
+    &quot;points&quot;: 258,
+    &quot;comments&quot;: 139,
+    &quot;date&quot;: &quot;2014-05-02&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=7687900&quot;
+  },
+  {
+    &quot;title&quot;: &quot;The World&#39;s Athletic Activity Mapped&quot;,
+    &quot;points&quot;: 77,
+    &quot;comments&quot;: 24,
+    &quot;date&quot;: &quot;2017-11-24&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=15771562&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Addressing the recent attention focused on Strava and our global heatmap&quot;,
+    &quot;points&quot;: 52,
+    &quot;comments&quot;: 66,
+    &quot;date&quot;: &quot;2018-01-31&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=16277690&quot;
+  },
+  {
+    &quot;title&quot;: &quot;A Letter to the Strava Community&quot;,
+    &quot;points&quot;: 13,
+    &quot;comments&quot;: 7,
+    &quot;date&quot;: &quot;2018-01-30&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=16262821&quot;
+  },
+  {
+    &quot;title&quot;: &quot;How Strava Merges Code (Butler Merge Queue)&quot;,
+    &quot;points&quot;: 5,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2017-03-28&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=13977497&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Mesos at Strava&quot;,
+    &quot;points&quot;: 5,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2016-09-06&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=12439967&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Strava Insights&quot;,
+    &quot;points&quot;: 4,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2015-10-06&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=10341443&quot;
+  },
+  {
+    &quot;title&quot;: &quot;A letter to the Strava community&quot;,
+    &quot;points&quot;: 3,
+    &quot;comments&quot;: 1,
+    &quot;date&quot;: &quot;2018-01-30&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=16266196&quot;
+  }
+]</pre></div></details><h3>Apps</h3><details class="ev" id="ev-E9"><summary><span class="eid">E9</span><span class="et">App Store: Strava: Run, Bike, Walk — 383,188 ratings, 4.81★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://apps.apple.com/us/app/strava-run-bike-walk/id426826309?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;426826309&quot;,
+  &quot;name&quot;: &quot;Strava: Run, Bike, Walk&quot;,
+  &quot;seller&quot;: &quot;Strava Inc.&quot;,
+  &quot;sellerUrl&quot;: &quot;https://www.strava.com/how-it-works&quot;,
+  &quot;genres&quot;: [
+    &quot;Health &amp; Fitness&quot;,
+    &quot;Sports&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 383188,
+  &quot;rating&quot;: 4.81147,
+  &quot;firstReleased&quot;: &quot;2011-03-24T06:41:32Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2026-12-09T20:11:40Z&quot;,
+  &quot;version&quot;: &quot;493.0.0&quot;,
+  &quot;releaseNotes&quot;: &quot;Switch any activity to Hybrid Racing and give your HYROX training a home on Strava. Tag it as a race, simulation, or training, and your Workout Log will mirror the race format. Follow a guided series built for your goal, like Strength for Runners or Core workout. Available to subscribers.&quot;,
+  &quot;description&quot;: &quot;*App Store Award Winner -Apple Watch App of the Year* Strava makes fitness tracking social. We house your entire active journey in one spot – and you get to share it with friends. Here’s how: • Record everything – runs, rides, hikes, yoga and over 50+ other sport types. Think of Strava as the homebase of your movement. • See the full story of your strength training – Lifting in the gym weekly, doing HIIT workouts, and showing up to your group weight training classes? Use your favorite device or strength app and your exercises, sets, reps, weights and a muscle map show up automatically. Or start your strength journey today and see how quickly strength workouts become a key part of your active life. • Discover anywhere – our Routes tool uses de-identified Strava data to intelligently recommend popular routes based on your preferences. You can also build your own. • Uncover popular hiking Routes in your area, including local favorites, scenic trails, and long-distance climbs • Build a support network – Strava’s about celebrating movement. Here you’ll find your community and cheer each other on. • Train smarter – get data insights to understand your progress and see how you improve. Your Training Log is the record of all your workouts. • Get more from your workout – Powered by AI, Athlete Intelligence turns workout data into into instant insights. Keeping you motivated and ready for the next workout – without the guesswork. • Move safer – share your real-time location with loved…&quot;,
+  &quot;screenshots&quot;: 10,
+  &quot;contentRating&quot;: &quot;12+&quot;
+}</pre></div></details><details class="ev" id="ev-E10"><summary><span class="eid">E10</span><span class="et">Google Play: Strava: Run, Bike, Walk — 100M+ downloads</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://play.google.com/store/apps/details?id=com.strava&amp;hl=en_US" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;installs&quot;: &quot;100M+&quot;,
+  &quot;description&quot;: &quot;Track your active life in one place and share the journey with friends.&quot;
+}</pre></div></details></section>
+<footer><p>Generated by <a href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">REM</a>, free and open source · <code>npx reverse-engineer-marketing &lt;url&gt;</code></p><p>Need UGC creatives to run what you found? <a href="https://dansugc.com/?utm_source=rem&utm_medium=html_export&utm_campaign=reverse-engineer-marketing" rel="noopener">DansUGC</a>, real-creator UGC for your ads.</p><p class="muted">Harness v4 (037a62963207) · REM v0.2.0 · 2026-12-10T07:09:27.534Z</p></footer>
+</div>
+<script>(function(){
+var d=document;
+function panelFor(host,id){var list=host.tagName==="LI"?host.children:[];for(var i=0;i<list.length;i++){if(list[i].classList.contains("ev-inline")&&list[i].getAttribute("data-ev")===id)return list[i];}
+for(var n=host.nextElementSibling;n&&n.classList.contains("ev-inline");n=n.nextElementSibling){if(n.getAttribute("data-ev")===id)return n;}return null;}
+d.addEventListener("click",function(e){
+var x=e.target.closest&&e.target.closest(".ev-close");if(x){var p=x.closest(".ev-inline");if(p){var o=d.querySelector('a.cite[aria-expanded="true"][data-ev="'+p.getAttribute("data-ev")+'"]');p.remove();if(o){o.setAttribute("aria-expanded","false");o.focus();}}return;}
+var a=e.target.closest&&e.target.closest("a.cite");if(!a)return;
+var id=a.getAttribute("data-ev"),src=d.getElementById("ev-"+id);if(!src||a.closest(".ev-inline"))return;
+e.preventDefault();
+var host=a.closest("li,p,blockquote,h2,h3,h4,table")||a.parentNode;
+var open=panelFor(host,id);if(open){open.remove();a.setAttribute("aria-expanded","false");return;}
+var p=d.createElement("div");p.className="ev-inline";p.setAttribute("data-ev",id);p.setAttribute("role","region");
+var h=d.createElement("div");h.className="ev-head";var t=d.createElement("b");t.textContent=src.querySelector(".eid").textContent+" · "+src.querySelector(".et").textContent;
+var c=d.createElement("button");c.type="button";c.className="ev-close";c.setAttribute("aria-label","Close evidence");c.textContent="✕";h.appendChild(t);h.appendChild(c);
+p.setAttribute("aria-label","Evidence "+id);p.appendChild(h);p.appendChild(src.querySelector(".ev-body").cloneNode(true));
+if(host.tagName==="LI")host.appendChild(p);else host.parentNode.insertBefore(p,host.nextSibling);
+a.setAttribute("aria-expanded","true");
+});
+function openHash(){var h=location.hash;if(/^#ev-E\d+$/.test(h)){var el=d.getElementById(h.slice(1));if(el)el.open=true;}}
+window.addEventListener("hashchange",openHash);openHash();
+window.addEventListener("beforeprint",function(){d.querySelectorAll("details.ev").forEach(function(x){x.open=true;});});
+d.querySelectorAll("img.logo").forEach(function(img){img.addEventListener("error",function(){var next=(img.getAttribute("data-next")||"").split(" ").filter(Boolean);if(next.length){img.setAttribute("data-next",next.slice(1).join(" "));img.src=next[0];}else{img.hidden=true;var f=img.nextElementSibling;if(f)f.hidden=false;}});});
+d.querySelectorAll("img[data-hide-on-error]").forEach(function(img){img.addEventListener("error",function(){img.remove();});});
+})();</script>
+</body>
+</html>

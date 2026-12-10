@@ -1,0 +1,1412 @@
+{
+  "tool": {
+    "name": "reverse-engineer-marketing",
+    "version": "0.2.0"
+  },
+  "harness": {
+    "version": "4",
+    "sha": "037a62963207"
+  },
+  "target": {
+    "input": "duolingo.com",
+    "kind": "website",
+    "url": "https://duolingo.com",
+    "domain": "duolingo.com",
+    "brand": "Duolingo"
+  },
+  "generatedAt": "2026-12-10T07:01:12.250Z",
+  "brand": "Duolingo",
+  "discovered": {
+    "socials": {
+      "x": "duolingo"
+    },
+    "people": [],
+    "appStoreIds": [],
+    "playIds": [],
+    "logos": [
+      {
+        "url": "https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png",
+        "source": "apple-touch-icon",
+        "size": 180
+      },
+      {
+        "url": "https://d35aaqx5ub95lt.cloudfront.net/favicon.ico",
+        "source": "icon",
+        "size": 32
+      },
+      {
+        "url": "https://www.duolingo.com/images/facebook/duo-08523a2.jpg",
+        "source": "og-image"
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/f3/6b/a9f36bb3-dc18-fbe5-6acd-2130afea7929/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/98/01/13/980113b8-da7c-7c23-26c5-4697e7fb522b/AppIcon-1x_U007epad-0-sRGB-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Duolingo%20logo%20(2019).svg?width=256",
+        "source": "wikidata"
+      }
+    ],
+    "founderHints": [
+      {
+        "name": "Luis von Ahn",
+        "role": "Founder",
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q92984",
+        "linkedin": "https://www.linkedin.com/in/luis-von-ahn-duolingo",
+        "x": "LuisvonAhn",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikimania%202015%20-%20Day%202%20(18)%20(cropped).jpg?width=256"
+      },
+      {
+        "name": "Severin Guey",
+        "role": "Founder",
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q15644373",
+        "linkedin": "https://www.linkedin.com/in/severin-hacker",
+        "x": "severinhacker"
+      }
+    ],
+    "brandName": "Duolingo"
+  },
+  "scorecard": [
+    {
+      "channel": "paid_meta",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_google",
+      "status": "likely",
+      "strength": 1,
+      "signal": "Google Ads conversion tag installed (no ad-library confirmation)",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_linkedin",
+      "status": "likely",
+      "strength": 1,
+      "signal": "LinkedIn Insight Tag installed (no ad-library confirmation)",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_reddit",
+      "status": "likely",
+      "strength": 1,
+      "signal": "Reddit Pixel installed (no ad-library confirmation)",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "paid_apple",
+      "status": "dormant",
+      "strength": 1,
+      "signal": "16 App Store ads in the EU last year, 0 live in sample",
+      "evidence": [
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "channel": "organic_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_instagram",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_youtube",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_x",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "seo",
+      "status": "active",
+      "strength": 1,
+      "signal": "103 indexed URLs (+3,229 on subdomains), 1 programmatic families (lead /course: \"Duolingo\"); 0 content updates/90d; rankings not checked",
+      "evidence": [
+        "E11",
+        "E16",
+        "E17",
+        "E18",
+        "E19"
+      ]
+    },
+    {
+      "channel": "geo",
+      "status": "none",
+      "strength": 0,
+      "signal": "no llms.txt",
+      "evidence": [
+        "E12"
+      ]
+    },
+    {
+      "channel": "founder_led",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Founders: Luis von Ahn, Severin Guey (audience not checked)",
+      "evidence": [
+        "E14"
+      ]
+    },
+    {
+      "channel": "reddit_marketing",
+      "status": "likely",
+      "strength": 1,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "evidence": [
+        "E3"
+      ]
+    },
+    {
+      "channel": "community",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "evidence": []
+    },
+    {
+      "channel": "launches",
+      "status": "none",
+      "strength": 0,
+      "signal": "No HN/PH footprint",
+      "evidence": []
+    },
+    {
+      "channel": "app_store",
+      "status": "active",
+      "strength": 3,
+      "signal": "App Store: Duolingo: Learn Languages — 5,678,006 ratings, 4.72★; App Store: Learn to Read - Duolingo ABC — 3,894 ratings, 4.25★",
+      "evidence": [
+        "E7",
+        "E8"
+      ]
+    },
+    {
+      "channel": "lifecycle",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No email tool visible client-side (most run server-side)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "affiliate",
+      "status": "none",
+      "strength": 0,
+      "signal": "No affiliate program found",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "sales_led",
+      "status": "none",
+      "strength": 0,
+      "signal": "Self-serve only",
+      "evidence": [
+        "E6",
+        "E4"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "observedAt": "2026-12-10T07:00:50.662Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Homepage positioning: \"Duolingo\"",
+      "url": "https://www.duolingo.com/",
+      "data": {
+        "title": "Duolingo",
+        "metaDescription": "Duolingo is the world's most popular way to learn a language. It's 100% free, fun and science-based. Practice online on duolingo.com or on the apps!",
+        "h1": [],
+        "h2": [],
+        "ctas": [],
+        "wordCount": 127,
+        "socialProof": [],
+        "jsonLdTypes": []
+      }
+    },
+    {
+      "id": "E2",
+      "observedAt": "2026-12-10T07:00:50.662Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Linked channels: none found",
+      "url": "https://www.duolingo.com/",
+      "data": {
+        "socials": {
+          "x": "duolingo"
+        },
+        "people": [],
+        "appStoreIds": [],
+        "playIds": []
+      }
+    },
+    {
+      "id": "E3",
+      "observedAt": "2026-12-10T07:00:51.027Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Ad/attribution pixels: Google Ads conversion tag, LinkedIn Insight Tag, Reddit Pixel, Google Floodlight / DV360, Adjust",
+      "url": "https://www.duolingo.com/",
+      "data": {
+        "pixels": [
+          {
+            "id": "google_ads",
+            "name": "Google Ads conversion tag",
+            "category": "ads_pixel",
+            "implies": "paid_google",
+            "ids": [
+              "AW-728842606",
+              "AW-387532680",
+              "AW-397119219"
+            ],
+            "foundIn": [
+              "GTM-TX6Z97C"
+            ]
+          },
+          {
+            "id": "linkedin_insight",
+            "name": "LinkedIn Insight Tag",
+            "category": "ads_pixel",
+            "implies": "paid_linkedin",
+            "ids": [],
+            "foundIn": [
+              "GTM-TX6Z97C"
+            ]
+          },
+          {
+            "id": "reddit_pixel",
+            "name": "Reddit Pixel",
+            "category": "ads_pixel",
+            "implies": "paid_reddit",
+            "ids": [],
+            "foundIn": [
+              "GTM-TX6Z97C"
+            ]
+          },
+          {
+            "id": "google_dv360",
+            "name": "Google Floodlight / DV360",
+            "category": "ads_pixel",
+            "implies": "paid_programmatic",
+            "ids": [],
+            "foundIn": [
+              "GTM-TX6Z97C"
+            ]
+          },
+          {
+            "id": "adjust",
+            "name": "Adjust",
+            "category": "attribution",
+            "implies": "app_install_ads",
+            "ids": [],
+            "foundIn": [
+              "GTM-TX6Z97C"
+            ]
+          }
+        ],
+        "gtmContainersScanned": [
+          "GTM-TX6Z97C"
+        ]
+      }
+    },
+    {
+      "id": "E4",
+      "observedAt": "2026-12-10T07:00:51.027Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Marketing stack: Google Tag Manager",
+      "url": "https://www.duolingo.com/",
+      "data": {
+        "byCategory": {
+          "tag_manager": [
+            "Google Tag Manager (GTM-TX6Z97C)"
+          ]
+        },
+        "tags": [
+          {
+            "id": "gtm",
+            "name": "Google Tag Manager",
+            "category": "tag_manager",
+            "ids": [
+              "GTM-TX6Z97C"
+            ],
+            "foundIn": [
+              "page"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "observedAt": "2026-12-10T07:00:51.027Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Key pages found: none",
+      "url": "https://www.duolingo.com/",
+      "data": {}
+    },
+    {
+      "id": "E6",
+      "observedAt": "2026-12-10T07:00:51.027Z",
+      "source": "website",
+      "kind": "derivation",
+      "title": "Monetization: no public pricing found",
+      "url": "https://www.duolingo.com/",
+      "data": {
+        "prices": [],
+        "freePlan": false,
+        "freeTrial": false,
+        "moneyBack": false,
+        "contactSales": false,
+        "perSeat": false,
+        "annualDiscount": false,
+        "lifetimeDeal": false,
+        "usageBased": false,
+        "pricingPageFound": false
+      }
+    },
+    {
+      "id": "E7",
+      "observedAt": "2026-12-10T07:00:52.231Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "App Store: Duolingo: Learn Languages — 5,678,006 ratings, 4.72★",
+      "url": "https://apps.apple.com/us/app/duolingo-learn-languages/id570060128?uo=4",
+      "data": {
+        "appId": "570060128",
+        "name": "Duolingo: Learn Languages",
+        "seller": "Duolingo, Inc",
+        "sellerUrl": "https://www.duolingo.com",
+        "genres": [
+          "Education",
+          "Social Networking"
+        ],
+        "price": "Free",
+        "ratingCount": 5678006,
+        "rating": 4.72192,
+        "firstReleased": "2012-11-13T08:00:00Z",
+        "lastUpdated": "2026-12-09T16:22:12Z",
+        "version": "7.151.1",
+        "releaseNotes": "Our mascot owl, Duo, is trading in his usual diet of mice for bugs this week. Yup, we’re squashing those pesky bugs to make the experience better for all of you. For more Duolingo news, contests and product releases, follow us on Facebook, Twitter, and Instagram @duolingo.",
+        "description": "Learn a new language, chess & more with the world's most downloaded education app! Duolingo is the fun, free app for learning 40+ languages through quick, bite-sized lessons. Practice speaking, reading, listening & writing to build your vocabulary & grammar skills. Designed by learning experts & loved by hundreds of millions worldwide, our lessons make learning effective & fun and help you prepare for real conversations in Spanish, French, Japanese, Korean, Chinese, Italian, German, English and more. And now, you can learn CHESS on Duolingo! Whether you're a total beginner or looking to level up your game, you'll love learning chess the Duolingo way. Play matches and fun chess lessons for all levels, no matter the language - chess, ajedrez, xadrez, schach, Шахматы, الشطرنج. • Chess: Learn the moves, level up your game & play matches in our Chess course. Learn the basics, solve fun chess puzzles & improve your strategy with guided lessons. Whether you're new to chess or already play, our course is designed to help you have fun and build real skills. Checkmate! • Math: Forget lectures and math worksheets! Built by learning experts, our Math course makes math feel like a game. Boost learning and fight the summer slide with standards-aligned math lessons for elementary school, middle school, and high school students. • Music: Learn how to read music & play songs in our Music course, no instrument needed! Using an on-screen keyboard, you'll learn bit-by-bit. Whether you're learni…",
+        "screenshots": 8,
+        "contentRating": "4+"
+      }
+    },
+    {
+      "id": "E8",
+      "observedAt": "2026-12-10T07:00:52.232Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "App Store: Learn to Read - Duolingo ABC — 3,894 ratings, 4.25★",
+      "url": "https://apps.apple.com/us/app/learn-to-read-duolingo-abc/id1440502568?uo=4",
+      "data": {
+        "appId": "1440502568",
+        "name": "Learn to Read - Duolingo ABC",
+        "seller": "Duolingo, Inc",
+        "sellerUrl": "https://www.duolingo.com",
+        "genres": [
+          "Education",
+          "Word",
+          "Games",
+          "Family"
+        ],
+        "price": "Free",
+        "ratingCount": 3894,
+        "rating": 4.25218,
+        "firstReleased": "2020-03-23T07:00:00Z",
+        "lastUpdated": "2023-08-02T14:05:10Z",
+        "version": "1.96.2",
+        "releaseNotes": "We work hard to pack bug fixes and other improvements into every release. Send us your feedback at literacy-feedback@duolingo.com!",
+        "description": "From the creators behind Duolingo, the world’s #1 education app, comes Duolingo ABC! Duolingo ABC is the fun, hands-on way for your child to learn to read! From preschool to second grade, engage kids with interactive stories and over 700 hands-on lessons. Duolingo ABC offers bite-sized lessons to help kids learn the alphabet, phonics, sight words, vocabulary, and more! Lessons also include multi-sensory activities, such as tracing, drag-and-drop prompts and more. Interactive stories will teach kids to read and build fluency. Delightful stories include engaging imagery while reading words aloud to kids and highlighting each word spoken. This utilizes multi-sensory learning, and can help your child learn to read independently. Fun mini games and rewards work in tandem with the bite-sized lessons, keeping kids motivated to learn while building their confidence. Duolingo ABC helps kids have fun while they sound out words, practice reading and writing in English, and build reading literacy skills for a lifetime!! DUOLINGO ABC FEATURES: Lessons & Stories: - Engage kids in hands-on learning they will love! - New lessons are added often, so there is always something new to discover! - Bite-sized lessons help kids learn phonics, sight words & vocabulary - Enjoy fun activities like letter tracing and interactive stories, suitable for even the youngest learners - Kids will love, play and learn from Duolingo ABC’s cast of characters! Designed For Kids, By Experts: - Designed by literacy…",
+        "screenshots": 8,
+        "contentRating": "4+"
+      }
+    },
+    {
+      "id": "E9",
+      "observedAt": "2026-12-10T07:00:53.008Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: 16 App Store ads for Duolingo: Sprachen und Schach in the EU over the last year (0 of 16 sampled still serving)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "appId": "570060128",
+        "appName": "Duolingo: Sprachen und Schach",
+        "developer": "Duolingo",
+        "totalAdsLastYear": 16,
+        "sampled": 16,
+        "liveInSample": 0,
+        "window": {
+          "start": "2025-12-05",
+          "end": "2026-12-05"
+        },
+        "firstImpressionInSample": "2026-03-17",
+        "startedByMonth": {
+          "2026-06": 6,
+          "2026-03": 5,
+          "2026-07": 5
+        },
+        "countries": {
+          "DE": 14,
+          "FR": 2
+        },
+        "placements": {
+          "APPSTORE_SEARCH_RESULTS": 16
+        },
+        "formats": {
+          "Icon + Asset Ad": 13,
+          "Icon Ad": 3
+        },
+        "messages": {
+          "Englisch, Schach, Mathe, Musik": 11,
+          "Lerne Englisch, Spanisch u. a.": 3,
+          "Apprends l'anglais et plus": 2
+        },
+        "promotionalTexts": {},
+        "languages": {
+          "de-DE": 14,
+          "fr-FR": 2
+        },
+        "targeting": {
+          "age": 0,
+          "gender": 0,
+          "location": 0,
+          "customerType": 0,
+          "of": 16
+        },
+        "withVideo": 0,
+        "note": "Apple's Ad Repository covers App Store ads served in EU countries only (DSA). Counts outside the EU are unknown."
+      }
+    },
+    {
+      "id": "E10",
+      "observedAt": "2026-12-10T07:00:53.272Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: no ads for app 1440502568 in Apple's EU Ad Repository (last year)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "appId": "1440502568",
+        "note": "The repository covers EU countries only; ads elsewhere are not visible."
+      }
+    },
+    {
+      "id": "E11",
+      "observedAt": "2026-12-10T07:00:53.440Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "Sitemap: 103 URLs, 1 programmatic page families, 0 content updates in 90d",
+      "url": "https://www.duolingo.com/sitemap_index.xml",
+      "data": {
+        "totalUrls": 103,
+        "sections": [
+          {
+            "path": "/course",
+            "count": 40,
+            "examples": [
+              "/course/ar/en/learn-arabic",
+              "/course/cs/en/learn-czech",
+              "/course/cy/en/learn-welsh",
+              "/course/da/en/learn-danish"
+            ],
+            "programmatic": true,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/(root pages)",
+            "count": 29,
+            "examples": [
+              "/chess",
+              "/courses",
+              "/math",
+              "/discussion"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/chess",
+            "count": 24,
+            "examples": [
+              "/chess/terms/absolute-pin",
+              "/chess/terms/bishop-fork",
+              "/chess/terms/cross-pin",
+              "/chess/terms/how-does-chess-end"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/",
+            "count": 8,
+            "examples": [
+              "/",
+              "/",
+              "/",
+              "/"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/courses",
+            "count": 1,
+            "examples": [
+              "/courses/all"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/s3",
+            "count": 1,
+            "examples": [
+              "/s3/duolingoreport_final.pdf"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          }
+        ],
+        "locales": [],
+        "patterns": {
+          "comparison": 0,
+          "alternatives": 0,
+          "integrations": 0,
+          "templates": 0,
+          "tools": 0,
+          "glossary": 25,
+          "useCases": 0,
+          "locations": 0,
+          "howTo": 0,
+          "listicles": 0
+        },
+        "blogPostsLast30d": 0,
+        "blogPostsLast90d": 0,
+        "sitemapsRead": [
+          "https://www.duolingo.com/sitemap_index.xml",
+          "https://www.duolingo.com/sitemap_courses.xml",
+          "https://www.duolingo.com/sitemap_misc.xml",
+          "https://www.duolingo.com/sitemap_static.xml",
+          "https://www.duolingo.com/sitemap_chess.xml",
+          "https://blog.duolingo.com/rss/"
+        ]
+      }
+    },
+    {
+      "id": "E12",
+      "observedAt": "2026-12-10T07:00:53.440Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "AI-search stance: no llms.txt; no AI bots blocked",
+      "url": "https://duolingo.com/robots.txt",
+      "data": {
+        "robots": {
+          "sitemaps": [
+            "https://www.duolingo.com/sitemap_index.xml"
+          ],
+          "aiBots": {
+            "GPTBot": "unspecified",
+            "OAI-SearchBot": "unspecified",
+            "ChatGPT-User": "unspecified",
+            "ClaudeBot": "unspecified",
+            "Claude-SearchBot": "unspecified",
+            "PerplexityBot": "unspecified",
+            "Google-Extended": "unspecified",
+            "CCBot": "unspecified",
+            "Applebot-Extended": "unspecified",
+            "Bytespider": "unspecified"
+          },
+          "disallowCount": 25
+        },
+        "llmsTxt": null
+      }
+    },
+    {
+      "id": "E13",
+      "observedAt": "2026-12-10T07:00:53.809Z",
+      "source": "wikidata",
+      "kind": "observation",
+      "title": "Wikidata: Duolingo by Luis von Ahn, Severin Guey",
+      "url": "https://www.wikidata.org/wiki/Q2918660",
+      "data": {
+        "item": "Q2918660",
+        "description": "American online platform for language learning",
+        "founders": [
+          {
+            "name": "Luis von Ahn",
+            "role": "Founder",
+            "x": "LuisvonAhn",
+            "linkedin": "https://www.linkedin.com/in/luis-von-ahn-duolingo",
+            "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikimania%202015%20-%20Day%202%20(18)%20(cropped).jpg?width=256",
+            "wikidata": "https://www.wikidata.org/wiki/Q92984"
+          },
+          {
+            "name": "Severin Guey",
+            "role": "Founder",
+            "x": "severinhacker",
+            "linkedin": "https://www.linkedin.com/in/severin-hacker",
+            "wikidata": "https://www.wikidata.org/wiki/Q15644373"
+          }
+        ],
+        "ceos": [],
+        "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Duolingo%20logo%20(2019).svg?width=256"
+      }
+    },
+    {
+      "id": "E14",
+      "observedAt": "2026-12-10T07:00:53.809Z",
+      "source": "founders",
+      "kind": "observation",
+      "title": "Founders/leaders: Luis von Ahn (Founder); Severin Guey (Founder)",
+      "url": "https://www.google.com/search?q=%22Duolingo%22%20founder",
+      "data": [
+        {
+          "name": "Luis von Ahn",
+          "confidence": "high",
+          "score": 3,
+          "sources": [
+            "wikidata"
+          ],
+          "evidenceUrls": [
+            "https://www.wikidata.org/wiki/Q92984"
+          ],
+          "role": "Founder",
+          "linkedin": "https://www.linkedin.com/in/luis-von-ahn-duolingo",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikimania%202015%20-%20Day%202%20(18)%20(cropped).jpg?width=256",
+          "x": {
+            "handle": "LuisvonAhn",
+            "followers": null,
+            "url": "https://x.com/LuisvonAhn"
+          }
+        },
+        {
+          "name": "Severin Guey",
+          "confidence": "high",
+          "score": 3,
+          "sources": [
+            "wikidata"
+          ],
+          "evidenceUrls": [
+            "https://www.wikidata.org/wiki/Q15644373"
+          ],
+          "role": "Founder",
+          "linkedin": "https://www.linkedin.com/in/severin-hacker",
+          "x": {
+            "handle": "severinhacker",
+            "followers": null,
+            "url": "https://x.com/severinhacker"
+          }
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "observedAt": "2026-12-10T07:01:01.965Z",
+      "source": "wayback",
+      "kind": "observation",
+      "title": "Homepage history: first archived 2010-10-10, 193 monthly snapshots",
+      "url": "https://web.archive.org/web/*/duolingo.com",
+      "data": {
+        "firstSeen": "20101010171932",
+        "monthlySnapshots": 193,
+        "history": [
+          {
+            "date": "2010-10-10",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          },
+          {
+            "date": "2024-12-01",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          },
+          {
+            "date": "2025-12-01",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          },
+          {
+            "date": "2026-06-01",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          },
+          {
+            "date": "2026-12-01",
+            "title": "429 Too Many Requests",
+            "h1": "Too many requests",
+            "description": "",
+            "ctas": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "E16",
+      "observedAt": "2026-12-10T07:01:07.452Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO page templates: 2 families sampled (6 pages); /course \"Duolingo\" ×40; no page dates",
+      "url": "https://www.duolingo.com/course/en/en/Learn-English",
+      "data": {
+        "families": [
+          {
+            "path": "/course",
+            "count": 40,
+            "pathPattern": "/course/{slug}/en/{slug}",
+            "programmatic": true,
+            "titlePattern": "Duolingo",
+            "h1Pattern": "",
+            "avgWords": 0,
+            "schemaTypes": [],
+            "internalLinksAvg": 0,
+            "externalLinksAvg": 0,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://www.duolingo.com/course/en/en/Learn-English",
+                "title": "Duolingo",
+                "h1": "",
+                "words": 0
+              },
+              {
+                "url": "https://www.duolingo.com/course/it/en/Learn-Italian",
+                "title": "Duolingo",
+                "h1": "",
+                "words": 0
+              },
+              {
+                "url": "https://www.duolingo.com/course/tlh/en/Learn-Klingon",
+                "title": "Duolingo",
+                "h1": "",
+                "words": 0
+              }
+            ]
+          },
+          {
+            "path": "/chess",
+            "count": 24,
+            "pathPattern": "/chess/terms/{slug}",
+            "programmatic": false,
+            "titlePattern": "{X} in Chess?",
+            "h1Pattern": "",
+            "avgWords": 0,
+            "schemaTypes": [],
+            "internalLinksAvg": 0,
+            "externalLinksAvg": 0,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 0,
+            "sampled": [
+              {
+                "url": "https://www.duolingo.com/chess/terms/how-does-the-bishop-move-in-chess",
+                "title": "How Does the Bishop Move in Chess?",
+                "h1": "",
+                "words": 0
+              },
+              {
+                "url": "https://www.duolingo.com/chess/terms/knight-fork",
+                "title": "What Is a Knight Fork in Chess?",
+                "h1": "",
+                "words": 0
+              },
+              {
+                "url": "https://www.duolingo.com/chess/terms/what-is-check-in-chess",
+                "title": "What Is Check in Chess?",
+                "h1": "",
+                "words": 0
+              }
+            ]
+          }
+        ],
+        "freshness": {
+          "sitemapLast90d": 0,
+          "sitemapWithLastmod": 0,
+          "sameDayShare": 0,
+          "pagesWithDates": 0,
+          "pagesUpdatedLast90d": 0,
+          "lastmodLaterThanPage": 0,
+          "lastmodReset": false
+        },
+        "programmaticFamilies": 1,
+        "pagesWithDates": 0,
+        "pagesUpdatedLast90d": 0,
+        "homepage": {
+          "url": "https://duolingo.com",
+          "title": "Duolingo",
+          "h1": "",
+          "words": 0,
+          "schemaTypes": [],
+          "canonicalSelf": true,
+          "noindex": false,
+          "hreflang": 34,
+          "internalLinks": 0
+        },
+        "pagesFetched": 6,
+        "pagesFailed": 0
+      }
+    },
+    {
+      "id": "E17",
+      "observedAt": "2026-12-10T07:01:07.455Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO keyword map: 3 head terms; top modifiers what is (9)",
+      "data": {
+        "modifiers": [
+          {
+            "modifier": "what is",
+            "count": 9,
+            "examples": [
+              "/chess/terms/what-is-a-fork-in-chess",
+              "/chess/terms/what-is-a-hanging-piece-in-chess",
+              "/chess/terms/what-is-a-pin-in-chess"
+            ]
+          }
+        ],
+        "headTerms": [
+          "learn english",
+          "learn italian",
+          "learn klingon"
+        ],
+        "urlsScanned": 87
+      }
+    },
+    {
+      "id": "E18",
+      "observedAt": "2026-12-10T07:01:07.455Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO subdomains: blog.duolingo.com (3,159 URLs), ar.duolingo.com (28 URLs), bn.duolingo.com (27 URLs), englishtest.duolingo.com (9 URLs), schools.duolingo.com (2 URLs), incubator.duolingo.com (2 URLs), contest.duolingo.com (1 URLs), pillow.duolingo.com (1 URLs)",
+      "url": "https://blog.duolingo.com/sitemap.xml",
+      "data": {
+        "hosts": [
+          {
+            "host": "blog.duolingo.com",
+            "urls": 3159,
+            "sitemap": "https://blog.duolingo.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "ar.duolingo.com",
+            "urls": 28,
+            "sitemap": "https://ar.duolingo.com/sitemap_index.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "bn.duolingo.com",
+            "urls": 27,
+            "sitemap": "https://bn.duolingo.com/sitemap_index.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "englishtest.duolingo.com",
+            "urls": 9,
+            "sitemap": "https://englishtest.duolingo.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "schools.duolingo.com",
+            "urls": 2,
+            "sitemap": "https://schools.duolingo.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "incubator.duolingo.com",
+            "urls": 2,
+            "sitemap": "https://incubator.duolingo.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "contest.duolingo.com",
+            "urls": 1,
+            "sitemap": "https://contest.duolingo.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "pillow.duolingo.com",
+            "urls": 1,
+            "sitemap": "https://pillow.duolingo.com/sitemap.xml",
+            "source": "referenced"
+          }
+        ],
+        "withoutSitemap": [],
+        "checked": [
+          "blog.duolingo.com",
+          "englishtest.duolingo.com",
+          "schools.duolingo.com",
+          "incubator.duolingo.com",
+          "contest.duolingo.com",
+          "pillow.duolingo.com",
+          "ar.duolingo.com",
+          "bn.duolingo.com"
+        ],
+        "totalUrls": 3229
+      }
+    },
+    {
+      "id": "E19",
+      "observedAt": "2026-12-10T07:01:07.455Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO authority: Tranco rank #449 on 2026-12-09 (was #469 on 2026-11-02)",
+      "url": "https://tranco-list.eu/api/ranks/domain/duolingo.com",
+      "data": {
+        "source": "tranco",
+        "domain": "duolingo.com",
+        "inTop1M": true,
+        "rank": 449,
+        "date": "2026-12-09",
+        "rankThen": 469,
+        "dateThen": "2026-11-02",
+        "best": 445,
+        "worst": 478,
+        "days": 38,
+        "note": "Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger."
+      }
+    }
+  ],
+  "unknowns": [
+    {
+      "channel": "paid_tiktok",
+      "reason": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "manualCheck": "https://library.tiktok.com/ads?region=all&adv_name=Duolingo"
+    },
+    {
+      "channel": "paid_reddit",
+      "reason": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "manualCheck": "https://www.reddit.com/search/?q=Duolingo"
+    },
+    {
+      "channel": "paid_meta",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=Duolingo&search_type=keyword_unordered"
+    },
+    {
+      "channel": "paid_google",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://adstransparency.google.com/?region=anywhere&domain=duolingo.com"
+    },
+    {
+      "channel": "paid_linkedin",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.linkedin.com/ad-library/search?accountOwner=Duolingo"
+    },
+    {
+      "channel": "organic_tiktok",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_instagram",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_youtube",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_x",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_linkedin",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "community",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "manualCheck": "https://www.reddit.com/search/?q=duolingo.com"
+    },
+    {
+      "channel": "reddit_marketing",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "manualCheck": "https://www.reddit.com/search/?q=Duolingo"
+    },
+    {
+      "channel": "founder_led",
+      "reason": "SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked",
+      "manualCheck": "https://www.google.com/search?q=%22Duolingo%22%20founder%20site%3Alinkedin.com%2Fin"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"learn english\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=learn%20english"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"learn italian\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=learn%20italian"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"learn klingon\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=learn%20klingon"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /course not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/duolingo.com/course/*"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /chess not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/duolingo.com/chess/*"
+    }
+  ],
+  "sources": [
+    {
+      "source": "website",
+      "status": "ok",
+      "ms": 2200
+    },
+    {
+      "source": "paid",
+      "status": "ok",
+      "ms": 2
+    },
+    {
+      "source": "social",
+      "status": "ok",
+      "ms": 2
+    },
+    {
+      "source": "community",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "appstore",
+      "status": "ok",
+      "ms": 1204
+    },
+    {
+      "source": "apple_ads",
+      "status": "ok",
+      "ms": 1249
+    },
+    {
+      "source": "founders",
+      "status": "ok",
+      "ms": 2780
+    },
+    {
+      "source": "wayback",
+      "status": "ok",
+      "ms": 10937
+    },
+    {
+      "source": "seo",
+      "status": "ok",
+      "ms": 16428
+    },
+    {
+      "source": "hackernews",
+      "status": "error",
+      "reason": "The operation was aborted due to timeout",
+      "ms": 20010
+    }
+  ],
+  "credits": {
+    "scrapecreators": null
+  },
+  "content": [
+    {
+      "id": "apple:4c1d90f55271b443376190cef0b1efad",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/de/3f/e6/de3fe6d2-a418-e43c-5977-a3ee943edaf0/iOS_6.5_01.jpg/2688x1242.jpg",
+      "author": "Duolingo",
+      "date": "2026-07-06",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 2
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E9"
+    },
+    {
+      "id": "apple:1985c8c55b2cd167e0bbd8b69f63f866",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c5/c4/f8/c5c4f829-b3fc-59ff-6b32-4de8afd28b55/de29bf05-6752-4112-b337-2f6245984fd9_de_iphone6.5_screen_1.png/2688x1242.png",
+      "author": "Duolingo",
+      "date": "2026-07-06",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 1
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E9"
+    },
+    {
+      "id": "apple:393c6a571d8c970b6e19f9929ef38484",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik",
+      "text": "Icon Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/de/3f/e6/de3fe6d2-a418-e43c-5977-a3ee943edaf0/iOS_6.5_01.jpg/2688x1242.jpg",
+      "author": "Duolingo",
+      "date": "2026-07-06",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 1
+      },
+      "tags": [
+        "DE",
+        "Icon Ad"
+      ],
+      "evidence": "E9"
+    },
+    {
+      "id": "apple:7704366945e755420fd4e5b7059de024",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6c/f8/25/6cf8250b-d774-9667-3db3-aa2e56e42cb6/iOS_6.5_01.jpg/2688x1242.jpg",
+      "author": "Duolingo",
+      "date": "2026-06-27",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 7
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E9"
+    },
+    {
+      "id": "apple:f17c847e93db75cdf1b783d578f2ee82",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/15/29/b9152933-408e-456d-350c-b4cbfe752895/iOS_6.5_01.jpg/2688x1242.jpg",
+      "author": "Duolingo",
+      "date": "2026-06-23",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 4
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E9"
+    },
+    {
+      "id": "apple:a3ad1490ba72d7a9798bd08eb418ba24",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo – Sprachkurse — Lerne Englisch, Spanisch u. a.",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c5/c4/f8/c5c4f829-b3fc-59ff-6b32-4de8afd28b55/de29bf05-6752-4112-b337-2f6245984fd9_de_iphone6.5_screen_1.png/2688x1242.png",
+      "author": "Duolingo",
+      "date": "2026-03-21",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 3
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E9"
+    },
+    {
+      "id": "apple:ac3276fa3ce1ceb664ae176581ce010f",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo : Cours de langue — Apprends l'anglais et plus",
+      "text": "Icon + Asset Ad · search results · FR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/af/06/73af0670-997f-4fd3-6861-443d94ea00ef/0d0fafcb-fcd4-4a6e-b67d-b749c1c63372_fr_iphone6.5_screen_1__U00282_U0029.png/2688x1242.png",
+      "author": "Duolingo",
+      "date": "2026-03-21",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 3
+      },
+      "tags": [
+        "FR",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E9"
+    },
+    {
+      "id": "apple:a264370b545ed7efaa3468e8a0617000",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Duolingo – Sprachkurse — Lerne Englisch, Spanisch u. a.",
+      "text": "Icon Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c5/c4/f8/c5c4f829-b3fc-59ff-6b32-4de8afd28b55/de29bf05-6752-4112-b337-2f6245984fd9_de_iphone6.5_screen_1.png/2688x1242.png",
+      "author": "Duolingo",
+      "date": "2026-03-19",
+      "status": "inactive",
+      "metrics": {
+        "runningDays": 1
+      },
+      "tags": [
+        "DE",
+        "Icon Ad"
+      ],
+      "evidence": "E9"
+    }
+  ],
+  "identity": {
+    "logo": "https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png",
+    "logos": [
+      {
+        "url": "https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png",
+        "source": "apple-touch-icon",
+        "size": 180
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/f3/6b/a9f36bb3-dc18-fbe5-6acd-2130afea7929/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/98/01/13/980113b8-da7c-7c23-26c5-4697e7fb522b/AppIcon-1x_U007epad-0-sRGB-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Duolingo%20logo%20(2019).svg?width=256",
+        "source": "wikidata"
+      },
+      {
+        "url": "https://www.duolingo.com/images/facebook/duo-08523a2.jpg",
+        "source": "og-image"
+      },
+      {
+        "url": "https://www.google.com/s2/favicons?sz=128&domain=duolingo.com",
+        "source": "favicon",
+        "size": 128
+      }
+    ],
+    "founders": [
+      {
+        "name": "Luis von Ahn",
+        "confidence": "high",
+        "score": 3,
+        "sources": [
+          "wikidata"
+        ],
+        "evidenceUrls": [
+          "https://www.wikidata.org/wiki/Q92984"
+        ],
+        "role": "Founder",
+        "linkedin": "https://www.linkedin.com/in/luis-von-ahn-duolingo",
+        "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Wikimania%202015%20-%20Day%202%20(18)%20(cropped).jpg?width=256",
+        "x": {
+          "handle": "LuisvonAhn",
+          "followers": null,
+          "url": "https://x.com/LuisvonAhn"
+        }
+      },
+      {
+        "name": "Severin Guey",
+        "confidence": "high",
+        "score": 3,
+        "sources": [
+          "wikidata"
+        ],
+        "evidenceUrls": [
+          "https://www.wikidata.org/wiki/Q15644373"
+        ],
+        "role": "Founder",
+        "linkedin": "https://www.linkedin.com/in/severin-hacker",
+        "x": {
+          "handle": "severinhacker",
+          "followers": null,
+          "url": "https://x.com/severinhacker"
+        }
+      }
+    ]
+  }
+}

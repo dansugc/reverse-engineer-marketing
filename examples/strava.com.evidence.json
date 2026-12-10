@@ -1,0 +1,1647 @@
+{
+  "tool": {
+    "name": "reverse-engineer-marketing",
+    "version": "0.2.0"
+  },
+  "harness": {
+    "version": "4",
+    "sha": "037a62963207"
+  },
+  "target": {
+    "input": "strava.com",
+    "kind": "website",
+    "url": "https://strava.com",
+    "domain": "strava.com",
+    "brand": "Strava"
+  },
+  "generatedAt": "2026-12-10T07:09:27.534Z",
+  "brand": "Strava",
+  "discovered": {
+    "socials": {
+      "x": "strava",
+      "instagram": "strava",
+      "linkedin": "strava-inc.",
+      "facebook": "Strava",
+      "github": "strava"
+    },
+    "people": [],
+    "appStoreIds": [],
+    "playIds": [
+      "com.strava"
+    ],
+    "logos": [
+      {
+        "url": "https://www.strava.com/frontend/assets/landing-pages/images/strava-orange.svg",
+        "source": "jsonld"
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 180
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-152x152.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 152
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-144x144.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 144
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-120x120.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 120
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-114x114.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 114
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-76x76.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 76
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-72x72.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 72
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-60x60.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 60
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-57x57.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 57
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/favicon-32x32.png?v=dLlWydWlG8",
+        "source": "icon",
+        "size": 32
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/icon-strava-chrome-192.png?v=dLlWydWlG8",
+        "source": "icon",
+        "size": 192
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/favicon-96x96.png?v=dLlWydWlG8",
+        "source": "icon",
+        "size": 96
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/favicon-16x16.png?v=dLlWydWlG8",
+        "source": "icon",
+        "size": 16
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/70/c3/6c/70c36c31-f70f-1d93-ce0b-3683a0f0e1ae/AppIcon-Primary-0-0-1x_U007ephone-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Strava%20Logo.svg?width=256",
+        "source": "wikidata"
+      }
+    ],
+    "founderHints": [
+      {
+        "name": "Michael Horvath",
+        "role": "Founder",
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q102645919"
+      },
+      {
+        "name": "Mark Gainey",
+        "role": "Founder",
+        "source": "wikidata",
+        "url": "https://www.wikidata.org/wiki/Q139666222"
+      }
+    ],
+    "brandName": "Strava"
+  },
+  "scorecard": [
+    {
+      "channel": "paid_meta",
+      "status": "likely",
+      "strength": 1,
+      "signal": "Meta Pixel installed (no ad-library confirmation)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_google",
+      "status": "likely",
+      "strength": 1,
+      "signal": "Google Ads conversion tag installed (no ad-library confirmation)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_reddit",
+      "status": "likely",
+      "strength": 1,
+      "signal": "Reddit Pixel installed (no ad-library confirmation)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_tiktok",
+      "status": "likely",
+      "strength": 1,
+      "signal": "TikTok Pixel installed (no ad-library confirmation)",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "paid_apple",
+      "status": "active",
+      "strength": 3,
+      "signal": "2,722 App Store ads in the EU last year, 50 live in sample",
+      "evidence": [
+        "E16"
+      ]
+    },
+    {
+      "channel": "organic_tiktok",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_instagram",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_youtube",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No account linked from the site",
+      "evidence": []
+    },
+    {
+      "channel": "organic_x",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "organic_linkedin",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "evidence": []
+    },
+    {
+      "channel": "seo",
+      "status": "active",
+      "strength": 3,
+      "signal": "50,000 indexed URLs (+6,141 on subdomains), 1 programmatic families (lead /clubs: \"{X} | Strava\"); 0 content updates/90d; rankings not checked",
+      "evidence": [
+        "E14",
+        "E17",
+        "E18",
+        "E19",
+        "E20"
+      ]
+    },
+    {
+      "channel": "geo",
+      "status": "none",
+      "strength": 0,
+      "signal": "no llms.txt; blocks GPTBot, ClaudeBot, Google-Extended",
+      "evidence": [
+        "E15"
+      ]
+    },
+    {
+      "channel": "founder_led",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "Founders: Michael Horvath, Mark Gainey (audience not checked)",
+      "evidence": [
+        "E13"
+      ]
+    },
+    {
+      "channel": "reddit_marketing",
+      "status": "likely",
+      "strength": 1,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "evidence": [
+        "E4"
+      ]
+    },
+    {
+      "channel": "community",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "evidence": []
+    },
+    {
+      "channel": "launches",
+      "status": "active",
+      "strength": 2,
+      "signal": "Hacker News: 52 submissions, best 258 points",
+      "evidence": [
+        "E11"
+      ]
+    },
+    {
+      "channel": "app_store",
+      "status": "active",
+      "strength": 3,
+      "signal": "App Store: Strava: Run, Bike, Walk — 383,188 ratings, 4.81★; Google Play: Strava: Run, Bike, Walk — 100M+ downloads",
+      "evidence": [
+        "E9",
+        "E10"
+      ]
+    },
+    {
+      "channel": "lifecycle",
+      "status": "unknown",
+      "strength": 0,
+      "signal": "No email tool visible client-side (most run server-side)",
+      "evidence": [
+        "E5"
+      ]
+    },
+    {
+      "channel": "affiliate",
+      "status": "none",
+      "strength": 0,
+      "signal": "No affiliate program found",
+      "evidence": [
+        "E5"
+      ]
+    },
+    {
+      "channel": "sales_led",
+      "status": "none",
+      "strength": 0,
+      "signal": "Self-serve only",
+      "evidence": [
+        "E8",
+        "E5"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "observedAt": "2026-12-10T07:09:08.385Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Homepage positioning: \"Community-Powered Motivation\"",
+      "url": "https://www.strava.com/",
+      "data": {
+        "title": "Strava | Running, Cycling & Hiking App - Train, Track & Share",
+        "metaDescription": "Strava connects millions of runners, cyclists, hikers, walkers and other active people through the sports they love – all on our mobile app and website.",
+        "h1": [
+          "Community-Powered Motivation",
+          "Community-Powered Motivation",
+          "Community-Powered Motivation"
+        ],
+        "h2": [
+          "Top Sports",
+          "Join for the tracking, stay for the community.",
+          "Explore our features.",
+          "Feature highlight: Beacon.",
+          "Here's how a Strava subscription takes your experience to the next level.",
+          "Join for the tracking, stay for the community.",
+          "Explore our features.",
+          "Feature highlight: Beacon.",
+          "Here's how a Strava subscription takes your experience to the next level."
+        ],
+        "ctas": [
+          "Sign Up",
+          "Get the App",
+          "Sign Up With Google",
+          "Sign Up With Apple",
+          "Sign Up With Email",
+          "Join Us Now",
+          "Join us for free.",
+          "Try"
+        ],
+        "lang": "en-US",
+        "wordCount": 51824,
+        "socialProof": [],
+        "jsonLdTypes": [
+          "Organization"
+        ]
+      }
+    },
+    {
+      "id": "E2",
+      "observedAt": "2026-12-10T07:09:08.385Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Linked channels: x, instagram, linkedin, facebook, github",
+      "url": "https://www.strava.com/",
+      "data": {
+        "socials": {
+          "x": "strava",
+          "instagram": "strava",
+          "linkedin": "strava-inc.",
+          "facebook": "Strava",
+          "github": "strava"
+        },
+        "people": [],
+        "appStoreIds": [],
+        "playIds": [
+          "com.strava"
+        ]
+      }
+    },
+    {
+      "id": "E3",
+      "observedAt": "2026-12-10T07:09:08.385Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "2 tagged links (utm/ref) on homepage",
+      "url": "https://www.strava.com/",
+      "data": [
+        {
+          "url": "https://www.strava.com/bulk-subscriptions",
+          "source": "subsfooter",
+          "medium": "referral"
+        },
+        {
+          "url": "https://business.strava.com/",
+          "source": "footer",
+          "medium": "referral"
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "observedAt": "2026-12-10T07:09:08.877Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Ad/attribution pixels: Meta Pixel, Google Ads conversion tag, TikTok Pixel, Reddit Pixel, Google Floodlight / DV360",
+      "url": "https://www.strava.com/",
+      "data": {
+        "pixels": [
+          {
+            "id": "meta_pixel",
+            "name": "Meta Pixel",
+            "category": "ads_pixel",
+            "implies": "paid_meta",
+            "ids": [],
+            "foundIn": [
+              "GTM-TP845S"
+            ]
+          },
+          {
+            "id": "google_ads",
+            "name": "Google Ads conversion tag",
+            "category": "ads_pixel",
+            "implies": "paid_google",
+            "ids": [
+              "AW-982294032"
+            ],
+            "foundIn": [
+              "GTM-TP845S"
+            ]
+          },
+          {
+            "id": "tiktok_pixel",
+            "name": "TikTok Pixel",
+            "category": "ads_pixel",
+            "implies": "paid_tiktok",
+            "ids": [],
+            "foundIn": [
+              "GTM-TP845S"
+            ]
+          },
+          {
+            "id": "reddit_pixel",
+            "name": "Reddit Pixel",
+            "category": "ads_pixel",
+            "implies": "paid_reddit",
+            "ids": [],
+            "foundIn": [
+              "GTM-TP845S"
+            ]
+          },
+          {
+            "id": "google_dv360",
+            "name": "Google Floodlight / DV360",
+            "category": "ads_pixel",
+            "implies": "paid_programmatic",
+            "ids": [],
+            "foundIn": [
+              "GTM-TP845S"
+            ]
+          }
+        ],
+        "gtmContainersScanned": [
+          "GTM-TP845S"
+        ]
+      }
+    },
+    {
+      "id": "E5",
+      "observedAt": "2026-12-10T07:09:08.877Z",
+      "source": "tracking",
+      "kind": "observation",
+      "title": "Marketing stack: Google Tag Manager, Next.js",
+      "url": "https://www.strava.com/",
+      "data": {
+        "byCategory": {
+          "tag_manager": [
+            "Google Tag Manager (GTM-TP845S)"
+          ],
+          "site_builder": [
+            "Next.js"
+          ]
+        },
+        "tags": [
+          {
+            "id": "gtm",
+            "name": "Google Tag Manager",
+            "category": "tag_manager",
+            "ids": [
+              "GTM-TP845S"
+            ],
+            "foundIn": [
+              "page"
+            ]
+          },
+          {
+            "id": "nextjs",
+            "name": "Next.js",
+            "category": "site_builder",
+            "ids": [],
+            "foundIn": [
+              "page"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "E6",
+      "observedAt": "2026-12-10T07:09:08.878Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "Key pages found: changelog, about, careers",
+      "url": "https://www.strava.com/",
+      "data": {
+        "changelog": "https://www.strava.com/whats-new",
+        "about": "https://www.strava.com/about",
+        "careers": "https://www.strava.com/careers"
+      }
+    },
+    {
+      "id": "E7",
+      "observedAt": "2026-12-10T07:09:09.517Z",
+      "source": "website",
+      "kind": "observation",
+      "title": "About/team page",
+      "url": "https://www.strava.com/about",
+      "data": {
+        "h1": [],
+        "h2": [
+          "Menu",
+          "Follow",
+          "Get Started"
+        ],
+        "excerpt": "Menu Home Features Subscription More Stories Support Sign Up Log In Menu Sign Up Join Us About Us What's New Subscribe Careers Log In Sign Up © 2026 Strava, Inc. All rights reserved Privacy Policy Do Not Share My Personal Information Menu Features Subscription Family Plan Bulk Subscriptions Student Discount Teacher, Military & Medical Discount (US Only) Send a Gift Routes About Stories Support Careers Press Business Follow Facebook Instagram Twitter Youtube LinkedIn Get Started Sign UP Login",
+        "linkedinPeople": []
+      }
+    },
+    {
+      "id": "E8",
+      "observedAt": "2026-12-10T07:09:09.518Z",
+      "source": "website",
+      "kind": "derivation",
+      "title": "Monetization: no public pricing found",
+      "url": "https://www.strava.com/",
+      "data": {
+        "prices": [],
+        "freePlan": false,
+        "freeTrial": false,
+        "moneyBack": false,
+        "contactSales": false,
+        "perSeat": false,
+        "annualDiscount": false,
+        "lifetimeDeal": false,
+        "usageBased": false,
+        "pricingPageFound": false
+      }
+    },
+    {
+      "id": "E9",
+      "observedAt": "2026-12-10T07:09:10.649Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "App Store: Strava: Run, Bike, Walk — 383,188 ratings, 4.81★",
+      "url": "https://apps.apple.com/us/app/strava-run-bike-walk/id426826309?uo=4",
+      "data": {
+        "appId": "426826309",
+        "name": "Strava: Run, Bike, Walk",
+        "seller": "Strava Inc.",
+        "sellerUrl": "https://www.strava.com/how-it-works",
+        "genres": [
+          "Health & Fitness",
+          "Sports"
+        ],
+        "price": "Free",
+        "ratingCount": 383188,
+        "rating": 4.81147,
+        "firstReleased": "2011-03-24T06:41:32Z",
+        "lastUpdated": "2026-12-09T20:11:40Z",
+        "version": "493.0.0",
+        "releaseNotes": "Switch any activity to Hybrid Racing and give your HYROX training a home on Strava. Tag it as a race, simulation, or training, and your Workout Log will mirror the race format. Follow a guided series built for your goal, like Strength for Runners or Core workout. Available to subscribers.",
+        "description": "*App Store Award Winner -Apple Watch App of the Year* Strava makes fitness tracking social. We house your entire active journey in one spot – and you get to share it with friends. Here’s how: • Record everything – runs, rides, hikes, yoga and over 50+ other sport types. Think of Strava as the homebase of your movement. • See the full story of your strength training – Lifting in the gym weekly, doing HIIT workouts, and showing up to your group weight training classes? Use your favorite device or strength app and your exercises, sets, reps, weights and a muscle map show up automatically. Or start your strength journey today and see how quickly strength workouts become a key part of your active life. • Discover anywhere – our Routes tool uses de-identified Strava data to intelligently recommend popular routes based on your preferences. You can also build your own. • Uncover popular hiking Routes in your area, including local favorites, scenic trails, and long-distance climbs • Build a support network – Strava’s about celebrating movement. Here you’ll find your community and cheer each other on. • Train smarter – get data insights to understand your progress and see how you improve. Your Training Log is the record of all your workouts. • Get more from your workout – Powered by AI, Athlete Intelligence turns workout data into into instant insights. Keeping you motivated and ready for the next workout – without the guesswork. • Move safer – share your real-time location with loved…",
+        "screenshots": 10,
+        "contentRating": "12+"
+      }
+    },
+    {
+      "id": "E10",
+      "observedAt": "2026-12-10T07:09:11.248Z",
+      "source": "appstore",
+      "kind": "observation",
+      "title": "Google Play: Strava: Run, Bike, Walk — 100M+ downloads",
+      "url": "https://play.google.com/store/apps/details?id=com.strava&hl=en_US",
+      "data": {
+        "installs": "100M+",
+        "description": "Track your active life in one place and share the journey with friends."
+      }
+    },
+    {
+      "id": "E11",
+      "observedAt": "2026-12-10T07:09:11.924Z",
+      "source": "hackernews",
+      "kind": "observation",
+      "title": "Hacker News: 52 submissions, best 258 points",
+      "url": "https://hn.algolia.com/?query=strava.com",
+      "data": [
+        {
+          "title": "Global heatmap of cycling and running routes",
+          "points": 258,
+          "comments": 139,
+          "date": "2014-05-02",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=7687900"
+        },
+        {
+          "title": "The World's Athletic Activity Mapped",
+          "points": 77,
+          "comments": 24,
+          "date": "2017-11-24",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=15771562"
+        },
+        {
+          "title": "Addressing the recent attention focused on Strava and our global heatmap",
+          "points": 52,
+          "comments": 66,
+          "date": "2018-01-31",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=16277690"
+        },
+        {
+          "title": "A Letter to the Strava Community",
+          "points": 13,
+          "comments": 7,
+          "date": "2018-01-30",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=16262821"
+        },
+        {
+          "title": "How Strava Merges Code (Butler Merge Queue)",
+          "points": 5,
+          "comments": 0,
+          "date": "2017-03-28",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=13977497"
+        },
+        {
+          "title": "Mesos at Strava",
+          "points": 5,
+          "comments": 0,
+          "date": "2016-09-06",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=12439967"
+        },
+        {
+          "title": "Strava Insights",
+          "points": 4,
+          "comments": 0,
+          "date": "2015-10-06",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=10341443"
+        },
+        {
+          "title": "A letter to the Strava community",
+          "points": 3,
+          "comments": 1,
+          "date": "2018-01-30",
+          "showHN": false,
+          "url": "https://news.ycombinator.com/item?id=16266196"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "observedAt": "2026-12-10T07:09:12.069Z",
+      "source": "wikidata",
+      "kind": "observation",
+      "title": "Wikidata: Strava, founded 2009 by Michael Horvath, Mark Gainey",
+      "url": "https://www.wikidata.org/wiki/Q13884156",
+      "data": {
+        "item": "Q13884156",
+        "description": "fitness tracking app for iOS and Android",
+        "inception": "2009",
+        "founders": [
+          {
+            "name": "Michael Horvath",
+            "role": "Founder",
+            "wikidata": "https://www.wikidata.org/wiki/Q102645919"
+          },
+          {
+            "name": "Mark Gainey",
+            "role": "Founder",
+            "wikidata": "https://www.wikidata.org/wiki/Q139666222"
+          }
+        ],
+        "ceos": [],
+        "logo": "https://commons.wikimedia.org/wiki/Special:FilePath/Strava%20Logo.svg?width=256"
+      }
+    },
+    {
+      "id": "E13",
+      "observedAt": "2026-12-10T07:09:12.069Z",
+      "source": "founders",
+      "kind": "observation",
+      "title": "Founders/leaders: Michael Horvath (Founder); Mark Gainey (Founder)",
+      "url": "https://www.google.com/search?q=%22Strava%22%20founder",
+      "data": [
+        {
+          "name": "Michael Horvath",
+          "confidence": "high",
+          "score": 3,
+          "sources": [
+            "wikidata"
+          ],
+          "evidenceUrls": [
+            "https://www.wikidata.org/wiki/Q102645919"
+          ],
+          "role": "Founder"
+        },
+        {
+          "name": "Mark Gainey",
+          "confidence": "high",
+          "score": 3,
+          "sources": [
+            "wikidata"
+          ],
+          "evidenceUrls": [
+            "https://www.wikidata.org/wiki/Q139666222"
+          ],
+          "role": "Founder"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "observedAt": "2026-12-10T07:09:13.340Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "Sitemap: 50,000 URLs, 1 programmatic page families, 0 content updates in 90d",
+      "url": "https://sitemap.strava.com/sitemap.xml",
+      "data": {
+        "totalUrls": 50000,
+        "sections": [
+          {
+            "path": "/clubs",
+            "count": 49999,
+            "examples": [
+              "/clubs/61404",
+              "/clubs/62342",
+              "/clubs/62524",
+              "/clubs/62584"
+            ],
+            "programmatic": true,
+            "freshLast90d": 0
+          },
+          {
+            "path": "/",
+            "count": 1,
+            "examples": [
+              "/"
+            ],
+            "programmatic": false,
+            "freshLast90d": 0
+          }
+        ],
+        "locales": [],
+        "patterns": {
+          "comparison": 0,
+          "alternatives": 0,
+          "integrations": 0,
+          "templates": 0,
+          "tools": 0,
+          "glossary": 0,
+          "useCases": 0,
+          "locations": 0,
+          "howTo": 0,
+          "listicles": 0
+        },
+        "blogPostsLast30d": 0,
+        "blogPostsLast90d": 0,
+        "sitemapsRead": [
+          "https://sitemap.strava.com/sitemap.xml",
+          "https://sitemap.strava.com/2018-05-10-09-59-02/sitemap1.xml",
+          "https://sitemap.strava.com/2018-05-10-09-59-02/sitemap2.xml",
+          "https://sitemap.strava.com/2018-05-10-09-59-02/sitemap3.xml",
+          "https://sitemap.strava.com/2018-05-10-09-59-02/sitemap4.xml"
+        ]
+      }
+    },
+    {
+      "id": "E15",
+      "observedAt": "2026-12-10T07:09:13.340Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "AI-search stance: no llms.txt; GPTBot, ClaudeBot, Google-Extended",
+      "url": "https://strava.com/robots.txt",
+      "data": {
+        "robots": {
+          "sitemaps": [
+            "https://sitemap.strava.com/sitemap.xml"
+          ],
+          "aiBots": {
+            "GPTBot": "blocked",
+            "OAI-SearchBot": "unspecified",
+            "ChatGPT-User": "unspecified",
+            "ClaudeBot": "blocked",
+            "Claude-SearchBot": "unspecified",
+            "PerplexityBot": "unspecified",
+            "Google-Extended": "blocked",
+            "CCBot": "unspecified",
+            "Applebot-Extended": "unspecified",
+            "Bytespider": "unspecified"
+          },
+          "disallowCount": 44
+        },
+        "llmsTxt": null
+      }
+    },
+    {
+      "id": "E16",
+      "observedAt": "2026-12-10T07:09:13.432Z",
+      "source": "apple_ads",
+      "kind": "observation",
+      "title": "Apple Search Ads: 2,722 App Store ads for Strava: spring, cykla, vandra in the EU over the last year (50 of 122 sampled still serving)",
+      "url": "https://adrepository.apple.com/",
+      "data": {
+        "appId": "426826309",
+        "appName": "Strava: spring, cykla, vandra",
+        "developer": "Strava, Inc.",
+        "totalAdsLastYear": 2722,
+        "sampled": 122,
+        "liveInSample": 50,
+        "window": {
+          "start": "2025-12-05",
+          "end": "2026-12-05"
+        },
+        "firstImpressionInSample": "2025-12-02",
+        "startedByMonth": {
+          "2026-06": 50,
+          "2026-11": 38,
+          "2025-12": 22,
+          "2026-12": 12
+        },
+        "countries": {
+          "NL": 17,
+          "FI": 17,
+          "GR": 16,
+          "AT": 16,
+          "DK": 15,
+          "SE": 14,
+          "IE": 12,
+          "ES": 5,
+          "DE": 5,
+          "FR": 5
+        },
+        "placements": {
+          "APPSTORE_SEARCH_RESULTS": 118,
+          "APPSTORE_SEARCH_TAB": 4
+        },
+        "formats": {
+          "Icon + Asset Ad": 90,
+          "Icon Ad": 32
+        },
+        "messages": {
+          "Track & share with friends": 91,
+          "Erleben. Aufzeichnen. Teilen.": 12,
+          "Houd bij en deel met vrienden": 6,
+          "Registra y comparte con amigos": 5,
+          "Suivez vos activités sportives": 5,
+          "Registrera och dela med vänner": 3
+        },
+        "promotionalTexts": {
+          "New! Subscribers with Suunto watches can receive real-time notifications when entering a Strava segment. See your segme…": 32,
+          "We heard you loud and clear! You can now set default gear (like walking shoes) by sport. Track gear accurately to keep …": 17
+        },
+        "languages": {
+          "en-GB": 91,
+          "de-DE": 12,
+          "nl": 6,
+          "es-ES": 5,
+          "fr-FR": 5,
+          "sv": 3
+        },
+        "targeting": {
+          "age": 0,
+          "gender": 0,
+          "location": 0,
+          "customerType": 5,
+          "of": 122
+        },
+        "withVideo": 48,
+        "note": "Apple's Ad Repository covers App Store ads served in EU countries only (DSA). Counts outside the EU are unknown."
+      }
+    },
+    {
+      "id": "E17",
+      "observedAt": "2026-12-10T07:09:27.491Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO page templates: 1 family sampled (3 pages); /clubs \"{X} | Strava\" ×49,999; no page dates",
+      "url": "https://www.strava.com/clubs/234144",
+      "data": {
+        "families": [
+          {
+            "path": "/clubs",
+            "count": 49999,
+            "pathPattern": "/clubs/{slug}",
+            "programmatic": true,
+            "titlePattern": "{X} | Strava",
+            "h1Pattern": "{X}",
+            "avgWords": 119,
+            "schemaTypes": [
+              "Organization"
+            ],
+            "internalLinksAvg": 26,
+            "externalLinksAvg": 7,
+            "indexable": true,
+            "noindexPages": 0,
+            "canonicalElsewhere": 0,
+            "hreflangAvg": 28,
+            "sampled": [
+              {
+                "url": "https://www.strava.com/clubs/234144",
+                "title": "cadet | Strava",
+                "h1": "cadet",
+                "words": 116,
+                "lastmod": "2016-10-27"
+              },
+              {
+                "url": "https://www.strava.com/clubs/229541",
+                "title": "單車甜心 Cycle Sweety Asia - 天元區 | Strava",
+                "h1": "單車甜心 Cycle Sweety Asia - 天元區",
+                "words": 127,
+                "lastmod": "2016-10-04"
+              },
+              {
+                "url": "https://www.strava.com/clubs/229999",
+                "title": "RSS Murfreesboro Poolees | Strava",
+                "h1": "RSS Murfreesboro Poolees",
+                "words": 115,
+                "lastmod": "2016-10-07"
+              }
+            ]
+          }
+        ],
+        "freshness": {
+          "sitemapLast90d": 0,
+          "sitemapWithLastmod": 46731,
+          "sameDayShare": 0.01,
+          "sameDay": "2016-10-07",
+          "pagesWithDates": 0,
+          "pagesUpdatedLast90d": 0,
+          "lastmodLaterThanPage": 0,
+          "lastmodReset": false
+        },
+        "programmaticFamilies": 1,
+        "pagesWithDates": 0,
+        "pagesUpdatedLast90d": 0,
+        "homepage": {
+          "url": "https://strava.com",
+          "title": "Strava | Running, Cycling & Hiking App - Train, Track & Share",
+          "h1": "Community-Powered Motivation",
+          "words": 892,
+          "schemaTypes": [
+            "Organization"
+          ],
+          "canonicalSelf": true,
+          "noindex": false,
+          "hreflang": 28,
+          "internalLinks": 26
+        },
+        "pagesFetched": 3,
+        "pagesFailed": 0
+      }
+    },
+    {
+      "id": "E18",
+      "observedAt": "2026-12-10T07:09:27.530Z",
+      "source": "seo",
+      "kind": "derivation",
+      "title": "SEO keyword map: 2 head terms; top modifiers {year} (2)",
+      "data": {
+        "modifiers": [
+          {
+            "modifier": "{year}",
+            "count": 2,
+            "examples": [
+              "/clubs/2020",
+              "/clubs/2026"
+            ]
+          }
+        ],
+        "headTerms": [
+          "單車甜心 cycle sweety asia",
+          "rss murfreesboro poolees"
+        ],
+        "urlsScanned": 20000
+      }
+    },
+    {
+      "id": "E19",
+      "observedAt": "2026-12-10T07:09:27.530Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO subdomains: support.strava.com (5,730 URLs), stories.strava.com (163 URLs), press.strava.com (103 URLs), business.strava.com (85 URLs), partners.strava.com (60 URLs)",
+      "url": "https://support.strava.com/sitemap.xml",
+      "data": {
+        "hosts": [
+          {
+            "host": "support.strava.com",
+            "urls": 5730,
+            "sitemap": "https://support.strava.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "stories.strava.com",
+            "urls": 163,
+            "sitemap": "https://stories.strava.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "press.strava.com",
+            "urls": 103,
+            "sitemap": "https://press.strava.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "business.strava.com",
+            "urls": 85,
+            "sitemap": "https://business.strava.com/sitemap.xml",
+            "source": "referenced"
+          },
+          {
+            "host": "partners.strava.com",
+            "urls": 60,
+            "sitemap": "https://partners.strava.com/sitemap.xml",
+            "source": "referenced"
+          }
+        ],
+        "withoutSitemap": [],
+        "checked": [
+          "sitemap.strava.com",
+          "support.strava.com",
+          "stories.strava.com",
+          "business.strava.com",
+          "partners.strava.com",
+          "press.strava.com",
+          "blog.strava.com",
+          "docs.strava.com"
+        ],
+        "totalUrls": 6141
+      }
+    },
+    {
+      "id": "E20",
+      "observedAt": "2026-12-10T07:09:27.530Z",
+      "source": "seo",
+      "kind": "observation",
+      "title": "SEO authority: Tranco rank #2,029 on 2026-12-09 (was #1,996 on 2026-11-02)",
+      "url": "https://tranco-list.eu/api/ranks/domain/strava.com",
+      "data": {
+        "source": "tranco",
+        "domain": "strava.com",
+        "inTop1M": true,
+        "rank": 2029,
+        "date": "2026-12-09",
+        "rankThen": 1996,
+        "dateThen": "2026-11-02",
+        "best": 1959,
+        "worst": 2073,
+        "days": 38,
+        "note": "Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger."
+      }
+    }
+  ],
+  "unknowns": [
+    {
+      "channel": "paid_tiktok",
+      "reason": "TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking)",
+      "manualCheck": "https://library.tiktok.com/ads?region=all&adv_name=Strava"
+    },
+    {
+      "channel": "paid_reddit",
+      "reason": "Reddit's ad library was shut down; Reddit pixel presence (tracking) is the only signal",
+      "manualCheck": "https://www.reddit.com/search/?q=Strava"
+    },
+    {
+      "channel": "paid_meta",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&q=Strava&search_type=keyword_unordered"
+    },
+    {
+      "channel": "paid_google",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://adstransparency.google.com/?region=anywhere&domain=strava.com"
+    },
+    {
+      "channel": "paid_linkedin",
+      "reason": "SCRAPECREATORS_API_KEY not set",
+      "manualCheck": "https://www.linkedin.com/ad-library/search?accountOwner=Strava"
+    },
+    {
+      "channel": "organic_tiktok",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_instagram",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.instagram.com/strava/"
+    },
+    {
+      "channel": "organic_youtube",
+      "reason": "No account linked from the site"
+    },
+    {
+      "channel": "organic_x",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://x.com/strava"
+    },
+    {
+      "channel": "organic_linkedin",
+      "reason": "Account found but SCRAPECREATORS_API_KEY not set — no stats",
+      "manualCheck": "https://www.linkedin.com/company/strava-inc."
+    },
+    {
+      "channel": "community",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped",
+      "manualCheck": "https://www.reddit.com/search/?q=strava.com"
+    },
+    {
+      "channel": "reddit_marketing",
+      "reason": "SCRAPECREATORS_API_KEY not set — Reddit not checked",
+      "manualCheck": "https://www.reddit.com/search/?q=Strava"
+    },
+    {
+      "channel": "founder_led",
+      "reason": "SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked",
+      "manualCheck": "https://www.google.com/search?q=%22Strava%22%20founder%20site%3Alinkedin.com%2Fin"
+    },
+    {
+      "channel": "positioning_history",
+      "reason": "No Wayback Machine snapshots",
+      "manualCheck": "https://web.archive.org/web/*/strava.com"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"單車甜心 cycle sweety asia\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=%E5%96%AE%E8%BB%8A%E7%94%9C%E5%BF%83%20cycle%20sweety%20asia"
+    },
+    {
+      "channel": "seo",
+      "reason": "Google ranking for \"rss murfreesboro poolees\" not checked: no SCRAPECREATORS_API_KEY",
+      "manualCheck": "https://www.google.com/search?q=rss%20murfreesboro%20poolees"
+    },
+    {
+      "channel": "seo",
+      "reason": "Wayback timeline for /clubs not available (timed out)",
+      "manualCheck": "https://web.archive.org/web/*/strava.com/clubs/*"
+    }
+  ],
+  "sources": [
+    {
+      "source": "website",
+      "status": "ok",
+      "ms": 3686
+    },
+    {
+      "source": "paid",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "social",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "community",
+      "status": "ok",
+      "ms": 0
+    },
+    {
+      "source": "appstore",
+      "status": "ok",
+      "ms": 1729
+    },
+    {
+      "source": "hackernews",
+      "status": "ok",
+      "ms": 675
+    },
+    {
+      "source": "founders",
+      "status": "ok",
+      "ms": 2550
+    },
+    {
+      "source": "apple_ads",
+      "status": "ok",
+      "ms": 2488
+    },
+    {
+      "source": "wayback",
+      "status": "ok",
+      "ms": 5846
+    },
+    {
+      "source": "seo",
+      "status": "ok",
+      "ms": 18012
+    }
+  ],
+  "credits": {
+    "scrapecreators": null
+  },
+  "content": [
+    {
+      "id": "apple:03492b2decedabfa0e9cc7308b03fb3b",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: spring, cykla, vandra — Registrera och dela med vänner",
+      "text": "Icon + Asset Ad · search results · SE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png",
+      "video": "https://apptrailers-ssl.itunes.apple.com/itunes-assets/PurpleVideo221/v4/a6/f2/50/a6f250e3-79cf-dcd3-af53-82f6b1b93b35/P1126263724_default.m3u8",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "SE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:0b1dc50b273a561b34e5e6a6a5ace5f0",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: hardlopen en fietsen — Houd bij en deel met vrienden",
+      "text": "Icon Ad · search tab · NL",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png",
+      "video": "https://apptrailers-ssl.itunes.apple.com/itunes-assets/PurpleVideo221/v4/a6/f2/50/a6f250e3-79cf-dcd3-af53-82f6b1b93b35/P1126263724_default.m3u8",
+      "author": "Strava, Inc.",
+      "date": "2026-12-01",
+      "status": "active",
+      "metrics": {
+        "runningDays": 4
+      },
+      "tags": [
+        "NL",
+        "Icon Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:0b5bdedb2eaf6c0fe58729e3d916283e",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon + Asset Ad · search results · IE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/55/c3/de/55c3dead-16cf-730d-97a8-450bbc6c209f/Group_2087327923__U00281_U0029.jpg/2688x1242.jpg",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "IE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:0c21c44245ee32a1ea72ff50fbc52ac7",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon + Asset Ad · search results · SE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/Purple211/v4/2a/20/e4/2a20e460-3a85-e284-6894-74bbf8a22c12/AppIcon-Primary-0-0-1x_U007ephone-0-1-0-0-sRGB-85-220.png/1024x1024.png",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "SE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:0c86b5bdf794f93042cb2503e2655921",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon + Asset Ad · search results · SE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/ce/66/4f/ce664f92-0e40-fed0-1ca0-cf2e580730ab/53b8578c-53e0-4d5f-99d8-acc72e7cb0d2_AppStore-Primary-en-US-Card-03-Ride.png/2778x1284.png",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "SE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:23c2f7f695f74eaf91c624328472612a",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon + Asset Ad · search results · DK",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/d6/81/b1/d681b181-059c-0bce-1b9c-1ce73f91f469/a186075e-7bd8-4e2c-ad42-b8ba12f7bec6_AppStore-Primary-en-US-Card-02-MTBRide.png/2778x1284.png",
+      "author": "Strava, Inc.",
+      "date": "2026-12-03",
+      "status": "active",
+      "metrics": {
+        "runningDays": 2
+      },
+      "tags": [
+        "DK",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:2558ff894031d31cb931bce4cfc1950a",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon Ad · search results · GR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/5d/38/d85d3879-493c-5ba6-36cd-1ca6e44e8f07/AppStore-TodayTab-6.5-en-US.jpg/2688x1242.jpg",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "GR",
+        "Icon Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:2f60f4bd95794a9a6b825415ddf168a9",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: hardlopen en fietsen — Houd bij en deel met vrienden",
+      "text": "Icon Ad · search results · NL",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/db/ea/36/dbea369c-fcd9-aff9-deab-197cc096ac26/AppStore-TodayTab-6.5-nl-NL.jpg/2688x1242.jpg",
+      "author": "Strava, Inc.",
+      "date": "2026-12-02",
+      "status": "active",
+      "metrics": {
+        "runningDays": 3
+      },
+      "tags": [
+        "NL",
+        "Icon Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:312eb8b5fa6330e06376f09291abfb7a",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon + Asset Ad · search results · FI",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png",
+      "video": "https://apptrailers-ssl.itunes.apple.com/itunes-assets/PurpleVideo221/v4/a6/f2/50/a6f250e3-79cf-dcd3-af53-82f6b1b93b35/P1126263724_default.m3u8",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "FI",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:34c74053d242634f5db3439af7303f4d",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: corre, camina, pedalea — Registra y comparte con amigos",
+      "text": "Icon Ad · search results · ES",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png",
+      "video": "https://apptrailers-ssl.itunes.apple.com/itunes-assets/PurpleVideo221/v4/a6/f2/50/a6f250e3-79cf-dcd3-af53-82f6b1b93b35/P1126263724_default.m3u8",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "ES",
+        "Icon Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:35a77324bf6f0ea77b4fdcbba8e74d54",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Laufen & Radfahren — Erleben. Aufzeichnen. Teilen.",
+      "text": "Icon Ad · search results · AT",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c8/9d/30/c89d3006-fdf0-77ec-2875-ca241a286797/AppStore-TodayTab-6.5-de-DE.jpg/2688x1242.jpg",
+      "author": "Strava, Inc.",
+      "date": "2026-12-03",
+      "status": "active",
+      "metrics": {
+        "runningDays": 2
+      },
+      "tags": [
+        "AT",
+        "Icon Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:3bc2b0366d5f3070ca90ef72fde08db5",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Laufen & Radfahren — Erleben. Aufzeichnen. Teilen.",
+      "text": "Icon + Asset Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/78/a0/dc/78a0dcb8-4f57-ddc2-35e3-1bdf77958ea6/13-ASO-6.5-StrengthADP-de-DE.jpg/2688x1242.jpg",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "DE",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:3d8925cc13521d6f1d57b969e81b2b27",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon Ad · search tab · FI",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png",
+      "video": "https://apptrailers-ssl.itunes.apple.com/itunes-assets/PurpleVideo221/v4/a6/f2/50/a6f250e3-79cf-dcd3-af53-82f6b1b93b35/P1126263724_default.m3u8",
+      "author": "Strava, Inc.",
+      "date": "2026-12-01",
+      "status": "active",
+      "metrics": {
+        "runningDays": 4
+      },
+      "tags": [
+        "FI",
+        "Icon Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:4855a7a4f5871577ff9097b55c992653",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava : course, vélo, rando — Suivez vos activités sportives",
+      "text": "Icon + Asset Ad · search results · FR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleVideo211/v4/e0/d5/ba/e0d5bada-3325-13fe-9799-e90936372ddf/Job526596b9-b7e7-403c-ae07-33e552c63cb1-192533578-PreviewImage_Preview_Image_Intermediate_nonvideo_377108963_2161501954-Time1747260600683.png/1920x886.png",
+      "video": "https://apptrailers-ssl.itunes.apple.com/itunes-assets/PurpleVideo221/v4/a6/f2/50/a6f250e3-79cf-dcd3-af53-82f6b1b93b35/P1126263724_default.m3u8",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "FR",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:56e02b7f0e7a2c95f8873e4a9edf4fba",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Laufen & Radfahren — Erleben. Aufzeichnen. Teilen.",
+      "text": "Icon Ad · search results · DE",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/78/a0/dc/78a0dcb8-4f57-ddc2-35e3-1bdf77958ea6/13-ASO-6.5-StrengthADP-de-DE.jpg/2688x1242.jpg",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "DE",
+        "Icon Ad"
+      ],
+      "evidence": "E16"
+    },
+    {
+      "id": "apple:58475ae3f6ab34489d0368f446e46e91",
+      "platform": "apple_ads",
+      "kind": "ad",
+      "url": "https://adrepository.apple.com/",
+      "title": "Strava: Run, Bike, Walk — Track & share with friends",
+      "text": "Icon + Asset Ad · search results · GR",
+      "thumb": "https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d8/5d/38/d85d3879-493c-5ba6-36cd-1ca6e44e8f07/AppStore-TodayTab-6.5-en-US.jpg/2688x1242.jpg",
+      "author": "Strava, Inc.",
+      "date": "2026-11-30",
+      "status": "active",
+      "metrics": {
+        "runningDays": 5
+      },
+      "tags": [
+        "GR",
+        "Icon + Asset Ad"
+      ],
+      "evidence": "E16"
+    }
+  ],
+  "identity": {
+    "logo": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8",
+    "logos": [
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-180x180.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 180
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-152x152.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 152
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-144x144.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 144
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-120x120.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 120
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-114x114.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 114
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-76x76.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 76
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-72x72.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 72
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-60x60.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 60
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/apple-touch-icon-57x57.png?v=dLlWydWlG8",
+        "source": "apple-touch-icon",
+        "size": 57
+      },
+      {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/70/c3/6c/70c36c31-f70f-1d93-ce0b-3683a0f0e1ae/AppIcon-Primary-0-0-1x_U007ephone-0-1-0-0-sRGB-85-220.png/512x512bb.jpg",
+        "source": "appstore",
+        "size": 512
+      },
+      {
+        "url": "https://www.strava.com/frontend/assets/landing-pages/images/strava-orange.svg",
+        "source": "jsonld"
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/icon-strava-chrome-192.png?v=dLlWydWlG8",
+        "source": "icon",
+        "size": 192
+      },
+      {
+        "url": "https://d3nn82uaxijpm6.cloudfront.net/favicon-96x96.png?v=dLlWydWlG8",
+        "source": "icon",
+        "size": 96
+      },
+      {
+        "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Strava%20Logo.svg?width=256",
+        "source": "wikidata"
+      },
+      {
+        "url": "https://www.google.com/s2/favicons?sz=128&domain=strava.com",
+        "source": "favicon",
+        "size": 128
+      }
+    ],
+    "founders": [
+      {
+        "name": "Michael Horvath",
+        "confidence": "high",
+        "score": 3,
+        "sources": [
+          "wikidata"
+        ],
+        "evidenceUrls": [
+          "https://www.wikidata.org/wiki/Q102645919"
+        ],
+        "role": "Founder"
+      },
+      {
+        "name": "Mark Gainey",
+        "confidence": "high",
+        "score": 3,
+        "sources": [
+          "wikidata"
+        ],
+        "evidenceUrls": [
+          "https://www.wikidata.org/wiki/Q139666222"
+        ],
+        "role": "Founder"
+      }
+    ]
+  }
+}

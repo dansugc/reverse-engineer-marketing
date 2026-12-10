@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'sha256-8t+VH6UR8eHmZaWdvzr8hW+NtH9AnfSMwPdQTF1S15U='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How Duolingo does marketing: ads, SEO, social (December 2026)</title>
+<meta name="description" content="A free app with a very large App Store footprint is the only engine this bundle can prove; the web is a thin routing layer into it, and most paid, social and…">
+<link rel="canonical" href="https://dansugc.github.io/reverse-engineer-marketing/teardowns/duolingo.com/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Duolingo does marketing: ads, SEO, social (December 2026)">
+<meta property="og:description" content="A free app with a very large App Store footprint is the only engine this bundle can prove; the web is a thin routing layer into it, and most paid, social and…">
+<meta property="og:url" content="https://dansugc.github.io/reverse-engineer-marketing/teardowns/duolingo.com/">
+<meta property="og:image" content="https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png">
+<meta property="og:site_name" content="REM: Reverse Engineer Marketing">
+<meta property="article:published_time" content="2026-12-10T07:01:12.250Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Duolingo does marketing: ads, SEO, social (December 2026)">
+<meta name="twitter:description" content="A free app with a very large App Store footprint is the only engine this bundle can prove; the web is a thin routing layer into it, and most paid, social and…">
+<meta name="twitter:image" content="https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png">
+<meta name="generator" content="reverse-engineer-marketing 0.2.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Duolingo does marketing: ads, SEO, social (December 2026)","description":"A free app with a very large App Store footprint is the only engine this bundle can prove; the web is a thin routing layer into it, and most paid, social and…","datePublished":"2026-12-10T07:01:12.250Z","dateModified":"2026-12-10T07:01:12.250Z","mainEntityOfPage":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/duolingo.com/","url":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/duolingo.com/","image":"https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png","about":{"@type":"Organization","name":"Duolingo","url":"https://duolingo.com"},"author":{"@type":"Organization","name":"REM (Reverse Engineer Marketing)","url":"https://github.com/dansugc/reverse-engineer-marketing"},"publisher":{"@type":"Organization","name":"DansUGC","url":"https://dansugc.com"}}</script>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--surface-2:#f1f1ee;--border:#e4e4df;--text:#171717;--muted:#6b6b66;--faint:#9a9a94;--accent:#ff4f00;--accent-soft:#fff0e8;--ok:#15803d;--warn:#b45309;--radius:14px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0c;--surface:#161615;--surface-2:#1d1d1b;--border:#2a2a27;--text:#ededea;--muted:#a3a39d;--faint:#6f6f69;--accent:#ff6a24;--accent-soft:#2a1608;--ok:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+.nav{font-size:14px;margin-bottom:18px;display:inline-block}
+header.hero{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.logo,.logo-fallback{width:56px;height:56px;border-radius:14px;flex:none;object-fit:contain;background:var(--surface-2);border:1px solid var(--border)}
+.logo-fallback{display:grid;place-items:center;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.logo-fallback[hidden],.logo[hidden]{display:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.summary{font-size:18px;color:color-mix(in srgb,var(--text) 85%,var(--muted));margin:18px 0 22px;max-width:760px;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.stats span{font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 11px}
+.stats b{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3.5vw,36px);margin:0 0 18px}
+.card>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:22px;letter-spacing:-.5px;margin:36px 0 12px;padding-top:20px;border-top:1px solid var(--border)}
+h3{font-size:17px;margin:26px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+.report>:first-child{margin-top:0;padding-top:0;border-top:0}
+.report p,.report li{color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+ul,ol{padding-left:22px}li{margin:5px 0}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+pre{background:var(--surface-2);padding:14px;border-radius:10px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.table{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.muted{color:var(--muted);font-size:14px}
+.status{font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-active{color:var(--ok)}.s-likely{color:var(--accent)}.s-dormant{color:var(--warn)}.s-none,.s-unknown{color:var(--faint)}
+.bars{display:inline-flex;gap:3px}.bars i{width:14px;height:6px;border-radius:3px;background:var(--border)}.bars i.on{background:var(--accent)}
+.cites{white-space:nowrap}
+.cite{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:600 11.5px/18px ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:1px;text-decoration:none}
+.cite:hover{text-decoration:none;filter:brightness(.95)}.cite[aria-expanded=true]{background:var(--accent);color:#fff}
+.cite:focus-visible,.ev summary:focus-visible,.ev-close:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ev-inline{margin:10px 0 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:var(--bg);padding:12px 14px}
+.ev-head{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:6px}
+.ev-close{margin-left:auto;flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.ev-inline pre{max-height:320px}
+.ev-meta{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+details.ev{border-top:1px solid var(--border)}
+details.ev summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;font-size:14px;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"▸";color:var(--faint);width:10px;flex:none}
+details.ev[open] summary::before{content:"▾"}
+details.ev .ev-body{padding:0 0 14px 20px}
+details.ev:target{background:var(--accent-soft);border-radius:8px}
+.eid{font:600 12px/22px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);flex:none;min-width:34px}
+.et{min-width:0}
+.unknowns li{margin:8px 0}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.post{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);background:var(--bg);padding:0 0 12px}
+.post:hover{text-decoration:none;border-color:var(--faint)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface-2)}
+.post>span,.post>b{padding:0 12px}.post .pl{font-size:12px;color:var(--muted);padding-top:10px}.post b{font-size:14px;line-height:1.35}
+.post .tx{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.post .st{font-size:12px;color:var(--faint)}
+.cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));margin:0 0 18px}
+.cta b{display:block}.cta span{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{text-decoration:none;opacity:.9}
+footer{margin-top:28px;color:var(--muted);font-size:13.5px;text-align:center}
+footer p{margin:4px 0}
+@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}
+.scorecard thead{display:none}.scorecard,.scorecard tbody{display:block}.scorecard tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.scorecard td{border:0;padding:0}.scorecard td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:14px}.scorecard td:nth-child(5){grid-column:1/-1}}
+@media print{
+:root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f2;--border:#ddd;--text:#111;--muted:#555;--faint:#777;--accent:#c2410c;--accent-soft:#fff3ec}
+body{font-size:12pt}.wrap{max-width:none;padding:0}.card{border:0;padding:0;margin-bottom:12pt}.nav,.ev-close,.cta{display:none}
+details.ev{break-inside:avoid}pre{white-space:pre-wrap;max-height:none}a{color:inherit}.report a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#777;word-break:break-all}
+h2{break-after:avoid}.posts{display:none}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="nav" href="../../">← All teardowns</a>
+<header class="hero"><img class="logo" src="https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png" data-next="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/f3/6b/a9f36bb3-dc18-fbe5-6acd-2130afea7929/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/98/01/13/980113b8-da7c-7c23-26c5-4697e7fb522b/AppIcon-1x_U007epad-0-sRGB-85-220.png/512x512bb.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Duolingo%20logo%20(2019).svg?width=256 https://www.duolingo.com/images/facebook/duo-08523a2.jpg" alt="Duolingo logo" width="56" height="56" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>D</span><div><h1>How Duolingo does marketing</h1><p class="sub">duolingo.com · teardown from 2026-12-10 · public evidence only</p></div></header>
+<p class="summary">A free app with a very large App Store footprint is the only engine this bundle can prove; the web is a thin routing layer into it, and most paid, social and community sources were not collected <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</p>
+<div class="stats"><span><b>19</b> evidence items</span><span><b>18</b> unknowns</span><span><b>8</b> posts &amp; ads</span><span>Likely engines: <b>App stores</b></span><span>Harness <b>v4</b></span></div>
+<section class="card" id="scorecard"><h2>Channel scorecard</h2><p class="muted">Deterministic, no AI: what was observed per channel, with the evidence behind each row.</p><div class="table"><table class="scorecard"><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td><b>App stores</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>App Store: Duolingo: Learn Languages — 5,678,006 ratings, 4.72★; App Store: Learn to Read - Duolingo ABC — 3,894 ratings, 4.25★</td><td class="cites"><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a></td></tr><tr><td><b>Paid · Google</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Google Ads conversion tag installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td><b>Paid · LinkedIn</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>LinkedIn Insight Tag installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td><b>Paid · Reddit</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Reddit Pixel installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td><b>Paid · Apple Search Ads</b></td><td><span class="status s-dormant">dormant</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>16 App Store ads in the EU last year, 0 live in sample</td><td class="cites"><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a></td></tr><tr><td><b>SEO</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>103 indexed URLs (+3,229 on subdomains), 1 programmatic families (lead /course: &quot;Duolingo&quot;); 0 content updates/90d; rankings not checked</td><td class="cites"><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td><b>Reddit marketing</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>SCRAPECREATORS_API_KEY not set — Reddit not checked</td><td class="cites"><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td><b>AI search (GEO)</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>no llms.txt</td><td class="cites"><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td><b>Launches (HN / PH)</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No HN/PH footprint</td><td class="cites"></td></tr><tr><td><b>Affiliate / referral</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>No affiliate program found</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>Sales-led motion</b></td><td><span class="status s-none">none</span></td><td><span class="bars" aria-label="strength 0 of 3"><i></i><i></i><i></i></span></td><td>Self-serve only</td><td class="cites"><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr></tbody></table></div></section>
+<section class="card report" id="report"><h2 id="tl-dr">TL;DR</h2>
+<ul><li><strong>The App Store listing is the proven asset.</strong> &quot;Duolingo: Learn Languages&quot; has 5,678,006 ratings at 4.72★, was first released 2012-11-13 and was updated 2026-12-09, the day before this report <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>. At the playbook&#39;s rough proxy of 50–200 installs per rating, that suggests hundreds of millions of installs, which matches the listing&#39;s &quot;loved by hundreds of millions worldwide&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Free is the entry offer.</strong> The homepage meta description says &quot;It&#39;s 100% free, fun and science-based&quot;, the app is priced Free, and no pricing page was found <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>. Probably this removes any purchase decision before install, with monetisation inside the app, where we could not see it <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>New subjects are bolted onto the existing app.</strong> The listing opens &quot;Learn a new language, chess &amp; more&quot;, the German listing is named &quot;Duolingo: Sprachen und Schach&quot;, and the most-used Apple ad subtitle is &quot;Englisch, Schach, Mathe, Musik&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. Likely the aim is to reuse one install base and one ranking for several subjects.</li><li><strong>The paid plumbing is in place, but live spend is unconfirmed.</strong> One GTM container holds Google Ads conversion tags (three AW- IDs), Floodlight/DV360, the LinkedIn Insight Tag, the Reddit Pixel and Adjust <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. The only ad library actually checked (Apple, EU) shows 16 ads in the last year and none of the 16 sampled still serving <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>SEO is a small on-domain footprint plus a big blog.</strong> The main sitemap has 103 URLs, with 40 <code>/course</code> pages and 24 chess-term pages, and blog.duolingo.com has 3,159 URLs <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. Rankings were not checked, and the sampled pages returned 0 words to the crawler <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li></ul>
+<h2 id="channel-scorecard">Channel scorecard</h2>
+<div class="table"><table><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td>App Store</td><td>active</td><td>3</td><td>Main app: 5,678,006 ratings, 4.72★, v7.151.1, updated 2026-12-09. Duolingo ABC: 3,894 ratings, 4.25★, last updated 2023-08-02</td><td><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a></td></tr><tr><td>SEO</td><td>active</td><td>1</td><td>103 sitemap URLs plus 3,229 on subdomains; one programmatic family (<code>/course</code>, 40 pages); 0 updates in 90 days; rankings not checked</td><td><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td>Paid Apple Search Ads</td><td>dormant</td><td>1</td><td>16 EU ads in the last year (DE 14, FR 2), all in search results, 0 of 16 sampled live</td><td><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a></td></tr><tr><td>Paid Google</td><td>likely</td><td>1</td><td>Three Google Ads conversion tags plus Floodlight/DV360 in GTM; ad library not checked</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Paid LinkedIn</td><td>likely</td><td>1</td><td>Insight Tag installed; ad library not checked</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Paid Reddit</td><td>likely</td><td>1</td><td>Reddit Pixel installed; no public ad library</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Reddit marketing</td><td>likely</td><td>1</td><td>Rated on the pixel only; Reddit itself was not checked</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Paid Meta</td><td>unknown</td><td>0</td><td>Notable gap: ad library not queried, and no Meta pixel was among the tags detected in the scanned container</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Paid TikTok</td><td>unknown</td><td>0</td><td>No global ad library API; no TikTok pixel among the detected tags</td><td><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Organic social (TikTok, Instagram, YouTube, X, LinkedIn)</td><td>unknown</td><td>0</td><td>Scorecard records no linked accounts; an X handle &quot;duolingo&quot; was discovered but not analysed</td><td><a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a></td></tr><tr><td>Founder-led</td><td>unknown</td><td>0</td><td>Two founders named via Wikidata; audience and posting not checked</td><td><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></td></tr><tr><td>GEO</td><td>none</td><td>0</td><td>No llms.txt; no AI bots named in robots.txt</td><td><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td>Lifecycle</td><td>unknown</td><td>0</td><td>Only Google Tag Manager visible client-side</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Affiliate</td><td>none</td><td>0</td><td>No affiliate program found</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Sales-led</td><td>none</td><td>0</td><td>Self-serve only; no contact-sales or pricing page found</td><td><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Launches</td><td>none</td><td>0</td><td>No footprint recorded, but the Hacker News lookup timed out, so this is a failed check</td><td>(sourcesFailed)</td></tr></tbody></table></div>
+<h2 id="the-engine">The engine</h2>
+<ul><li><strong>Entry offer:</strong> a free app. The homepage promises &quot;100% free, fun and science-based&quot; and the App Store price is Free <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Main CTA:</strong> not captured. The homepage scrape returned no H1, no CTAs and 127 words <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. The meta description routes people to &quot;Practice online on duolingo.com or on the apps!&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Landing pages:</strong> on the web, 40 <code>/course/{slug}/en/{slug}</code> pages such as <code>/course/ar/en/learn-arabic</code> <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. For Apple ads, the App Store listing is the landing page, since all 16 ran in App Store search results <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Measurement:</strong> Adjust (app attribution) sits beside the Google Ads and Floodlight tags <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. Likely web visits are being attributed through to app installs, which fits paid install campaigns, though no library confirms them <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li><li><strong>Retention:</strong> not visible. No email or CRM tool shows client-side, and in-app mechanics were not in the bundle <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Loop:</strong> Probably free positioning and course pages feed App Store installs, the rating base lifts store conversion, and new subjects (chess, math, music) are sold to the same audience <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. This is an inference from few sources. The organic social and Meta/TikTok parts of any loop are unseen.</li></ul>
+<h2 id="paid">Paid</h2>
+<p><strong>Apple Search Ads (the only platform with library data)</strong></p>
+<ul><li>Volume: 16 ads in the EU between 2025-12-05 and 2026-12-05, with 0 of 16 sampled still serving <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Timing: three bursts, with 5 ads started in 2026-03, 6 in 2026-06 and 5 in 2026-07; first impression in the sample was 2026-03-17 <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Markets: Germany 14, France 2 <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Placement and format: all 16 in App Store search results; 13 &quot;Icon + Asset Ad&quot;, 3 &quot;Icon Ad&quot;, none with video <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Messages: &quot;Englisch, Schach, Mathe, Musik&quot; (11 ads), &quot;Lerne Englisch, Spanisch u. a.&quot; (3), &quot;Apprends l&#39;anglais et plus&quot; (2) <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Targeting: none of the 16 used age, gender, location or customer-type targeting <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Winners: none can be named. Nothing is live, and ad durations are not in the evidence <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Reading: Likely a small, Germany-led test of multi-subject versus language-only messaging, not a scaled channel <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. The repository covers the EU only, so spend elsewhere is unknown <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li>Duolingo ABC has no ads in the repository <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li></ul>
+<p><strong>Google (Search, Display, YouTube, DV360)</strong></p>
+<ul><li>Three conversion tags (AW-728842606, AW-387532680, AW-397119219) and Floodlight/DV360 are installed via GTM-TX6Z97C <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li><li>Probably the three IDs mean multiple ad accounts (regions, products or agencies), and Floodlight suggests programmatic or YouTube buying <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li><li>A tag proves intent or past use, not current spend. No creatives, hooks or landing pages were collected <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li></ul>
+<p><strong>LinkedIn and Reddit</strong></p>
+<ul><li>Insight Tag and Reddit Pixel are installed <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. No ads were observed on either.</li></ul>
+<p><strong>Meta and TikTok</strong></p>
+<ul><li>Unknown. The Meta ad library was not queried, and neither a Meta nor a TikTok pixel was among the detected tags <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. That is not proof of absence; tags can load outside the scanned container.</li></ul>
+<p>No UTM naming, ad copy (beyond the Apple subtitles) or longest-running ads are available.</p>
+<h2 id="organic-social">Organic social</h2>
+<ul><li>No platform was analysed, so cadence, reach and hooks are all unknown.</li><li>An X handle &quot;duolingo&quot; was discovered <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li>The app&#39;s release notes push social: &quot;follow us on Facebook, Twitter, and Instagram @duolingo&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li>The release notes carry a mascot voice: &quot;Our mascot owl, Duo, is trading in his usual diet of mice for bugs this week&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>. Likely the mascot is a deliberate brand device across channels, but that cannot be confirmed here.</li><li>Whether organic winners are reused as ads is unknown.</li></ul>
+<h2 id="seo-ai-search">SEO &amp; AI search</h2>
+<p><strong>Templates</strong></p>
+<ul><li><code>/course/{slug}/en/{slug}</code>: 40 URLs, programmatic, indexable, e.g. <code>/course/it/en/Learn-Italian</code> and <code>/course/tlh/en/Learn-Klingon</code> <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. The crawler saw title &quot;Duolingo&quot;, no H1, 0 words, no schema and 0 internal links on all three sampled pages <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Probably the pages render client-side and the fetch saw an empty shell, so their real content is unverified <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><code>/chess/terms/{slug}</code>: 24 URLs, title pattern &quot;{X} in Chess?&quot;, e.g. &quot;What Is a Knight Fork in Chess?&quot; <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. The sitemap counts 25 glossary-pattern URLs, and &quot;what is&quot; is the top modifier with 9 URLs <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. Likely this is a new glossary cluster built to support the chess course <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>Root pages: 29, including <code>/chess</code>, <code>/math</code> and <code>/courses</code> <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li></ul>
+<p><strong>Timeline:</strong> unknown; the Wayback timelines for <code>/course</code> and <code>/chess</code> timed out.</p>
+<p><strong>Rankings and competitors:</strong> not checked. The head terms &quot;learn english&quot;, &quot;learn italian&quot; and &quot;learn klingon&quot; are targets, not verified <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</p>
+<p><strong>Freshness:</strong> the sitemap shows 0 URLs updated in 90 days, but no URLs carry a lastmod and no sampled page had a date <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Freshness is therefore unmeasurable, not zero. No lastmod reset was flagged <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</p>
+<p><strong>Off-domain footprint</strong></p>
+<ul><li>blog.duolingo.com: 3,159 URLs, by far the largest content asset; its cadence was not measured <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li>ar.duolingo.com (28 URLs) and bn.duolingo.com (27): locale subdomains <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li>englishtest.duolingo.com (9) and schools.duolingo.com (2): Probably separate test-taker and teacher funnels <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li>The homepage carries 34 hreflang entries, pointing to heavy localisation <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li></ul>
+<p><strong>Authority:</strong> Tranco rank #449 on 2026-12-09, up from #469 on 2026-11-02 (popularity proxy, not traffic) <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>.</p>
+<p><strong>Money pages:</strong> no &quot;Top Google results for site:&quot; data is in the bundle.</p>
+<p><strong>AI search:</strong> no llms.txt, and no AI bot is named in robots.txt, which has 25 disallow rules <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>. AI crawlers are neither blocked nor courted.</p>
+<p><strong>Copy this first</strong></p>
+<ol><li>A per-item landing family at <code>/course/{from}/{to}/learn-{language}</code>, one page per course; Duolingo has 40 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. Study <code>/course/ar/en/learn-arabic</code>, <code>/course/it/en/Learn-Italian</code> and <code>/course/tlh/en/Learn-Klingon</code> <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Render it server-side with a unique title and H1, since the crawler got neither here <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>A question-titled glossary at <code>/{vertical}/terms/{slug}</code> with titles &quot;What Is {X} in {Vertical}?&quot;; Duolingo has 24 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Study <code>/chess/terms/knight-fork</code>, <code>/chess/terms/what-is-check-in-chess</code> and <code>/chess/terms/how-does-the-bishop-move-in-chess</code> <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li>AI crawlers: leave them unblocked, as Duolingo does <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li></ol>
+<h2 id="founders-people">Founders &amp; people</h2>
+<ul><li><strong>Luis von Ahn</strong>, Founder. High confidence per the bundle, from Wikidata only <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. X handle LuisvonAhn; follower count not collected <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Severin Guey</strong>, Founder. High confidence per the bundle, from Wikidata only <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. The linked handles read &quot;severinhacker&quot; and &quot;severin-hacker&quot;, which do not match the surname in the Wikidata label, so verify the name before quoting it <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>No CEO is listed in Wikidata <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>Audience size, posting cadence and themes were not checked, so founder-led distribution is unknown <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li></ul>
+<h2 id="reddit">Reddit</h2>
+<ul><li>The Reddit Pixel is installed, which means Duolingo tests or has run Reddit ads <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li><li>The &quot;likely&quot; scorecard status rests on that pixel alone. Reddit itself was not checked.</li><li>Brand or founder replies, an owned subreddit, comparison threads, Google-ranking threads and sentiment are all unknown.</li><li>The sitemap lists a root <code>/discussion</code> page; whether it is an active owned forum was not checked <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li></ul>
+<h2 id="community-launches">Community &amp; launches</h2>
+<ul><li>Hacker News: the lookup timed out, so the scorecard&#39;s &quot;none&quot; is a failed check, not a negative observation.</li><li>Product Hunt, Discord and Slack: not checked.</li><li>Owned programme hosts exist: schools.duolingo.com (2 URLs), incubator.duolingo.com (2) and contest.duolingo.com (1) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. Probably these are teacher, contributor and contest programmes; their content was not fetched.</li><li>The release notes mention &quot;Duolingo news, contests and product releases&quot; on social <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li></ul>
+<h2 id="funnel-monetization">Funnel &amp; monetization</h2>
+<ul><li><strong>Pricing model:</strong> not visible. No pricing page, prices, trial or contact-sales were found on the web <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>. Paid tiers, if any, sit in-app and were not captured <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Entry offer:</strong> free app; &quot;100% free&quot; on the web and &quot;the fun, free app for learning 40+ languages&quot; in the store <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Motion:</strong> self-serve only <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>Lifecycle:</strong> unknown. Only Google Tag Manager is visible client-side, and most email and push runs server-side <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Affiliate/referral:</strong> none found <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Social proof:</strong><ul><li>&quot;the world&#39;s most popular way to learn a language&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a></li><li>&quot;the world&#39;s most downloaded education app&quot; and &quot;loved by hundreds of millions worldwide&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a></li><li>5,678,006 ratings at 4.72★ <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a></li></ul></li><li><strong>Product line:</strong> Duolingo ABC is a separate free kids&#39; reading app with 3,894 ratings, last updated 2023-08-02 <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>. Likely the standalone app is no longer a focus, and new subjects go into the main app instead <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Experimentation tools:</strong> none visible client-side <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li></ul>
+<h2 id="positioning-over-time">Positioning over time</h2>
+<ul><li>Homepage history is unusable. The first archive is 2010-10-10 and there are 193 monthly snapshots, but every sampled snapshot returned &quot;429 Too Many Requests&quot; <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>.</li><li>Current web pitch: &quot;the world&#39;s most popular way to learn a language. It&#39;s 100% free, fun and science-based.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a></li><li>Current store pitch: &quot;Learn a new language, chess &amp; more&quot;, with Chess, Math and Music sections <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li>Likely the web meta description lags a move from language app to multi-subject learning app. The German app name and the dominant Apple ad subtitle both lead with multiple subjects <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li></ul>
+<h2 id="steal-this-playbook">Steal this playbook</h2>
+<ol><li><strong>Make the front door free and say it in the first sentence.</strong> Duolingo&#39;s is &quot;100% free, fun and science-based&quot;, with a Free app and no pricing page between visitor and product <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>Put new verticals in the app name and subtitle.</strong> Test them per market, as with &quot;Duolingo: Sprachen und Schach&quot; and &quot;Englisch, Schach, Mathe, Musik&quot; <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Run Apple Search Ads as cheap message tests.</strong> Use one market, three subtitle variants, bursts of 5–6 ads, mostly Icon + Asset, search-results placement, no audience targeting <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. Duolingo&#39;s split was 11/3/2 across variants <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Build one landing page per thing you teach or sell.</strong> Use a fixed path like <code>/course/{from}/{to}/learn-{x}</code>; start with your top 10 and work towards 40 <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. Server-render them so crawlers see more than an empty shell <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li><li><strong>Launch each new vertical with a 20–25 page question glossary.</strong> Use &quot;What Is {X} in {Vertical}?&quot; titles under <code>/{vertical}/terms/</code> <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li><strong>Wire attribution before spending.</strong> Put a mobile measurement SDK (Duolingo uses Adjust) and ad conversion tags in a single GTM container <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Use release notes as a brand and distribution surface.</strong> Write them in a mascot voice and end with a follow-us line, as Duolingo does <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Localise early.</strong> Duolingo runs 34 hreflang variants, locale subdomains and localised store names and ad copy <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Keep a blog on its own host as the long-form library.</strong> Duolingo&#39;s is 3,159 URLs <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. Check its cadence before copying a target.</li><li><strong>Ship app updates often.</strong> The main app is at v7.151.1, updated the day before this report, with notes that say &quot;this week&quot; <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>. Probably that means a roughly weekly release train.</li></ol>
+<h2 id="unknowns-how-to-check">Unknowns &amp; how to check</h2>
+<ul><li><strong>Meta ads:</strong> library not queried. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Duolingo&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Duolingo&amp;search_type=keyword_unordered</a></li><li><strong>Google ads:</strong> tags installed but creatives not checked <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=duolingo.com" rel="noopener noreferrer" target="_blank">https://adstransparency.google.com/?region=anywhere&amp;domain=duolingo.com</a></li><li><strong>LinkedIn ads:</strong> tag only <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. <a href="https://www.linkedin.com/ad-library/search?accountOwner=Duolingo" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/ad-library/search?accountOwner=Duolingo</a></li><li><strong>TikTok ads:</strong> no global API. <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Duolingo" rel="noopener noreferrer" target="_blank">https://library.tiktok.com/ads?region=all&amp;adv_name=Duolingo</a></li><li><strong>Reddit ads, marketing and community:</strong> pixel only; threads, sentiment and any owned subreddit not checked <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. <a href="https://www.reddit.com/search/?q=Duolingo" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=Duolingo</a> and <a href="https://www.reddit.com/search/?q=duolingo.com" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=duolingo.com</a></li><li><strong>Apple Search Ads outside the EU:</strong> not visible in the repository <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">https://adrepository.apple.com/</a></li><li><strong>Organic TikTok, Instagram, YouTube, X, LinkedIn:</strong> no accounts analysed and no check link in the bundle. Start from the @duolingo handle named in the release notes and the discovered X handle <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li><strong>Founder audiences and posting:</strong> not checked <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>. <a href="https://www.google.com/search?q=%22Duolingo%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=%22Duolingo%22%20founder%20site%3Alinkedin.com%2Fin</a></li><li><strong>Google rankings:</strong> not checked for the three head terms <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>. <a href="https://www.google.com/search?q=learn%20english" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=learn%20english</a>, <a href="https://www.google.com/search?q=learn%20italian" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=learn%20italian</a>, <a href="https://www.google.com/search?q=learn%20klingon" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=learn%20klingon</a></li><li><strong>Page-family launch dates:</strong> Wayback timed out. <a href="https://web.archive.org/web/*/duolingo.com/course/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/duolingo.com/course/*</a> and <a href="https://web.archive.org/web/*/duolingo.com/chess/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/duolingo.com/chess/*</a></li><li><strong>Homepage positioning history:</strong> snapshots returned 429 <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>. <a href="https://web.archive.org/web/*/duolingo.com" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/duolingo.com</a></li><li><strong>Real page content and CTAs:</strong> the crawler saw 0 words on sampled pages <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>. Open the pages in a browser.</li><li><strong>Blog cadence and topics:</strong> only the URL count is known <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. <a href="https://blog.duolingo.com/sitemap.xml" rel="noopener noreferrer" target="_blank">https://blog.duolingo.com/sitemap.xml</a></li><li><strong>Hacker News / Product Hunt:</strong> the HN source timed out; no check link in the bundle.</li><li><strong>Google Play:</strong> no Play IDs discovered, so the download band is unknown <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li><strong>Pricing, paywall, trial and lifecycle messaging:</strong> not visible on the web <a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. Install the app and record the onboarding, paywall and notification sequence.</li></ul></section>
+<aside class="cta"><div><b>Run this teardown on any company</b><span>REM is free and open source. One command pulls ads, SEO, social, founders and funnel from public sources: npx reverse-engineer-marketing &lt;url&gt;</span></div><a class="btn" href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">Get REM on GitHub</a></aside>
+<section class="card" id="posts"><h2>Posts &amp; ads sample</h2><p class="muted">The top 8 of 8 collected. Thumbnails are the platforms' own links and can expire.</p><div class="posts"><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6c/f8/25/6cf8250b-d774-9667-3db3-aa2e56e42cb6/iOS_6.5_01.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-06-27</span><b>Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b9/15/29/b9152933-408e-456d-350c-b4cbfe752895/iOS_6.5_01.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-06-23</span><b>Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">4d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c5/c4/f8/c5c4f829-b3fc-59ff-6b32-4de8afd28b55/de29bf05-6752-4112-b337-2f6245984fd9_de_iphone6.5_screen_1.png/2688x1242.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-03-21</span><b>Duolingo – Sprachkurse — Lerne Englisch, Spanisch u. a.</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">3d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/af/06/73af0670-997f-4fd3-6861-443d94ea00ef/0d0fafcb-fcd4-4a6e-b67d-b749c1c63372_fr_iphone6.5_screen_1__U00282_U0029.png/2688x1242.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-03-21</span><b>Duolingo : Cours de langue — Apprends l&#39;anglais et plus</b><span class="tx">Icon + Asset Ad · search results · FR</span><span class="st">3d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/de/3f/e6/de3fe6d2-a418-e43c-5977-a3ee943edaf0/iOS_6.5_01.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-07-06</span><b>Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">2d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c5/c4/f8/c5c4f829-b3fc-59ff-6b32-4de8afd28b55/de29bf05-6752-4112-b337-2f6245984fd9_de_iphone6.5_screen_1.png/2688x1242.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-07-06</span><b>Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">1d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/de/3f/e6/de3fe6d2-a418-e43c-5977-a3ee943edaf0/iOS_6.5_01.jpg/2688x1242.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-07-06</span><b>Duolingo: Sprachen und Schach — Englisch, Schach, Mathe, Musik</b><span class="tx">Icon Ad · search results · DE</span><span class="st">1d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c5/c4/f8/c5c4f829-b3fc-59ff-6b32-4de8afd28b55/de29bf05-6752-4112-b337-2f6245984fd9_de_iphone6.5_screen_1.png/2688x1242.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-03-19</span><b>Duolingo – Sprachkurse — Lerne Englisch, Spanisch u. a.</b><span class="tx">Icon Ad · search results · DE</span><span class="st">1d running</span></a></div></section>
+<section class="card" id="unknowns"><h2>Unknowns &amp; how to check</h2><p class="muted">Not checked, blocked or unavailable. Unknown never means "they don't do it".</p><ul class="unknowns"><li><b>Paid · TikTok</b> TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking) <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Duolingo" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Reddit</b> Reddit&#39;s ad library was shut down; Reddit pixel presence (tracking) is the only signal <a href="https://www.reddit.com/search/?q=Duolingo" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Meta</b> SCRAPECREATORS_API_KEY not set <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Duolingo&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Google</b> SCRAPECREATORS_API_KEY not set <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=duolingo.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · LinkedIn</b> SCRAPECREATORS_API_KEY not set <a href="https://www.linkedin.com/ad-library/search?accountOwner=Duolingo" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · TikTok</b> No account linked from the site</li><li><b>Organic · Instagram</b> No account linked from the site</li><li><b>Organic · YouTube</b> No account linked from the site</li><li><b>Organic · X</b> No account linked from the site</li><li><b>Organic · LinkedIn page</b> No account linked from the site</li><li><b>Community</b> SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped <a href="https://www.reddit.com/search/?q=duolingo.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Reddit marketing</b> SCRAPECREATORS_API_KEY not set — Reddit not checked <a href="https://www.reddit.com/search/?q=Duolingo" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Founder-led</b> SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked <a href="https://www.google.com/search?q=%22Duolingo%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;learn english&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=learn%20english" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;learn italian&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=learn%20italian" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;learn klingon&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=learn%20klingon" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /course not available (timed out) <a href="https://web.archive.org/web/*/duolingo.com/course/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /chess not available (timed out) <a href="https://web.archive.org/web/*/duolingo.com/chess/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li></ul></section>
+<section class="card" id="evidence"><h2>Evidence</h2><p class="muted">Every item is an observation (seen at a URL or API) or a derivation (computed from observations).</p><h3>Website, offer &amp; funnel</h3><details class="ev" id="ev-E1"><summary><span class="eid">E1</span><span class="et">Homepage positioning: &quot;Duolingo&quot;</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.duolingo.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;title&quot;: &quot;Duolingo&quot;,
+  &quot;metaDescription&quot;: &quot;Duolingo is the world&#39;s most popular way to learn a language. It&#39;s 100% free, fun and science-based. Practice online on duolingo.com or on the apps!&quot;,
+  &quot;h1&quot;: [],
+  &quot;h2&quot;: [],
+  &quot;ctas&quot;: [],
+  &quot;wordCount&quot;: 127,
+  &quot;socialProof&quot;: [],
+  &quot;jsonLdTypes&quot;: []
+}</pre></div></details><details class="ev" id="ev-E2"><summary><span class="eid">E2</span><span class="et">Linked channels: none found</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.duolingo.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;socials&quot;: {
+    &quot;x&quot;: &quot;duolingo&quot;
+  },
+  &quot;people&quot;: [],
+  &quot;appStoreIds&quot;: [],
+  &quot;playIds&quot;: []
+}</pre></div></details><details class="ev" id="ev-E3"><summary><span class="eid">E3</span><span class="et">Ad/attribution pixels: Google Ads conversion tag, LinkedIn Insight Tag, Reddit Pixel, Google Floodlight / DV360, Adjust</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.duolingo.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;pixels&quot;: [
+    {
+      &quot;id&quot;: &quot;google_ads&quot;,
+      &quot;name&quot;: &quot;Google Ads conversion tag&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_google&quot;,
+      &quot;ids&quot;: [
+        &quot;AW-728842606&quot;,
+        &quot;AW-387532680&quot;,
+        &quot;AW-397119219&quot;
+      ],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TX6Z97C&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;linkedin_insight&quot;,
+      &quot;name&quot;: &quot;LinkedIn Insight Tag&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_linkedin&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TX6Z97C&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;reddit_pixel&quot;,
+      &quot;name&quot;: &quot;Reddit Pixel&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_reddit&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TX6Z97C&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;google_dv360&quot;,
+      &quot;name&quot;: &quot;Google Floodlight / DV360&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_programmatic&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TX6Z97C&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;adjust&quot;,
+      &quot;name&quot;: &quot;Adjust&quot;,
+      &quot;category&quot;: &quot;attribution&quot;,
+      &quot;implies&quot;: &quot;app_install_ads&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-TX6Z97C&quot;
+      ]
+    }
+  ],
+  &quot;gtmContainersScanned&quot;: [
+    &quot;GTM-TX6Z97C&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E4"><summary><span class="eid">E4</span><span class="et">Marketing stack: Google Tag Manager</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.duolingo.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;byCategory&quot;: {
+    &quot;tag_manager&quot;: [
+      &quot;Google Tag Manager (GTM-TX6Z97C)&quot;
+    ]
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: &quot;gtm&quot;,
+      &quot;name&quot;: &quot;Google Tag Manager&quot;,
+      &quot;category&quot;: &quot;tag_manager&quot;,
+      &quot;ids&quot;: [
+        &quot;GTM-TX6Z97C&quot;
+      ],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E5"><summary><span class="eid">E5</span><span class="et">Key pages found: none</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.duolingo.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{}</pre></div></details><details class="ev" id="ev-E6"><summary><span class="eid">E6</span><span class="et">Monetization: no public pricing found</span></summary><div class="ev-body"><p class="ev-meta">website · derived 2026-12-10 · <a href="https://www.duolingo.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;prices&quot;: [],
+  &quot;freePlan&quot;: false,
+  &quot;freeTrial&quot;: false,
+  &quot;moneyBack&quot;: false,
+  &quot;contactSales&quot;: false,
+  &quot;perSeat&quot;: false,
+  &quot;annualDiscount&quot;: false,
+  &quot;lifetimeDeal&quot;: false,
+  &quot;usageBased&quot;: false,
+  &quot;pricingPageFound&quot;: false
+}</pre></div></details><h3>Paid</h3><details class="ev" id="ev-E9"><summary><span class="eid">E9</span><span class="et">Apple Search Ads: 16 App Store ads for Duolingo: Sprachen und Schach in the EU over the last year (0 of 16 sampled still serving)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;570060128&quot;,
+  &quot;appName&quot;: &quot;Duolingo: Sprachen und Schach&quot;,
+  &quot;developer&quot;: &quot;Duolingo&quot;,
+  &quot;totalAdsLastYear&quot;: 16,
+  &quot;sampled&quot;: 16,
+  &quot;liveInSample&quot;: 0,
+  &quot;window&quot;: {
+    &quot;start&quot;: &quot;2025-12-05&quot;,
+    &quot;end&quot;: &quot;2026-12-05&quot;
+  },
+  &quot;firstImpressionInSample&quot;: &quot;2026-03-17&quot;,
+  &quot;startedByMonth&quot;: {
+    &quot;2026-06&quot;: 6,
+    &quot;2026-03&quot;: 5,
+    &quot;2026-07&quot;: 5
+  },
+  &quot;countries&quot;: {
+    &quot;DE&quot;: 14,
+    &quot;FR&quot;: 2
+  },
+  &quot;placements&quot;: {
+    &quot;APPSTORE_SEARCH_RESULTS&quot;: 16
+  },
+  &quot;formats&quot;: {
+    &quot;Icon + Asset Ad&quot;: 13,
+    &quot;Icon Ad&quot;: 3
+  },
+  &quot;messages&quot;: {
+    &quot;Englisch, Schach, Mathe, Musik&quot;: 11,
+    &quot;Lerne Englisch, Spanisch u. a.&quot;: 3,
+    &quot;Apprends l&#39;anglais et plus&quot;: 2
+  },
+  &quot;promotionalTexts&quot;: {},
+  &quot;languages&quot;: {
+    &quot;de-DE&quot;: 14,
+    &quot;fr-FR&quot;: 2
+  },
+  &quot;targeting&quot;: {
+    &quot;age&quot;: 0,
+    &quot;gender&quot;: 0,
+    &quot;location&quot;: 0,
+    &quot;customerType&quot;: 0,
+    &quot;of&quot;: 16
+  },
+  &quot;withVideo&quot;: 0,
+  &quot;note&quot;: &quot;Apple&#39;s Ad Repository covers App Store ads served in EU countries only (DSA). Counts outside the EU are unknown.&quot;
+}</pre></div></details><details class="ev" id="ev-E10"><summary><span class="eid">E10</span><span class="et">Apple Search Ads: no ads for app 1440502568 in Apple&#39;s EU Ad Repository (last year)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;1440502568&quot;,
+  &quot;note&quot;: &quot;The repository covers EU countries only; ads elsewhere are not visible.&quot;
+}</pre></div></details><h3>SEO &amp; AI search</h3><details class="ev" id="ev-E11"><summary><span class="eid">E11</span><span class="et">Sitemap: 103 URLs, 1 programmatic page families, 0 content updates in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://www.duolingo.com/sitemap_index.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;totalUrls&quot;: 103,
+  &quot;sections&quot;: [
+    {
+      &quot;path&quot;: &quot;/course&quot;,
+      &quot;count&quot;: 40,
+      &quot;examples&quot;: [
+        &quot;/course/ar/en/learn-arabic&quot;,
+        &quot;/course/cs/en/learn-czech&quot;,
+        &quot;/course/cy/en/learn-welsh&quot;,
+        &quot;/course/da/en/learn-danish&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/(root pages)&quot;,
+      &quot;count&quot;: 29,
+      &quot;examples&quot;: [
+        &quot;/chess&quot;,
+        &quot;/courses&quot;,
+        &quot;/math&quot;,
+        &quot;/discussion&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/chess&quot;,
+      &quot;count&quot;: 24,
+      &quot;examples&quot;: [
+        &quot;/chess/terms/absolute-pin&quot;,
+        &quot;/chess/terms/bishop-fork&quot;,
+        &quot;/chess/terms/cross-pin&quot;,
+        &quot;/chess/terms/how-does-chess-end&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/&quot;,
+      &quot;count&quot;: 8,
+      &quot;examples&quot;: [
+        &quot;/&quot;,
+        &quot;/&quot;,
+        &quot;/&quot;,
+        &quot;/&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/courses&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/courses/all&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/s3&quot;,
+      &quot;count&quot;: 1,
+      &quot;examples&quot;: [
+        &quot;/s3/duolingoreport_final.pdf&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    }
+  ],
+  &quot;locales&quot;: [],
+  &quot;patterns&quot;: {
+    &quot;comparison&quot;: 0,
+    &quot;alternatives&quot;: 0,
+    &quot;integrations&quot;: 0,
+    &quot;templates&quot;: 0,
+    &quot;tools&quot;: 0,
+    &quot;glossary&quot;: 25,
+    &quot;useCases&quot;: 0,
+    &quot;locations&quot;: 0,
+    &quot;howTo&quot;: 0,
+    &quot;listicles&quot;: 0
+  },
+  &quot;blogPostsLast30d&quot;: 0,
+  &quot;blogPostsLast90d&quot;: 0,
+  &quot;sitemapsRead&quot;: [
+    &quot;https://www.duolingo.com/sitemap_index.xml&quot;,
+    &quot;https://www.duolingo.com/sitemap_courses.xml&quot;,
+    &quot;https://www.duolingo.com/sitemap_misc.xml&quot;,
+    &quot;https://www.duolingo.com/sitemap_static.xml&quot;,
+    &quot;https://www.duolingo.com/sitemap_chess.xml&quot;,
+    &quot;https://blog.duolingo.com/rss/&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E12"><summary><span class="eid">E12</span><span class="et">AI-search stance: no llms.txt; no AI bots blocked</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://duolingo.com/robots.txt" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;robots&quot;: {
+    &quot;sitemaps&quot;: [
+      &quot;https://www.duolingo.com/sitemap_index.xml&quot;
+    ],
+    &quot;aiBots&quot;: {
+      &quot;GPTBot&quot;: &quot;unspecified&quot;,
+      &quot;OAI-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;ChatGPT-User&quot;: &quot;unspecified&quot;,
+      &quot;ClaudeBot&quot;: &quot;unspecified&quot;,
+      &quot;Claude-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;PerplexityBot&quot;: &quot;unspecified&quot;,
+      &quot;Google-Extended&quot;: &quot;unspecified&quot;,
+      &quot;CCBot&quot;: &quot;unspecified&quot;,
+      &quot;Applebot-Extended&quot;: &quot;unspecified&quot;,
+      &quot;Bytespider&quot;: &quot;unspecified&quot;
+    },
+    &quot;disallowCount&quot;: 25
+  },
+  &quot;llmsTxt&quot;: null
+}</pre></div></details><details class="ev" id="ev-E16"><summary><span class="eid">E16</span><span class="et">SEO page templates: 2 families sampled (6 pages); /course &quot;Duolingo&quot; ×40; no page dates</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://www.duolingo.com/course/en/en/Learn-English" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;families&quot;: [
+    {
+      &quot;path&quot;: &quot;/course&quot;,
+      &quot;count&quot;: 40,
+      &quot;pathPattern&quot;: &quot;/course/{slug}/en/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;Duolingo&quot;,
+      &quot;h1Pattern&quot;: &quot;&quot;,
+      &quot;avgWords&quot;: 0,
+      &quot;schemaTypes&quot;: [],
+      &quot;internalLinksAvg&quot;: 0,
+      &quot;externalLinksAvg&quot;: 0,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.duolingo.com/course/en/en/Learn-English&quot;,
+          &quot;title&quot;: &quot;Duolingo&quot;,
+          &quot;h1&quot;: &quot;&quot;,
+          &quot;words&quot;: 0
+        },
+        {
+          &quot;url&quot;: &quot;https://www.duolingo.com/course/it/en/Learn-Italian&quot;,
+          &quot;title&quot;: &quot;Duolingo&quot;,
+          &quot;h1&quot;: &quot;&quot;,
+          &quot;words&quot;: 0
+        },
+        {
+          &quot;url&quot;: &quot;https://www.duolingo.com/course/tlh/en/Learn-Klingon&quot;,
+          &quot;title&quot;: &quot;Duolingo&quot;,
+          &quot;h1&quot;: &quot;&quot;,
+          &quot;words&quot;: 0
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/chess&quot;,
+      &quot;count&quot;: 24,
+      &quot;pathPattern&quot;: &quot;/chess/terms/{slug}&quot;,
+      &quot;programmatic&quot;: false,
+      &quot;titlePattern&quot;: &quot;{X} in Chess?&quot;,
+      &quot;h1Pattern&quot;: &quot;&quot;,
+      &quot;avgWords&quot;: 0,
+      &quot;schemaTypes&quot;: [],
+      &quot;internalLinksAvg&quot;: 0,
+      &quot;externalLinksAvg&quot;: 0,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.duolingo.com/chess/terms/how-does-the-bishop-move-in-chess&quot;,
+          &quot;title&quot;: &quot;How Does the Bishop Move in Chess?&quot;,
+          &quot;h1&quot;: &quot;&quot;,
+          &quot;words&quot;: 0
+        },
+        {
+          &quot;url&quot;: &quot;https://www.duolingo.com/chess/terms/knight-fork&quot;,
+          &quot;title&quot;: &quot;What Is a Knight Fork in Chess?&quot;,
+          &quot;h1&quot;: &quot;&quot;,
+          &quot;words&quot;: 0
+        },
+        {
+          &quot;url&quot;: &quot;https://www.duolingo.com/chess/terms/what-is-check-in-chess&quot;,
+          &quot;title&quot;: &quot;What Is Check in Chess?&quot;,
+          &quot;h1&quot;: &quot;&quot;,
+          &quot;words&quot;: 0
+        }
+      ]
+    }
+  ],
+  &quot;freshness&quot;: {
+    &quot;sitemapLast90d&quot;: 0,
+    &quot;sitemapWithLastmod&quot;: 0,
+    &quot;sameDayShare&quot;: 0,
+    &quot;pagesWithDates&quot;: 0,
+    &quot;pagesUpdatedLast90d&quot;: 0,
+    &quot;lastmodLaterThanPage&quot;: 0,
+    &quot;lastmodReset&quot;: false
+  },
+  &quot;programmaticFamilies&quot;: 1,
+  &quot;pagesWithDates&quot;: 0,
+  &quot;pagesUpdatedLast90d&quot;: 0,
+  &quot;homepage&quot;: {
+    &quot;url&quot;: &quot;https://duolingo.com&quot;,
+    &quot;title&quot;: &quot;Duolingo&quot;,
+    &quot;h1&quot;: &quot;&quot;,
+    &quot;words&quot;: 0,
+    &quot;schemaTypes&quot;: [],
+    &quot;canonicalSelf&quot;: true,
+    &quot;noindex&quot;: false,
+    &quot;hreflang&quot;: 34,
+    &quot;internalLinks&quot;: 0
+  },
+  &quot;pagesFetched&quot;: 6,
+  &quot;pagesFailed&quot;: 0
+}</pre></div></details><details class="ev" id="ev-E17"><summary><span class="eid">E17</span><span class="et">SEO keyword map: 3 head terms; top modifiers what is (9)</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10</p><pre>{
+  &quot;modifiers&quot;: [
+    {
+      &quot;modifier&quot;: &quot;what is&quot;,
+      &quot;count&quot;: 9,
+      &quot;examples&quot;: [
+        &quot;/chess/terms/what-is-a-fork-in-chess&quot;,
+        &quot;/chess/terms/what-is-a-hanging-piece-in-chess&quot;,
+        &quot;/chess/terms/what-is-a-pin-in-chess&quot;
+      ]
+    }
+  ],
+  &quot;headTerms&quot;: [
+    &quot;learn english&quot;,
+    &quot;learn italian&quot;,
+    &quot;learn klingon&quot;
+  ],
+  &quot;urlsScanned&quot;: 87
+}</pre></div></details><details class="ev" id="ev-E18"><summary><span class="eid">E18</span><span class="et">SEO subdomains: blog.duolingo.com (3,159 URLs), ar.duolingo.com (28 URLs), bn.duolingo.com (27 URLs), englishtest.duolingo.com (9 URLs), schools.duolingo.com (2 URLs), incubator.duolingo.com (2 URLs), contest.duolingo.com (1 URLs), pillow.duolingo.com (1 URLs)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://blog.duolingo.com/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;hosts&quot;: [
+    {
+      &quot;host&quot;: &quot;blog.duolingo.com&quot;,
+      &quot;urls&quot;: 3159,
+      &quot;sitemap&quot;: &quot;https://blog.duolingo.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;ar.duolingo.com&quot;,
+      &quot;urls&quot;: 28,
+      &quot;sitemap&quot;: &quot;https://ar.duolingo.com/sitemap_index.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;bn.duolingo.com&quot;,
+      &quot;urls&quot;: 27,
+      &quot;sitemap&quot;: &quot;https://bn.duolingo.com/sitemap_index.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;englishtest.duolingo.com&quot;,
+      &quot;urls&quot;: 9,
+      &quot;sitemap&quot;: &quot;https://englishtest.duolingo.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;schools.duolingo.com&quot;,
+      &quot;urls&quot;: 2,
+      &quot;sitemap&quot;: &quot;https://schools.duolingo.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;incubator.duolingo.com&quot;,
+      &quot;urls&quot;: 2,
+      &quot;sitemap&quot;: &quot;https://incubator.duolingo.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;contest.duolingo.com&quot;,
+      &quot;urls&quot;: 1,
+      &quot;sitemap&quot;: &quot;https://contest.duolingo.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;pillow.duolingo.com&quot;,
+      &quot;urls&quot;: 1,
+      &quot;sitemap&quot;: &quot;https://pillow.duolingo.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    }
+  ],
+  &quot;withoutSitemap&quot;: [],
+  &quot;checked&quot;: [
+    &quot;blog.duolingo.com&quot;,
+    &quot;englishtest.duolingo.com&quot;,
+    &quot;schools.duolingo.com&quot;,
+    &quot;incubator.duolingo.com&quot;,
+    &quot;contest.duolingo.com&quot;,
+    &quot;pillow.duolingo.com&quot;,
+    &quot;ar.duolingo.com&quot;,
+    &quot;bn.duolingo.com&quot;
+  ],
+  &quot;totalUrls&quot;: 3229
+}</pre></div></details><details class="ev" id="ev-E19"><summary><span class="eid">E19</span><span class="et">SEO authority: Tranco rank #449 on 2026-12-09 (was #469 on 2026-11-02)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://tranco-list.eu/api/ranks/domain/duolingo.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;source&quot;: &quot;tranco&quot;,
+  &quot;domain&quot;: &quot;duolingo.com&quot;,
+  &quot;inTop1M&quot;: true,
+  &quot;rank&quot;: 449,
+  &quot;date&quot;: &quot;2026-12-09&quot;,
+  &quot;rankThen&quot;: 469,
+  &quot;dateThen&quot;: &quot;2026-11-02&quot;,
+  &quot;best&quot;: 445,
+  &quot;worst&quot;: 478,
+  &quot;days&quot;: 38,
+  &quot;note&quot;: &quot;Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger.&quot;
+}</pre></div></details><h3>Founders &amp; people</h3><details class="ev" id="ev-E13"><summary><span class="eid">E13</span><span class="et">Wikidata: Duolingo by Luis von Ahn, Severin Guey</span></summary><div class="ev-body"><p class="ev-meta">wikidata · observed 2026-12-10 · <a href="https://www.wikidata.org/wiki/Q2918660" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;item&quot;: &quot;Q2918660&quot;,
+  &quot;description&quot;: &quot;American online platform for language learning&quot;,
+  &quot;founders&quot;: [
+    {
+      &quot;name&quot;: &quot;Luis von Ahn&quot;,
+      &quot;role&quot;: &quot;Founder&quot;,
+      &quot;x&quot;: &quot;LuisvonAhn&quot;,
+      &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/luis-von-ahn-duolingo&quot;,
+      &quot;photo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Wikimania%202015%20-%20Day%202%20(18)%20(cropped).jpg?width=256&quot;,
+      &quot;wikidata&quot;: &quot;https://www.wikidata.org/wiki/Q92984&quot;
+    },
+    {
+      &quot;name&quot;: &quot;Severin Guey&quot;,
+      &quot;role&quot;: &quot;Founder&quot;,
+      &quot;x&quot;: &quot;severinhacker&quot;,
+      &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/severin-hacker&quot;,
+      &quot;wikidata&quot;: &quot;https://www.wikidata.org/wiki/Q15644373&quot;
+    }
+  ],
+  &quot;ceos&quot;: [],
+  &quot;logo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Duolingo%20logo%20(2019).svg?width=256&quot;
+}</pre></div></details><details class="ev" id="ev-E14"><summary><span class="eid">E14</span><span class="et">Founders/leaders: Luis von Ahn (Founder); Severin Guey (Founder)</span></summary><div class="ev-body"><p class="ev-meta">founders · observed 2026-12-10 · <a href="https://www.google.com/search?q=%22Duolingo%22%20founder" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;name&quot;: &quot;Luis von Ahn&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 3,
+    &quot;sources&quot;: [
+      &quot;wikidata&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.wikidata.org/wiki/Q92984&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;,
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/luis-von-ahn-duolingo&quot;,
+    &quot;photo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Wikimania%202015%20-%20Day%202%20(18)%20(cropped).jpg?width=256&quot;,
+    &quot;x&quot;: {
+      &quot;handle&quot;: &quot;LuisvonAhn&quot;,
+      &quot;followers&quot;: null,
+      &quot;url&quot;: &quot;https://x.com/LuisvonAhn&quot;
+    }
+  },
+  {
+    &quot;name&quot;: &quot;Severin Guey&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 3,
+    &quot;sources&quot;: [
+      &quot;wikidata&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.wikidata.org/wiki/Q15644373&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;,
+    &quot;linkedin&quot;: &quot;https://www.linkedin.com/in/severin-hacker&quot;,
+    &quot;x&quot;: {
+      &quot;handle&quot;: &quot;severinhacker&quot;,
+      &quot;followers&quot;: null,
+      &quot;url&quot;: &quot;https://x.com/severinhacker&quot;
+    }
+  }
+]</pre></div></details><h3>Apps</h3><details class="ev" id="ev-E7"><summary><span class="eid">E7</span><span class="et">App Store: Duolingo: Learn Languages — 5,678,006 ratings, 4.72★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://apps.apple.com/us/app/duolingo-learn-languages/id570060128?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;570060128&quot;,
+  &quot;name&quot;: &quot;Duolingo: Learn Languages&quot;,
+  &quot;seller&quot;: &quot;Duolingo, Inc&quot;,
+  &quot;sellerUrl&quot;: &quot;https://www.duolingo.com&quot;,
+  &quot;genres&quot;: [
+    &quot;Education&quot;,
+    &quot;Social Networking&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 5678006,
+  &quot;rating&quot;: 4.72192,
+  &quot;firstReleased&quot;: &quot;2012-11-13T08:00:00Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2026-12-09T16:22:12Z&quot;,
+  &quot;version&quot;: &quot;7.151.1&quot;,
+  &quot;releaseNotes&quot;: &quot;Our mascot owl, Duo, is trading in his usual diet of mice for bugs this week. Yup, we’re squashing those pesky bugs to make the experience better for all of you. For more Duolingo news, contests and product releases, follow us on Facebook, Twitter, and Instagram @duolingo.&quot;,
+  &quot;description&quot;: &quot;Learn a new language, chess &amp; more with the world&#39;s most downloaded education app! Duolingo is the fun, free app for learning 40+ languages through quick, bite-sized lessons. Practice speaking, reading, listening &amp; writing to build your vocabulary &amp; grammar skills. Designed by learning experts &amp; loved by hundreds of millions worldwide, our lessons make learning effective &amp; fun and help you prepare for real conversations in Spanish, French, Japanese, Korean, Chinese, Italian, German, English and more. And now, you can learn CHESS on Duolingo! Whether you&#39;re a total beginner or looking to level up your game, you&#39;ll love learning chess the Duolingo way. Play matches and fun chess lessons for all levels, no matter the language - chess, ajedrez, xadrez, schach, Шахматы, الشطرنج. • Chess: Learn the moves, level up your game &amp; play matches in our Chess course. Learn the basics, solve fun chess puzzles &amp; improve your strategy with guided lessons. Whether you&#39;re new to chess or already play, our course is designed to help you have fun and build real skills. Checkmate! • Math: Forget lectures and math worksheets! Built by learning experts, our Math course makes math feel like a game. Boost learning and fight the summer slide with standards-aligned math lessons for elementary school, middle school, and high school students. • Music: Learn how to read music &amp; play songs in our Music course, no instrument needed! Using an on-screen keyboard, you&#39;ll learn bit-by-bit. Whether you&#39;re learni…&quot;,
+  &quot;screenshots&quot;: 8,
+  &quot;contentRating&quot;: &quot;4+&quot;
+}</pre></div></details><details class="ev" id="ev-E8"><summary><span class="eid">E8</span><span class="et">App Store: Learn to Read - Duolingo ABC — 3,894 ratings, 4.25★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://apps.apple.com/us/app/learn-to-read-duolingo-abc/id1440502568?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;1440502568&quot;,
+  &quot;name&quot;: &quot;Learn to Read - Duolingo ABC&quot;,
+  &quot;seller&quot;: &quot;Duolingo, Inc&quot;,
+  &quot;sellerUrl&quot;: &quot;https://www.duolingo.com&quot;,
+  &quot;genres&quot;: [
+    &quot;Education&quot;,
+    &quot;Word&quot;,
+    &quot;Games&quot;,
+    &quot;Family&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 3894,
+  &quot;rating&quot;: 4.25218,
+  &quot;firstReleased&quot;: &quot;2020-03-23T07:00:00Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2023-08-02T14:05:10Z&quot;,
+  &quot;version&quot;: &quot;1.96.2&quot;,
+  &quot;releaseNotes&quot;: &quot;We work hard to pack bug fixes and other improvements into every release. Send us your feedback at literacy-feedback@duolingo.com!&quot;,
+  &quot;description&quot;: &quot;From the creators behind Duolingo, the world’s #1 education app, comes Duolingo ABC! Duolingo ABC is the fun, hands-on way for your child to learn to read! From preschool to second grade, engage kids with interactive stories and over 700 hands-on lessons. Duolingo ABC offers bite-sized lessons to help kids learn the alphabet, phonics, sight words, vocabulary, and more! Lessons also include multi-sensory activities, such as tracing, drag-and-drop prompts and more. Interactive stories will teach kids to read and build fluency. Delightful stories include engaging imagery while reading words aloud to kids and highlighting each word spoken. This utilizes multi-sensory learning, and can help your child learn to read independently. Fun mini games and rewards work in tandem with the bite-sized lessons, keeping kids motivated to learn while building their confidence. Duolingo ABC helps kids have fun while they sound out words, practice reading and writing in English, and build reading literacy skills for a lifetime!! DUOLINGO ABC FEATURES: Lessons &amp; Stories: - Engage kids in hands-on learning they will love! - New lessons are added often, so there is always something new to discover! - Bite-sized lessons help kids learn phonics, sight words &amp; vocabulary - Enjoy fun activities like letter tracing and interactive stories, suitable for even the youngest learners - Kids will love, play and learn from Duolingo ABC’s cast of characters! Designed For Kids, By Experts: - Designed by literacy…&quot;,
+  &quot;screenshots&quot;: 8,
+  &quot;contentRating&quot;: &quot;4+&quot;
+}</pre></div></details><h3>Positioning over time</h3><details class="ev" id="ev-E15"><summary><span class="eid">E15</span><span class="et">Homepage history: first archived 2010-10-10, 193 monthly snapshots</span></summary><div class="ev-body"><p class="ev-meta">wayback · observed 2026-12-10 · <a href="https://web.archive.org/web/*/duolingo.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;firstSeen&quot;: &quot;20101010171932&quot;,
+  &quot;monthlySnapshots&quot;: 193,
+  &quot;history&quot;: [
+    {
+      &quot;date&quot;: &quot;2010-10-10&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    },
+    {
+      &quot;date&quot;: &quot;2024-12-01&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    },
+    {
+      &quot;date&quot;: &quot;2025-12-01&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    },
+    {
+      &quot;date&quot;: &quot;2026-06-01&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    },
+    {
+      &quot;date&quot;: &quot;2026-12-01&quot;,
+      &quot;title&quot;: &quot;429 Too Many Requests&quot;,
+      &quot;h1&quot;: &quot;Too many requests&quot;,
+      &quot;description&quot;: &quot;&quot;,
+      &quot;ctas&quot;: []
+    }
+  ]
+}</pre></div></details></section>
+<footer><p>Generated by <a href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">REM</a>, free and open source · <code>npx reverse-engineer-marketing &lt;url&gt;</code></p><p>Need UGC creatives to run what you found? <a href="https://dansugc.com/?utm_source=rem&utm_medium=html_export&utm_campaign=reverse-engineer-marketing" rel="noopener">DansUGC</a>, real-creator UGC for your ads.</p><p class="muted">Harness v4 (037a62963207) · REM v0.2.0 · 2026-12-10T07:01:12.250Z</p></footer>
+</div>
+<script>(function(){
+var d=document;
+function panelFor(host,id){var list=host.tagName==="LI"?host.children:[];for(var i=0;i<list.length;i++){if(list[i].classList.contains("ev-inline")&&list[i].getAttribute("data-ev")===id)return list[i];}
+for(var n=host.nextElementSibling;n&&n.classList.contains("ev-inline");n=n.nextElementSibling){if(n.getAttribute("data-ev")===id)return n;}return null;}
+d.addEventListener("click",function(e){
+var x=e.target.closest&&e.target.closest(".ev-close");if(x){var p=x.closest(".ev-inline");if(p){var o=d.querySelector('a.cite[aria-expanded="true"][data-ev="'+p.getAttribute("data-ev")+'"]');p.remove();if(o){o.setAttribute("aria-expanded","false");o.focus();}}return;}
+var a=e.target.closest&&e.target.closest("a.cite");if(!a)return;
+var id=a.getAttribute("data-ev"),src=d.getElementById("ev-"+id);if(!src||a.closest(".ev-inline"))return;
+e.preventDefault();
+var host=a.closest("li,p,blockquote,h2,h3,h4,table")||a.parentNode;
+var open=panelFor(host,id);if(open){open.remove();a.setAttribute("aria-expanded","false");return;}
+var p=d.createElement("div");p.className="ev-inline";p.setAttribute("data-ev",id);p.setAttribute("role","region");
+var h=d.createElement("div");h.className="ev-head";var t=d.createElement("b");t.textContent=src.querySelector(".eid").textContent+" · "+src.querySelector(".et").textContent;
+var c=d.createElement("button");c.type="button";c.className="ev-close";c.setAttribute("aria-label","Close evidence");c.textContent="✕";h.appendChild(t);h.appendChild(c);
+p.setAttribute("aria-label","Evidence "+id);p.appendChild(h);p.appendChild(src.querySelector(".ev-body").cloneNode(true));
+if(host.tagName==="LI")host.appendChild(p);else host.parentNode.insertBefore(p,host.nextSibling);
+a.setAttribute("aria-expanded","true");
+});
+function openHash(){var h=location.hash;if(/^#ev-E\d+$/.test(h)){var el=d.getElementById(h.slice(1));if(el)el.open=true;}}
+window.addEventListener("hashchange",openHash);openHash();
+window.addEventListener("beforeprint",function(){d.querySelectorAll("details.ev").forEach(function(x){x.open=true;});});
+d.querySelectorAll("img.logo").forEach(function(img){img.addEventListener("error",function(){var next=(img.getAttribute("data-next")||"").split(" ").filter(Boolean);if(next.length){img.setAttribute("data-next",next.slice(1).join(" "));img.src=next[0];}else{img.hidden=true;var f=img.nextElementSibling;if(f)f.hidden=false;}});});
+d.querySelectorAll("img[data-hide-on-error]").forEach(function(img){img.addEventListener("error",function(){img.remove();});});
+})();</script>
+</body>
+</html>

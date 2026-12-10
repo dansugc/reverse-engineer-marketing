@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; script-src 'sha256-8t+VH6UR8eHmZaWdvzr8hW+NtH9AnfSMwPdQTF1S15U='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>How Headspace does marketing: ads, SEO, social (December 2026)</title>
+<meta name="description" content="A 14-year-old app brand harvesting demand through scaled, localized Apple Search Ads and a 2,700-URL evergreen content library into a free-trial checkout…">
+<link rel="canonical" href="https://dansugc.github.io/reverse-engineer-marketing/teardowns/headspace.com/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Headspace does marketing: ads, SEO, social (December 2026)">
+<meta property="og:description" content="A 14-year-old app brand harvesting demand through scaled, localized Apple Search Ads and a 2,700-URL evergreen content library into a free-trial checkout…">
+<meta property="og:url" content="https://dansugc.github.io/reverse-engineer-marketing/teardowns/headspace.com/">
+<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/8a/17/8b8a17cc-56aa-8941-53bf-91ad299641c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
+<meta property="og:site_name" content="REM: Reverse Engineer Marketing">
+<meta property="article:published_time" content="2026-12-10T07:07:17.209Z">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="How Headspace does marketing: ads, SEO, social (December 2026)">
+<meta name="twitter:description" content="A 14-year-old app brand harvesting demand through scaled, localized Apple Search Ads and a 2,700-URL evergreen content library into a free-trial checkout…">
+<meta name="twitter:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/8a/17/8b8a17cc-56aa-8941-53bf-91ad299641c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
+<meta name="generator" content="reverse-engineer-marketing 0.2.0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Headspace does marketing: ads, SEO, social (December 2026)","description":"A 14-year-old app brand harvesting demand through scaled, localized Apple Search Ads and a 2,700-URL evergreen content library into a free-trial checkout…","datePublished":"2026-12-10T07:07:17.209Z","dateModified":"2026-12-10T07:07:17.209Z","mainEntityOfPage":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/headspace.com/","url":"https://dansugc.github.io/reverse-engineer-marketing/teardowns/headspace.com/","image":"https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/8a/17/8b8a17cc-56aa-8941-53bf-91ad299641c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg","about":{"@type":"Organization","name":"Headspace","url":"https://headspace.com"},"author":{"@type":"Organization","name":"REM (Reverse Engineer Marketing)","url":"https://github.com/dansugc/reverse-engineer-marketing"},"publisher":{"@type":"Organization","name":"DansUGC","url":"https://dansugc.com"}}</script>
+<style>
+:root{--bg:#f7f7f5;--surface:#fff;--surface-2:#f1f1ee;--border:#e4e4df;--text:#171717;--muted:#6b6b66;--faint:#9a9a94;--accent:#ff4f00;--accent-soft:#fff0e8;--ok:#15803d;--warn:#b45309;--radius:14px;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0c;--surface:#161615;--surface-2:#1d1d1b;--border:#2a2a27;--text:#ededea;--muted:#a3a39d;--faint:#6f6f69;--accent:#ff6a24;--accent-soft:#2a1608;--ok:#4ade80;--warn:#fbbf24}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 64px}
+.nav{font-size:14px;margin-bottom:18px;display:inline-block}
+header.hero{display:flex;gap:18px;align-items:center;margin-bottom:10px}
+.logo,.logo-fallback{width:56px;height:56px;border-radius:14px;flex:none;object-fit:contain;background:var(--surface-2);border:1px solid var(--border)}
+.logo-fallback{display:grid;place-items:center;font-weight:700;color:var(--accent);background:var(--accent-soft)}
+.logo-fallback[hidden],.logo[hidden]{display:none}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;letter-spacing:-1.2px;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+.summary{font-size:18px;color:color-mix(in srgb,var(--text) 85%,var(--muted));margin:18px 0 22px;max-width:760px;text-wrap:pretty}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.stats span{font-size:13px;color:var(--muted);border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:3px 11px}
+.stats b{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(18px,3.5vw,36px);margin:0 0 18px}
+.card>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+h2{font-size:22px;letter-spacing:-.5px;margin:36px 0 12px;padding-top:20px;border-top:1px solid var(--border)}
+h3{font-size:17px;margin:26px 0 8px}h4{font-size:15px;margin:20px 0 6px}
+.report>:first-child{margin-top:0;padding-top:0;border-top:0}
+.report p,.report li{color:color-mix(in srgb,var(--text) 90%,var(--muted))}
+ul,ol{padding-left:22px}li{margin:5px 0}
+blockquote{margin:16px 0;padding:2px 16px;border-left:3px solid var(--accent);color:var(--muted)}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:1px 5px;border-radius:5px}
+pre{background:var(--surface-2);padding:14px;border-radius:10px;overflow:auto;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word;margin:0}
+pre code{background:none;padding:0}
+hr{border:0;border-top:1px solid var(--border);margin:28px 0}
+.table{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.muted{color:var(--muted);font-size:14px}
+.status{font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.s-active{color:var(--ok)}.s-likely{color:var(--accent)}.s-dormant{color:var(--warn)}.s-none,.s-unknown{color:var(--faint)}
+.bars{display:inline-flex;gap:3px}.bars i{width:14px;height:6px;border-radius:3px;background:var(--border)}.bars i.on{background:var(--accent)}
+.cites{white-space:nowrap}
+.cite{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:600 11.5px/18px ui-monospace,SFMono-Regular,Menlo,monospace;vertical-align:1px;text-decoration:none}
+.cite:hover{text-decoration:none;filter:brightness(.95)}.cite[aria-expanded=true]{background:var(--accent);color:#fff}
+.cite:focus-visible,.ev summary:focus-visible,.ev-close:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ev-inline{margin:10px 0 14px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;background:var(--bg);padding:12px 14px}
+.ev-head{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:6px}
+.ev-close{margin-left:auto;flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer}
+.ev-inline pre{max-height:320px}
+.ev-meta{font-size:12.5px;color:var(--faint);margin:0 0 8px}
+details.ev{border-top:1px solid var(--border)}
+details.ev summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;font-size:14px;list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev summary::before{content:"▸";color:var(--faint);width:10px;flex:none}
+details.ev[open] summary::before{content:"▾"}
+details.ev .ev-body{padding:0 0 14px 20px}
+details.ev:target{background:var(--accent-soft);border-radius:8px}
+.eid{font:600 12px/22px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);flex:none;min-width:34px}
+.et{min-width:0}
+.unknowns li{margin:8px 0}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.post{display:flex;flex-direction:column;gap:6px;border:1px solid var(--border);border-radius:12px;overflow:hidden;color:var(--text);background:var(--bg);padding:0 0 12px}
+.post:hover{text-decoration:none;border-color:var(--faint)}
+.post img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surface-2)}
+.post>span,.post>b{padding:0 12px}.post .pl{font-size:12px;color:var(--muted);padding-top:10px}.post b{font-size:14px;line-height:1.35}
+.post .tx{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.post .st{font-size:12px;color:var(--faint)}
+.cta{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:18px 20px;border-radius:var(--radius);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));margin:0 0 18px}
+.cta b{display:block}.cta span{font-size:14px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{text-decoration:none;opacity:.9}
+footer{margin-top:28px;color:var(--muted);font-size:13.5px;text-align:center}
+footer p{margin:4px 0}
+@media (max-width:640px){header.hero{align-items:flex-start}.wrap{padding-top:18px}th,td{padding:7px 6px}
+.scorecard thead{display:none}.scorecard,.scorecard tbody{display:block}.scorecard tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)}.scorecard td{border:0;padding:0}.scorecard td:nth-child(4){grid-column:1/-1;color:var(--muted);font-size:14px}.scorecard td:nth-child(5){grid-column:1/-1}}
+@media print{
+:root{--bg:#fff;--surface:#fff;--surface-2:#f4f4f2;--border:#ddd;--text:#111;--muted:#555;--faint:#777;--accent:#c2410c;--accent-soft:#fff3ec}
+body{font-size:12pt}.wrap{max-width:none;padding:0}.card{border:0;padding:0;margin-bottom:12pt}.nav,.ev-close,.cta{display:none}
+details.ev{break-inside:avoid}pre{white-space:pre-wrap;max-height:none}a{color:inherit}.report a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#777;word-break:break-all}
+h2{break-after:avoid}.posts{display:none}
+}</style>
+</head>
+<body>
+<div class="wrap">
+<a class="nav" href="../../">← All teardowns</a>
+<header class="hero"><img class="logo" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8b/8a/17/8b8a17cc-56aa-8941-53bf-91ad299641c6/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" data-next="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/c8/86/0fc88629-e18e-e370-85ec-36f84f5d2465/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg https://commons.wikimedia.org/wiki/Special:FilePath/Headspace%20text%20logo.png?width=256 https://static-2.headspace.com/4NcF0eXixKLYQFKIQ0pXWV/802a953e11a4f70ef3c5aaf8df27dbfc/Headspace_Opengraph.png?ixlib=js-3.8.0 https://www.google.com/s2/favicons?sz=128&amp;domain=headspace.com" alt="Headspace logo" width="56" height="56" referrerpolicy="no-referrer"><span class="logo-fallback" hidden>H</span><div><h1>How Headspace does marketing</h1><p class="sub">headspace.com · teardown from 2026-12-10 · public evidence only</p></div></header>
+<p class="summary">A 14-year-old app brand harvesting demand through scaled, localized Apple Search Ads and a ~2,700-URL evergreen content library into a free-trial checkout, with a separate sales-led arm for employers and health plans. Meta, Google, TikTok, organic social and Reddit were not checked in this run, so the engine picture is partial <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</p>
+<div class="stats"><span><b>23</b> evidence items</span><span><b>25</b> unknowns</span><span><b>16</b> posts &amp; ads</span><span>Likely engines: <b>Paid · Apple Search Ads, SEO, App stores, Sales-led motion</b></span><span>Harness <b>v4</b></span></div>
+<section class="card" id="scorecard"><h2>Channel scorecard</h2><p class="muted">Deterministic, no AI: what was observed per channel, with the evidence behind each row.</p><div class="table"><table class="scorecard"><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td><b>Paid · Apple Search Ads</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>996 App Store ads in the EU last year, 31 live in sample</td><td class="cites"><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td><b>SEO</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>2,728 indexed URLs (+1,914 on subdomains), 3 programmatic families (lead /content: &quot;{X} | Headspace&quot;); 1 content updates/90d; rankings not checked</td><td class="cites"><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a><a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a><a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a><a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a></td></tr><tr><td><b>App stores</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 3 of 3"><i class="on"></i><i class="on"></i><i class="on"></i></span></td><td>App Store: Headspace: Sleep &amp; Meditation — 973,701 ratings, 4.84★; App Store: Headspace Care (Ginger) — 1,934 ratings, 3.89★</td><td class="cites"><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a></td></tr><tr><td><b>Sales-led motion</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 2 of 3"><i class="on"></i><i class="on"></i><i></i></span></td><td>demo page; contact-sales tier</td><td class="cites"><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr><tr><td><b>Paid · Google</b></td><td><span class="status s-likely">likely</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Google Ads conversion tag installed (no ad-library confirmation)</td><td class="cites"><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td><b>AI search (GEO)</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>llms.txt published</td><td class="cites"><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></td></tr><tr><td><b>Launches (HN / PH)</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Hacker News: 10 submissions, best 6 points</td><td class="cites"><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td><b>Lifecycle / email</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>Email/lifecycle tools: Braze</td><td class="cites"><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr><tr><td><b>Affiliate / referral</b></td><td><span class="status s-active">active</span></td><td><span class="bars" aria-label="strength 1 of 3"><i class="on"></i><i></i><i></i></span></td><td>program page</td><td class="cites"><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr></tbody></table></div></section>
+<section class="card report" id="report"><h2 id="tl-dr">TL;DR</h2>
+<ul><li><strong>App Store search is a scaled, seasonal paid channel.</strong> Apple&#39;s EU repository shows 996 App Store ads in the last year, with 31 of 146 sampled still serving, all in search results <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. They land on a listing with 973,701 ratings at 4.84★, which does the converting <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li><strong>They test App Store messages in threes per language.</strong> The sample has 3 English, 3 German and 3 French subtitles and 1 Spanish, plus at least 4 promotional texts on different angles (soundscapes, focus, breathwork, stress) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. This is cheap, copyable message testing done in the open.</li><li><strong>The product catalog is the SEO surface.</strong> 1,236 <code>/content/...</code> pages (one per sleepcast, workout or playlist) sit beside 1,113 articles and 58 <code>/meditation/</code> pillar pages, all indexable <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. It is probably a legacy asset still compounding: 0 of 9 sampled pages were updated in 90 days and only 1 article is fresh <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. Rankings were not checked.</li><li><strong>One homepage serves two funnels.</strong> Consumer CTAs (&quot;Try for free&quot;, &quot;Try for $0&quot;, &quot;Try 14-days free&quot;, &quot;Get started with therapy&quot;) sit next to &quot;Request a demo&quot; for employers and health plans <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>. The only UTM-tagged homepage link goes to a gated B2B report <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li><li><strong>The infrastructure is built for optimisation.</strong> Branch (app attribution), a Google Ads conversion tag, Floodlight/DV360, Statsig and Braze are installed <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>. Likely the web-to-app funnel is actively tested and paid Google/programmatic has been used, but pixels prove intent, not current spend <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li></ul>
+<h2 id="channel-scorecard">Channel scorecard</h2>
+<div class="table"><table><thead><tr><th>Channel</th><th>Status</th><th>Strength</th><th>What we saw</th><th>Evidence</th></tr></thead><tbody><tr><td>Apple Search Ads</td><td>active</td><td>3</td><td>996 EU ads in 12 months; 31 of 146 sampled live; 10 countries, 4 languages, 10 subtitles; search-results placement only</td><td><a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></td></tr><tr><td>App Store</td><td>active</td><td>3</td><td>Main app has 973,701 ratings at 4.84★, live since 2012, updated 2026-12-08. Headspace Care (Ginger) has 1,934 ratings at 3.89★ and no EU Apple ads</td><td><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a><a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a></td></tr><tr><td>SEO</td><td>active</td><td>3</td><td>2,728 URLs plus 1,914 on subdomains; 3 programmatic families; Tranco #9,656. Rankings not checked, so strength rests on size, not proven positions</td><td><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a><a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a><a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a></td></tr><tr><td>Sales-led (B2B)</td><td>active</td><td>2</td><td>Demo page on organizations.headspace.com; contact-sales tier; gated 2026 workforce report</td><td><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a></td></tr><tr><td>Paid Google</td><td>likely</td><td>1</td><td>Conversion tag AW-853908637 and Floodlight/DV360 in GTM; ad library not checked</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>GEO / AI search</td><td>active</td><td>1</td><td>llms.txt published; no AI bot explicitly blocked or allowed</td><td><a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></td></tr><tr><td>Lifecycle</td><td>active</td><td>1</td><td>Braze loaded via GTM</td><td><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr><tr><td>Affiliate / partners</td><td>active</td><td>1</td><td><code>/partners</code> page pitching &quot;Custom-made partnerships&quot;; no affiliate tracking tool detected</td><td><a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a></td></tr><tr><td>Launches (HN)</td><td>active</td><td>1</td><td>10 submissions, best 6 points, none Show HN; not a real channel</td><td><a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></td></tr><tr><td>Founder-led</td><td>unknown</td><td>0</td><td>Andy Puddicombe (Wikidata); audience not checked</td><td><a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a></td></tr><tr><td>Paid Meta</td><td>unknown</td><td>0</td><td>Not checked (API key missing); notable gap for a consumer app</td><td><a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a></td></tr><tr><td>Organic IG / YouTube / X / LinkedIn</td><td>unknown</td><td>0</td><td>Accounts linked from the site; no stats collected</td><td><a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a></td></tr></tbody></table></div>
+<h2 id="the-engine">The engine</h2>
+<p><strong>1. Consumer app loop (self-serve).</strong></p>
+<ul><li><strong>Entry offer:</strong> a free trial. The homepage repeats &quot;Try for free&quot;, &quot;Try for $0&quot; and &quot;Try 14-days free&quot;, and the meta description ends &quot;Try for free.&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a></li><li><strong>Checkout:</strong> llms.txt lists &quot;Try for free&quot; pointing to <code>checkout.headspace.com/checkout</code>, so the web path is a dedicated checkout host, not only the App Store <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Top of funnel:</strong> App Store search ads go straight to the listing <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. Indexable content and article pages each carry 23–77 internal links <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li><strong>Web-to-app bridge:</strong> Branch is installed, which probably means web visitors and ad clicks are deep-linked and attributed into the app <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li><strong>Conversion testing:</strong> Statsig is on the page, so the funnel is likely A/B tested <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li><li><strong>Retention:</strong> Braze is loaded for lifecycle messaging <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li><li><strong>Upsell:</strong> the navigation lists online therapy, mental health coaching and the &quot;Ebb AI companion&quot; beyond the subscription <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>. &quot;Get started with therapy&quot; is a homepage CTA <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li></ul>
+<p><strong>2. B2B loop (sales-led).</strong></p>
+<ul><li><strong>Audience:</strong> employers, small businesses, health plans and consultants, with a &quot;Full EAP replacement&quot; offer <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li><strong>Lead magnet:</strong> the homepage links to <code>get.headspace.com/2026-workforce-state-of-mind</code>, tagged <code>43883552-b2b-growth_Workforce_State_of_Mind_2026-May_report</code> <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>. Likely this is a gated annual research report feeding the demo pipeline; an earlier <code>/work/2021-trends-report</code> suggests the format repeats <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Conversion:</strong> &quot;Request a demo&quot; on organizations.headspace.com, which has its own 272-URL sitemap <a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>.</li><li><strong>Proof:</strong> &quot;Trusted by thousands of employers, health plans, and partners globally&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Resources include customer stories, white papers, and events and webinars <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li></ul>
+<p><strong>How they connect.</strong> Probably the consumer brand (ratings, content library) is the credibility asset the B2B team sells on. The same homepage carries both the 4.7 / 1,284,000 aggregate rating in schema and the employer trust line <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</p>
+<h2 id="paid">Paid</h2>
+<p><strong>Apple Search Ads (confirmed, EU only)</strong></p>
+<ul><li><strong>Volume:</strong> 996 ads in the EU from 2025-12-05 to 2026-12-05; 146 sampled, 31 still serving <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Longevity:</strong> the earliest first impression in the sample is 2025-12-02 <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. Per-ad longevity is not in the bundle, so no single winner can be named.</li><li><strong>Flighting:</strong> starts in the sample cluster in 2025-12 (46), 2026-05 (49), 2026-11 (39) and 2026-12 (11 so far), with 1 in 2026-06 <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. Probably these are seasonal bursts around New Year, a spring push and Black Friday/holiday; the site has a <code>/buy/black-friday-gift</code> page <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li><strong>Markets in the sample:</strong> FR 40, DE 30, NL 23, AT 16, ES 16, SE 8, DK 5, IE 4, BE 3, IT 1 <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Languages in the sample:</strong> en-GB 80, de-DE 32, fr-FR 18, es-ES 16 <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. With only 4 sampled ads in Ireland, English creatives are clearly running in non-English markets such as NL, SE, DK and parts of FR/DE/AT <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Format:</strong> 112 &quot;Icon + Asset Ad&quot; and 34 &quot;Icon Ad&quot;; no video; 146 of 146 in search results <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Targeting:</strong> 0 of 146 use age, gender, location or customer-type targeting <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. Likely keyword-only buying.</li><li><strong>Subtitles tested (in the sample):</strong><ul><li>English: &quot;Relax, Mindfulness &amp; Wellbeing&quot; (34), &quot;Relax, Stress &amp; Anxiety Relief&quot; (27), &quot;Mental Health, Stress, Anxiety&quot; (19) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li><li>German: &quot;Schlafhilfe Stress Achtsamkeit&quot; (15), &quot;Entspannung Stress Atemübungen&quot; (12), &quot;Entspannung Achtsamkeit Stress&quot; (5) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li><li>French: &quot;Respire, Relax, Santé &amp; Dormir&quot; (8), &quot;Méditation Sommeil Relaxation&quot; (7), &quot;Méditation, Sommeil, Anxiété&quot; (3) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li><li>Spanish: &quot;Medita, Relájate y Duerme&quot; (16), the only variant <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li></ul></li><li><strong>Promotional-text angles:</strong><ul><li>Soundscapes: &quot;Relax with soundscapes, orange and white noise, binaural beats, and meditation music…&quot; (28) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li><li>Focus: &quot;Unlock deep focus with calming music and science-backed meditations…&quot; (11) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li><li>Breathwork: &quot;Experience the power of breathwork: manage stress and improve well-being with guided exercises…&quot; (10) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li><li>Stress: &quot;Reduce your stress with mindfulness meditation from Headspace. Start your next chapter today!&quot; (9) <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a></li></ul></li><li>Probably each angle maps to a tailored App Store page; that is not verifiable from the bundle <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Headspace Care (Ginger):</strong> no ads in the EU repository <a class="cite" href="#ev-E19" data-ev="E19" aria-expanded="false" title="Show evidence E19">E19</a>. Likely it is distributed through employers and health plans, since its seller URL is the organizations members page <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>.</li></ul>
+<p><strong>Google / programmatic (pixel only)</strong></p>
+<ul><li>A Google Ads conversion tag (AW-853908637) and Floodlight/DV360 fire from GTM-M92JXMV <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>. This shows intent or past use; the Transparency Center was not checked.</li></ul>
+<p><strong>Meta, LinkedIn, TikTok, Reddit</strong></p>
+<ul><li>Not checked. No Meta, TikTok, LinkedIn or Reddit pixel was reported in the scanned page and GTM container, but that does not prove absence, since tags can load server-side or on other hosts <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li></ul>
+<h2 id="organic-social">Organic social</h2>
+<ul><li>The site links Facebook (Headspace), Instagram (headspace), LinkedIn (headspaceapp), X (Headspace) and YouTube (user/Getsomeheadspace) <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li>No cadence, reach or hook data was collected, and no TikTok account is linked from the site <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li>Nothing can be said about organic-to-paid reuse; see Unknowns.</li></ul>
+<h2 id="seo-ai-search">SEO &amp; AI search</h2>
+<p><strong>Templates</strong></p>
+<ul><li><strong><code>/content/{type}/{slug}/{id}</code>: 1,236 pages.</strong> Title pattern <code>{X} - {Type} | Headspace</code>, e.g. &quot;Moonlit Olympic - Sleepcast | Headspace&quot; <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. Pages average 646 words and 23 internal links, carry WebPage + BreadcrumbList schema, and are indexable <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. This is the in-app catalog exposed as landing pages (sleepcasts, workouts, mindful activities, focus music) <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li><strong><code>/articles/{slug}</code>: 1,113 pages.</strong> Title pattern <code>{X} - Headspace</code>; average 969 words, 74 internal and 10 external links; NewsArticle + Person schema <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li><strong><code>/meditation/{slug}</code>: 58 pillar pages.</strong> Titles like &quot;Meditation for stress&quot; and &quot;Meditation for creativity&quot;; average 1,725 words and 77 internal links <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li>Smaller hubs: <code>/mindfulness</code> (47, averaging 1,929 words), <code>/sleep</code> (28), <code>/work</code> (29) and <code>/stress</code> (10) <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li></ul>
+<p><strong>Launch and growth</strong></p>
+<ul><li>Unknown. Wayback timelines failed for every family; see Unknowns.</li><li>All six sampled article and pillar pages show published dates of 2023-10-13 to 2023-10-25, despite covering old topics <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. Probably a CMS migration in October 2023 reset the dates.</li></ul>
+<p><strong>Rankings and competitors</strong></p>
+<ul><li>Not checked. The &quot;head terms&quot; in the keyword map are just the sampled page titles, so they are targets, not verified <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>.</li></ul>
+<p><strong>Keyword map</strong></p>
+<ul><li><code>how to</code>: 97, e.g. <code>/articles/how-to-know-if-therapy-is-working</code> <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>.</li><li><code>for {x}</code>: 69, e.g. <code>/articles/therapy-for-bipolar-disorder</code> <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>.</li><li><code>vs</code>: 17, e.g. <code>/articles/group-therapy-vs-individual-therapy</code>. These are concept comparisons, not competitor pages <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>.</li><li><code>tips</code>: 17; <code>best</code>: 16; <code>what is</code>: 10, e.g. <code>/articles/what-is-attachment-based-therapy</code> <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>.</li><li>The sitemap patterns show 14 comparison and 2 alternatives URLs <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>Likely the newer content targets therapy-intent queries to feed the &quot;Get started with therapy&quot; funnel <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li></ul>
+<p><strong>Freshness</strong></p>
+<ul><li>The sitemap says 1,331 URLs were updated in 90 days, but 45% of all lastmods fall on one day (2026-12-10, the crawl date), and all 1,236 <code>/content</code> pages count as fresh <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>The tool did not flag a formal lastmod reset, but the <code>/content</code> dates look build-generated <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li>Page dates say 0 of 9 sampled pages were updated in 90 days, and only 1 article is fresh in 90 days (0 in 30) <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>Verdict: a legacy library, not an active publishing engine.</li></ul>
+<p><strong>Off-domain surface</strong></p>
+<ul><li>help.headspace.com has 1,642 URLs and organizations.headspace.com has 272 <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a>.</li><li>work.headspace.com and get.headspace.com exist without sitemaps; get. hosts the campaign landing page <a class="cite" href="#ev-E22" data-ev="E22" aria-expanded="false" title="Show evidence E22">E22</a><a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a>.</li></ul>
+<p><strong>Authority</strong></p>
+<ul><li>Tranco rank is #9,656 on 2026-12-09, up from #10,622 on 2026-11-02 <a class="cite" href="#ev-E23" data-ev="E23" aria-expanded="false" title="Show evidence E23">E23</a>. This is a popularity proxy, not traffic.</li></ul>
+<p><strong>Money pages</strong></p>
+<ul><li>Site-level Google results were not collected.</li><li>The homepage carries SoftwareApplication + AggregateRating (4.7, 1,284,000) + Offer + FAQPage schema <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Likely this targets rich results on brand and &quot;meditation app&quot; queries.</li></ul>
+<p><strong>AI search (GEO)</strong></p>
+<ul><li>llms.txt is published, opening &quot;# Mental Health App for Meditation &amp; Sleep - Headspace&quot; <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li>It maps assistants to the homepage, topic hubs and a &quot;<a href="https://checkout.headspace.com/checkout" rel="noopener noreferrer" target="_blank">Try for free</a>&quot; link, described as &quot;An invitation to experience the app without any initial cost.&quot; <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a></li><li>robots.txt has 27 disallow rules but names no AI bot (all &quot;unspecified&quot;), so crawlers are allowed by default <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li>No GEO answer check is in the bundle.</li></ul>
+<p><strong>Copy this first</strong></p>
+<ol><li><strong>Catalog-as-pages.</strong> Build <code>/content/{type}/{slug}/{id}</code> with titles <code>{Item} - {Type} | Brand</code>, about 650 words, breadcrumb schema and 20+ internal links; their count is 1,236 <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. Study:<ul><li><code>/content/sleepcast/moonlit-olympic/8009</code> <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></li><li><code>/content/mindful-activity/take-your-time/1170</code> <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></li><li><code>/content/focus-music/erykah-badus-playlist/1380</code> <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></li></ul></li><li><strong>&quot;{Category} for {problem}&quot; pillars.</strong> Build <code>/meditation/{slug}</code> at 1,300–2,300 words with article + author schema and about 77 internal links; they have 58 <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>. Study:<ul><li><code>/meditation/stress</code> <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></li><li><code>/meditation/creativity</code> <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></li><li><code>/meditation/guided-imagery</code> <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a></li></ul></li><li><strong>AI crawlers.</strong> Publish an llms.txt with your trial link in it, and don&#39;t block AI bots <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li></ol>
+<h2 id="founders-people">Founders &amp; people</h2>
+<ul><li><strong>Andy Puddicombe, Founder.</strong> High confidence from Wikidata, though it is a single source; the company was founded in 2010 <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a><a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>His X handle is @andypuddicombe; follower count and posting were not checked <a class="cite" href="#ev-E17" data-ev="E17" aria-expanded="false" title="Show evidence E17">E17</a>.</li><li>He is used as a product and brand asset: there is a <code>/teachers/andy-puddicombe</code> page, the About page&#39;s H1 is &quot;Our Teachers&quot;, and an article is titled &quot;andys-tips-on-generous-giving&quot; <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>.</li><li>Likely this is founder-as-teacher (voice of the product) rather than founder-led social. Other teacher pages exist (<code>/teachers/sam</code>, <code>/teachers/eve</code>, <code>/teachers/kessonga</code>), which probably spreads the brand across several faces <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>No CEO or current leadership names are in the bundle <a class="cite" href="#ev-E16" data-ev="E16" aria-expanded="false" title="Show evidence E16">E16</a>.</li></ul>
+<h2 id="reddit">Reddit</h2>
+<ul><li>Not checked (API key missing), so brand activity, an owned subreddit, recommendation threads and sentiment are all unknown <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li>No Reddit pixel appeared among the detected tags <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a>.</li><li>Manual check links are in Unknowns.</li></ul>
+<h2 id="community-launches">Community &amp; launches</h2>
+<ul><li><strong>Hacker News:</strong> 10 submissions, best 6 points (&quot;How to Relax&quot;, 2020), none Show HN <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a>. It is not a channel.</li><li><strong>Product Hunt, Discord, Slack:</strong> not checked or not found in the bundle.</li><li><strong>Brand partnerships as community reach:</strong><ul><li>The <code>/partners</code> page pitches &quot;You&#39;re in good company&quot;, &quot;Custom-made partnerships&quot; and &quot;Grow with us&quot; <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li>Partner pages exist for <code>/partners/pvolve</code>, <code>/partners/cocomelon</code>, <code>/partners/national-park</code> and <code>/partners/raheem</code> <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li><li>Co-branded content includes <code>/app/star-wars</code> and &quot;Erykah Badu&#39;s Playlist&quot; <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a><a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li>Likely they borrow audiences through licensed IP and talent rather than a creator or ambassador program.</li></ul></li><li><strong>Device integrations:</strong> <code>/integrations/oura</code>, <code>/integrations/apple</code> and <code>/integrations/apple-watch</code> <a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li></ul>
+<h2 id="funnel-monetization">Funnel &amp; monetization</h2>
+<ul><li><strong>Entry offer:</strong> a free trial (&quot;Try 14-days free&quot;, &quot;Try for $0&quot;) <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. The automated monetization scan flagged <code>freeTrial: false</code> and found no pricing page, which conflicts with those CTAs <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Trust the CTAs and verify the terms by hand.</li><li><strong>App model:</strong> the app is free to download <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>. The navigation lists Annual, Monthly, Family plan and &quot;Pay with HSA/FSA&quot; subscriptions; prices were not captured <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Price-objection lever:</strong> a sitewide banner reads &quot;HSA/FSA eligible: save with pre-tax dollars&quot;, backed by an article on using HSA/FSA for mental health <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E6" data-ev="E6" aria-expanded="false" title="Show evidence E6">E6</a>.</li><li><strong>Growth loops in the navigation:</strong> &quot;Gifts&quot;, &quot;Refer a friend&quot; and &quot;Redeem a code&quot;, plus <code>/buy/gift</code> and <code>/buy/black-friday-gift</code> pages <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>. Referral terms are not visible.</li><li><strong>Upsell ladder:</strong> subscription, then mental health coaching, then online therapy, with the Ebb AI companion alongside <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a>.</li><li><strong>Motion:</strong> hybrid. Consumers self-serve; business plans go through &quot;Request a demo&quot; with a contact-sales tier <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a><a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a>.</li><li><strong>Lifecycle:</strong> Braze <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li><li><strong>Experimentation:</strong> Statsig <a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li><li><strong>Affiliate:</strong> a partner page exists, but no affiliate tracking tool was detected and no commission terms are visible <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>. It reads as business-development partnerships, not a classic affiliate program <a class="cite" href="#ev-E8" data-ev="E8" aria-expanded="false" title="Show evidence E8">E8</a>.</li><li><strong>Social proof:</strong><ul><li>4.7 rating with 1,284,000 count in homepage schema <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a></li><li>973,701 App Store ratings at 4.84★ <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></li><li>&quot;Members are enjoying happier and healthier lives&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a></li><li>Claims such as &quot;Headspace is proven to increase happiness and reduce stress in just 10 days&quot; <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a></li><li>An &quot;Evidence-based outcomes&quot; section on the About page <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a></li></ul></li></ul>
+<h2 id="positioning-over-time">Positioning over time</h2>
+<ul><li>No Wayback snapshots were retrieved, so homepage history is not directly observed.</li><li>Indirect signals come from third-party HN submission titles:<ul><li>2014: &quot;Headspace - Meditation, the gym membership for the mind&quot; <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></li><li>2017: &quot;Headspace – Meditation made simple&quot; <a class="cite" href="#ev-E15" data-ev="E15" aria-expanded="false" title="Show evidence E15">E15</a></li><li>Today&#39;s homepage title: &quot;Mental Health App for Meditation &amp; Sleep - Headspace&quot; <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a></li></ul></li><li>Likely the pitch moved from meditation training to a broad mental-health platform.</li><li>Supporting evidence: &quot;Ginger is now Headspace Care&quot; (coaching, therapy, psychiatry) <a class="cite" href="#ev-E12" data-ev="E12" aria-expanded="false" title="Show evidence E12">E12</a>. Therapy, coaching and an AI companion sit in the main app description, and the navigation has a &quot;Full EAP replacement&quot; offer <a class="cite" href="#ev-E11" data-ev="E11" aria-expanded="false" title="Show evidence E11">E11</a><a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a>.</li><li>The SEO keyword map follows the same shift, with therapy-topic articles <a class="cite" href="#ev-E21" data-ev="E21" aria-expanded="false" title="Show evidence E21">E21</a>.</li></ul>
+<h2 id="steal-this-playbook">Steal this playbook</h2>
+<ol><li><strong>Run Apple Search Ads with 3 subtitle variants per language.</strong> Use category keywords, not brand slogans, in the pattern &quot;{Benefit}, {Problem} &amp; {Problem} Relief&quot;. Headspace runs 3 in English, 3 in German and 3 in French <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Launch English creatives in small non-English markets first</strong> (NL, SE, DK), as they do, before localising. Localise only for DE, FR and ES <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Write 4 promotional texts, one per use case</strong> (sleep sounds, focus, breathwork, stress), and pair them with icon + asset ads. That format is 112 of their 146 sampled ads <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Flight App Store spend around demand peaks</strong> (December/January, a spring push, November) instead of spending evenly; their sampled ad starts cluster in those months <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>.</li><li><strong>Expose every in-product item as an indexable page.</strong> Use <code>/content/{type}/{slug}/{id}</code> with about 650 words, breadcrumbs and 20+ internal links. Target hundreds of pages; they have 1,236 <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li><strong>Add 20–60 &quot;{category} for {problem}&quot; pillar pages</strong> at 1,300–2,300 words with author schema and heavy internal linking <a class="cite" href="#ev-E20" data-ev="E20" aria-expanded="false" title="Show evidence E20">E20</a>.</li><li><strong>Put SoftwareApplication + AggregateRating + FAQPage schema on the homepage</strong>, and repeat one trial CTA in several wordings (&quot;Try for free&quot; / &quot;Try for $0&quot; / &quot;Try 14-days free&quot;) <a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>.</li><li><strong>Wire the measurement stack before scaling.</strong> Use a deep-link/attribution SDK (they use Branch), an experimentation tool (Statsig) and lifecycle messaging (Braze) <a class="cite" href="#ev-E4" data-ev="E4" aria-expanded="false" title="Show evidence E4">E4</a><a class="cite" href="#ev-E5" data-ev="E5" aria-expanded="false" title="Show evidence E5">E5</a>.</li><li><strong>If you have a B2B angle, publish one annual research report.</strong> Gate it on a landing subdomain, tag the campaign, link it from the consumer homepage and route it to a demo page <a class="cite" href="#ev-E3" data-ev="E3" aria-expanded="false" title="Show evidence E3">E3</a><a class="cite" href="#ev-E9" data-ev="E9" aria-expanded="false" title="Show evidence E9">E9</a>.</li><li><strong>Publish llms.txt with your trial/checkout URL</strong> and leave AI crawlers unblocked <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Add payment-friction removers and gifting pages before Q4:</strong> HSA/FSA eligibility where applicable, a gift page and a Black Friday gift page <a class="cite" href="#ev-E7" data-ev="E7" aria-expanded="false" title="Show evidence E7">E7</a><a class="cite" href="#ev-E13" data-ev="E13" aria-expanded="false" title="Show evidence E13">E13</a>.</li></ol>
+<h2 id="unknowns-how-to-check">Unknowns &amp; how to check</h2>
+<ul><li><strong>Meta ads:</strong> not checked (API key missing). This is the biggest gap for a consumer app. <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Headspace&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Headspace&amp;search_type=keyword_unordered</a></li><li><strong>Google ads:</strong> tag installed but library not checked. <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=headspace.com" rel="noopener noreferrer" target="_blank">https://adstransparency.google.com/?region=anywhere&amp;domain=headspace.com</a></li><li><strong>LinkedIn ads:</strong> not checked; relevant to the B2B arm. <a href="https://www.linkedin.com/ad-library/search?accountOwner=Headspace" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/ad-library/search?accountOwner=Headspace</a></li><li><strong>TikTok ads:</strong> no global API. <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Headspace" rel="noopener noreferrer" target="_blank">https://library.tiktok.com/ads?region=all&amp;adv_name=Headspace</a></li><li><strong>Apple Search Ads outside the EU:</strong> not visible; the repository is EU-only, so US spend is unknown <a class="cite" href="#ev-E18" data-ev="E18" aria-expanded="false" title="Show evidence E18">E18</a>. <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">https://adrepository.apple.com/</a></li><li><strong>Reddit (ads, brand activity, sentiment) and community:</strong> not checked. <a href="https://www.reddit.com/search/?q=Headspace" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=Headspace</a> and <a href="https://www.reddit.com/search/?q=headspace.com" rel="noopener noreferrer" target="_blank">https://www.reddit.com/search/?q=headspace.com</a></li><li><strong>Organic social stats:</strong> not collected.<ul><li><a href="https://www.instagram.com/headspace/" rel="noopener noreferrer" target="_blank">https://www.instagram.com/headspace/</a></li><li><a href="https://www.youtube.com/user/Getsomeheadspace" rel="noopener noreferrer" target="_blank">https://www.youtube.com/user/Getsomeheadspace</a></li><li><a href="https://x.com/Headspace" rel="noopener noreferrer" target="_blank">https://x.com/Headspace</a></li><li><a href="https://www.linkedin.com/company/headspaceapp" rel="noopener noreferrer" target="_blank">https://www.linkedin.com/company/headspaceapp</a></li><li>TikTok: no account is linked from the site and there is no manual link in the bundle; search the app directly.</li></ul></li><li><strong>Founder audience and current leadership:</strong> not checked. <a href="https://x.com/andypuddicombe" rel="noopener noreferrer" target="_blank">https://x.com/andypuddicombe</a> and <a href="https://www.google.com/search?q=%22Headspace%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=%22Headspace%22%20founder%20site%3Alinkedin.com%2Fin</a></li><li><strong>Google rankings:</strong> not checked, so SEO strength is unproven. Spot-check:<ul><li><a href="https://www.google.com/search?q=meditation%20for%20creativity" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=meditation%20for%20creativity</a></li><li><a href="https://www.google.com/search?q=how%20to%20be%20mindful%20at%20work" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=how%20to%20be%20mindful%20at%20work</a></li><li><a href="https://www.google.com/search?q=why%20does%20it%20hurt%20to%20be%20unfollowed" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=why%20does%20it%20hurt%20to%20be%20unfollowed</a></li><li><a href="https://www.google.com/search?q=getting%20outside%20benefits" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=getting%20outside%20benefits</a></li><li><a href="https://www.google.com/search?q=moonlit%20olympic" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=moonlit%20olympic</a></li><li><a href="https://www.google.com/search?q=take%20your%20time" rel="noopener noreferrer" target="_blank">https://www.google.com/search?q=take%20your%20time</a></li></ul></li><li><strong>SEO launch timeline:</strong> Wayback failed (503s and timeouts).<ul><li><a href="https://web.archive.org/web/*/headspace.com/content/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/headspace.com/content/*</a></li><li><a href="https://web.archive.org/web/*/headspace.com/articles/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/headspace.com/articles/*</a></li><li><a href="https://web.archive.org/web/*/headspace.com/meditation/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/headspace.com/meditation/*</a></li><li><a href="https://web.archive.org/web/*/headspace.com/mindfulness/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/headspace.com/mindfulness/*</a></li><li><a href="https://web.archive.org/web/*/headspace.com/work/*" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/headspace.com/work/*</a></li></ul></li><li><strong>Positioning history:</strong> no snapshots. <a href="https://web.archive.org/web/*/headspace.com" rel="noopener noreferrer" target="_blank">https://web.archive.org/web/*/headspace.com</a></li><li><strong>Pricing, trial terms, and referral/gift terms:</strong> no pricing page was found and the scan conflicts with the trial CTAs <a class="cite" href="#ev-E10" data-ev="E10" aria-expanded="false" title="Show evidence E10">E10</a><a class="cite" href="#ev-E1" data-ev="E1" aria-expanded="false" title="Show evidence E1">E1</a>. Check <a href="https://checkout.headspace.com/checkout" rel="noopener noreferrer" target="_blank">https://checkout.headspace.com/checkout</a> <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li><li><strong>Google Play:</strong> no Play listing was in the bundle, so the Android download band is unknown <a class="cite" href="#ev-E2" data-ev="E2" aria-expanded="false" title="Show evidence E2">E2</a>.</li><li><strong>Suspected instructions in evidence:</strong> none found; the llms.txt content is ordinary GEO copy <a class="cite" href="#ev-E14" data-ev="E14" aria-expanded="false" title="Show evidence E14">E14</a>.</li></ul></section>
+<aside class="cta"><div><b>Run this teardown on any company</b><span>REM is free and open source. One command pulls ads, SEO, social, founders and funnel from public sources: npx reverse-engineer-marketing &lt;url&gt;</span></div><a class="btn" href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">Get REM on GitHub</a></aside>
+<section class="card" id="posts"><h2>Posts &amp; ads sample</h2><p class="muted">The top 12 of 16 collected. Thumbnails are the platforms' own links and can expire.</p><div class="posts"><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/c7/c6/aac7c691-d6c0-6a8c-5f7f-f6919afe17e4/1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-28</span><b>Headspace: Schlaf &amp; Meditation — Schlafhilfe Stress Achtsamkeit</b><span class="tx">Icon + Asset Ad · search results · AT</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/c7/c6/aac7c691-d6c0-6a8c-5f7f-f6919afe17e4/1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-28</span><b>Headspace: Schlaf &amp; Meditation — Schlafhilfe Stress Achtsamkeit</b><span class="tx">Icon Ad · search results · DE</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f6/4d/22/f64d2266-8a47-7e72-de01-2e8a43d74f6c/Screen_1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-28</span><b>Headspace: Sleep &amp; Meditation — Mental Health, Stress, Anxiety</b><span class="tx">Icon + Asset Ad · search results · FR</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/f3/70/f5f37049-933f-da72-67d0-9171e84158c6/1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-28</span><b>Headspace: Sueño y Meditación — Medita, Relájate y Duerme</b><span class="tx">Icon + Asset Ad · search results · ES</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/f3/70/f5f37049-933f-da72-67d0-9171e84158c6/1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-28</span><b>Headspace: Sleep &amp; Meditation — Mental Health, Stress, Anxiety</b><span class="tx">Icon + Asset Ad · search results · NL</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/53/90/89539029-f34c-8fa7-2332-356d2aa5dc67/screen_1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-28</span><b>Headspace: Sleep &amp; Meditation — Mental Health, Stress, Anxiety</b><span class="tx">Icon + Asset Ad · search results · FR</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/23/34/34/23343489-2ac5-54a7-8b3c-d33f3bc7c32a/1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · active · 2026-11-28</span><b>Headspace Méditation &amp; Sommeil — Respire, Relax, Santé &amp; Dormir</b><span class="tx">Icon + Asset Ad · search results · FR</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/23/34/34/23343489-2ac5-54a7-8b3c-d33f3bc7c32a/1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-05-25</span><b>Headspace: Mindfulness &amp; Santé — Méditation Sommeil Relaxation</b><span class="tx">Icon + Asset Ad · search results · FR</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource116/v4/35/8d/ef/358defe8-fb1c-8db5-4c27-256d4db154ea/40518c05-ec0f-4a6d-a4d4-e7d1c77cc1e9_1.png/2778x1284.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-05-25</span><b>Headspace: Sleep &amp; Meditation — Relax, Stress &amp; Anxiety Relief</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/71/d4/ef/71d4efce-be48-9ea8-807d-30bc2a1a5bd9/ce31721f-4ecc-4ff4-8ca2-08f310f187ea_Screen_1.1.jpg/2796x1290.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-05-25</span><b>Headspace: Sleep &amp; Meditation — Relax, Stress &amp; Anxiety Relief</b><span class="tx">Icon + Asset Ad · search results · NL</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/c7/c6/aac7c691-d6c0-6a8c-5f7f-f6919afe17e4/1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-05-25</span><b>Headspace: Schlaf &amp; Meditation — Entspannung Stress Atemübungen</b><span class="tx">Icon + Asset Ad · search results · DE</span><span class="st">7d running</span></a><a class="post" href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank"><img src="https://is5-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f6/4d/22/f64d2266-8a47-7e72-de01-2e8a43d74f6c/Screen_1.png/2796x1290.png" alt="" loading="lazy" referrerpolicy="no-referrer" data-hide-on-error><span class="pl">Apple Search Ad · inactive · 2026-05-30</span><b>Headspace: Sleep &amp; Meditation — Relax, Stress &amp; Anxiety Relief</b><span class="tx">Icon + Asset Ad · search results · AT</span><span class="st">3d running</span></a></div></section>
+<section class="card" id="unknowns"><h2>Unknowns &amp; how to check</h2><p class="muted">Not checked, blocked or unavailable. Unknown never means "they don't do it".</p><ul class="unknowns"><li><b>Paid · TikTok</b> TikTok has no global ad library API; check the EU library / Creative Center by hand (TikTok pixel presence is reported under tracking) <a href="https://library.tiktok.com/ads?region=all&amp;adv_name=Headspace" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Reddit</b> Reddit&#39;s ad library was shut down; Reddit pixel presence (tracking) is the only signal <a href="https://www.reddit.com/search/?q=Headspace" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Meta</b> SCRAPECREATORS_API_KEY not set <a href="https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=ALL&amp;q=Headspace&amp;search_type=keyword_unordered" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · Google</b> SCRAPECREATORS_API_KEY not set <a href="https://adstransparency.google.com/?region=anywhere&amp;domain=headspace.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Paid · LinkedIn</b> SCRAPECREATORS_API_KEY not set <a href="https://www.linkedin.com/ad-library/search?accountOwner=Headspace" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · TikTok</b> No account linked from the site</li><li><b>Organic · Instagram</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.instagram.com/headspace/" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · YouTube</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.youtube.com/user/Getsomeheadspace" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · X</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://x.com/Headspace" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Organic · LinkedIn page</b> Account found but SCRAPECREATORS_API_KEY not set — no stats <a href="https://www.linkedin.com/company/headspaceapp" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Community</b> SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped <a href="https://www.reddit.com/search/?q=headspace.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Reddit marketing</b> SCRAPECREATORS_API_KEY not set — Reddit not checked <a href="https://www.reddit.com/search/?q=Headspace" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>Founder-led</b> SCRAPECREATORS_API_KEY not set — founder names from free sources only; audience/posting not checked <a href="https://www.google.com/search?q=%22Headspace%22%20founder%20site%3Alinkedin.com%2Fin" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>positioning_history</b> No Wayback Machine snapshots <a href="https://web.archive.org/web/*/headspace.com" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;moonlit olympic&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=moonlit%20olympic" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;why does it hurt to be unfollowed&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=why%20does%20it%20hurt%20to%20be%20unfollowed" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;meditation for creativity&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=meditation%20for%20creativity" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;getting outside benefits&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=getting%20outside%20benefits" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;how to be mindful at work&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=how%20to%20be%20mindful%20at%20work" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Google ranking for &quot;take your time&quot; not checked: no SCRAPECREATORS_API_KEY <a href="https://www.google.com/search?q=take%20your%20time" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /content not available (HTTP 503) <a href="https://web.archive.org/web/*/headspace.com/content/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /articles not available (timed out) <a href="https://web.archive.org/web/*/headspace.com/articles/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /meditation not available (HTTP 503) <a href="https://web.archive.org/web/*/headspace.com/meditation/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /mindfulness not available (timed out) <a href="https://web.archive.org/web/*/headspace.com/mindfulness/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li><li><b>SEO</b> Wayback timeline for /work not available (timed out) <a href="https://web.archive.org/web/*/headspace.com/work/*" rel="noopener noreferrer" target="_blank">check by hand ↗</a></li></ul></section>
+<section class="card" id="evidence"><h2>Evidence</h2><p class="muted">Every item is an observation (seen at a URL or API) or a derivation (computed from observations).</p><h3>Website, offer &amp; funnel</h3><details class="ev" id="ev-E1"><summary><span class="eid">E1</span><span class="et">Homepage positioning: &quot;Mental Health App for Meditation &amp; Sleep - Headspace&quot;</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.headspace.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;title&quot;: &quot;Mental Health App for Meditation &amp; Sleep - Headspace&quot;,
+  &quot;metaDescription&quot;: &quot;Live a healthier, happier, more well-rested life in just a few minutes a day. Get the science-backed mental health app for every moment. Try for free.&quot;,
+  &quot;h1&quot;: [],
+  &quot;h2&quot;: [
+    &quot;all with Headspace&quot;,
+    &quot;What kind of headspace are you looking for?&quot;,
+    &quot;Members are enjoying happier and healthier lives&quot;,
+    &quot;Trusted by thousands of employers, health plans, and partners globally&quot;,
+    &quot;Explore our library&quot;,
+    &quot;Frequently asked questions&quot;
+  ],
+  &quot;ctas&quot;: [
+    &quot;Get started with therapy&quot;,
+    &quot;Request a demo&quot;,
+    &quot;Try for free&quot;,
+    &quot;Try for $0&quot;,
+    &quot;Sign up for a Headspace account&quot;,
+    &quot;subscribed&quot;,
+    &quot;Subscribe&quot;,
+    &quot;Try 14-days free&quot;
+  ],
+  &quot;lang&quot;: &quot;en&quot;,
+  &quot;wordCount&quot;: 4847,
+  &quot;socialProof&quot;: [
+    &quot;Trusted by thousands of employers, health plans, and partners globallyS&quot;,
+    &quot;backed by research and delivered by trained mindfulness experts You ca&quot;
+  ],
+  &quot;rating&quot;: {
+    &quot;value&quot;: 4.7,
+    &quot;count&quot;: 1284000
+  },
+  &quot;jsonLdTypes&quot;: [
+    &quot;SoftwareApplication&quot;,
+    &quot;AggregateRating&quot;,
+    &quot;Offer&quot;,
+    &quot;FAQPage&quot;,
+    &quot;Question&quot;,
+    &quot;Answer&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E2"><summary><span class="eid">E2</span><span class="et">Linked channels: facebook, instagram, linkedin, x, youtube</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.headspace.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;socials&quot;: {
+    &quot;facebook&quot;: &quot;Headspace&quot;,
+    &quot;instagram&quot;: &quot;headspace&quot;,
+    &quot;linkedin&quot;: &quot;headspaceapp&quot;,
+    &quot;x&quot;: &quot;Headspace&quot;,
+    &quot;youtube&quot;: &quot;user/Getsomeheadspace&quot;
+  },
+  &quot;people&quot;: [],
+  &quot;appStoreIds&quot;: [],
+  &quot;playIds&quot;: []
+}</pre></div></details><details class="ev" id="ev-E3"><summary><span class="eid">E3</span><span class="et">1 tagged links (utm/ref) on homepage</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.headspace.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;url&quot;: &quot;https://get.headspace.com/2026-workforce-state-of-mind&quot;,
+    &quot;source&quot;: &quot;website&quot;,
+    &quot;campaign&quot;: &quot;43883552-b2b-growth_Workforce_State_of_Mind_2026-May_report&quot;
+  }
+]</pre></div></details><details class="ev" id="ev-E4"><summary><span class="eid">E4</span><span class="et">Ad/attribution pixels: Branch, Google Ads conversion tag, Google Floodlight / DV360</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.headspace.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;pixels&quot;: [
+    {
+      &quot;id&quot;: &quot;branch&quot;,
+      &quot;name&quot;: &quot;Branch&quot;,
+      &quot;category&quot;: &quot;attribution&quot;,
+      &quot;implies&quot;: &quot;app_install_ads&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;google_ads&quot;,
+      &quot;name&quot;: &quot;Google Ads conversion tag&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_google&quot;,
+      &quot;ids&quot;: [
+        &quot;AW-853908637&quot;
+      ],
+      &quot;foundIn&quot;: [
+        &quot;GTM-M92JXMV&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;google_dv360&quot;,
+      &quot;name&quot;: &quot;Google Floodlight / DV360&quot;,
+      &quot;category&quot;: &quot;ads_pixel&quot;,
+      &quot;implies&quot;: &quot;paid_programmatic&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-M92JXMV&quot;
+      ]
+    }
+  ],
+  &quot;gtmContainersScanned&quot;: [
+    &quot;GTM-M92JXMV&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E5"><summary><span class="eid">E5</span><span class="et">Marketing stack: Google Tag Manager, Statsig, Next.js, Braze</span></summary><div class="ev-body"><p class="ev-meta">tracking · observed 2026-12-10 · <a href="https://www.headspace.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;byCategory&quot;: {
+    &quot;tag_manager&quot;: [
+      &quot;Google Tag Manager (GTM-M92JXMV)&quot;
+    ],
+    &quot;experimentation&quot;: [
+      &quot;Statsig&quot;
+    ],
+    &quot;site_builder&quot;: [
+      &quot;Next.js&quot;
+    ],
+    &quot;email&quot;: [
+      &quot;Braze&quot;
+    ]
+  },
+  &quot;tags&quot;: [
+    {
+      &quot;id&quot;: &quot;gtm&quot;,
+      &quot;name&quot;: &quot;Google Tag Manager&quot;,
+      &quot;category&quot;: &quot;tag_manager&quot;,
+      &quot;ids&quot;: [
+        &quot;GTM-M92JXMV&quot;
+      ],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;statsig&quot;,
+      &quot;name&quot;: &quot;Statsig&quot;,
+      &quot;category&quot;: &quot;experimentation&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;nextjs&quot;,
+      &quot;name&quot;: &quot;Next.js&quot;,
+      &quot;category&quot;: &quot;site_builder&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;page&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;braze&quot;,
+      &quot;name&quot;: &quot;Braze&quot;,
+      &quot;category&quot;: &quot;email&quot;,
+      &quot;implies&quot;: &quot;lifecycle&quot;,
+      &quot;ids&quot;: [],
+      &quot;foundIn&quot;: [
+        &quot;GTM-M92JXMV&quot;
+      ]
+    }
+  ]
+}</pre></div></details><details class="ev" id="ev-E6"><summary><span class="eid">E6</span><span class="et">Key pages found: demo, blog, about, affiliate</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.headspace.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;demo&quot;: &quot;https://organizations.headspace.com/demo&quot;,
+  &quot;blog&quot;: &quot;https://www.headspace.com/articles/can-you-use-hsa-or-fsa-for-mental-health&quot;,
+  &quot;about&quot;: &quot;https://www.headspace.com/about-us&quot;,
+  &quot;affiliate&quot;: &quot;https://www.headspace.com/partners&quot;
+}</pre></div></details><details class="ev" id="ev-E7"><summary><span class="eid">E7</span><span class="et">About/team page</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.headspace.com/about-us" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [
+    &quot;Our Teachers&quot;
+  ],
+  &quot;h2&quot;: [
+    &quot;About Headspace&quot;,
+    &quot;Evidence-based outcomes&quot;
+  ],
+  &quot;excerpt&quot;: &quot;HSA/FSA eligible: save with pre-tax dollarsFor YouWhat we offerMeditationOnline therapyMindfulnessSleepMental health coachingEbb AI companionHow we helpAnxietyStressSleep betterMental healthMindful familiesExplore our libraryNew and popularGuided coursesBeginning meditationCalming everyday anxietyMindful parentingMindfulness at workSleep musicWhite noiseView allGet started with therapy For BusinessWho we serveEmployersSmall businessesHealth plansConsultantsMembersWhat we offerFull EAP replacementComprehensive mental health careMeditation and mindfulnessOur approachOur care modelHeadspace cultureResourcesCustomer storiesWhite papers and researchEvents and webinarsRequest a demoFor ProvidersOur PlansHeadspace app subscriptionsAnnualMonthlyPay with HSA/FSAFamily planGiftsRefer a friendRedeem a codeHuman care servicesOnline therapyMental health coachingBusinessesPlans for businessesPlans for small businesses Try for freeResourcesExplore the blogMeditationMindfulnessSleepMental HealthView allMental health articlesWhat is mental health coaching?What can a mental health coach help me with?How do I get started with mental health coaching?View allMeditation articlesWhat is meditation?Medit…&quot;,
+  &quot;linkedinPeople&quot;: []
+}</pre></div></details><details class="ev" id="ev-E8"><summary><span class="eid">E8</span><span class="et">Affiliate / partner program page exists</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://www.headspace.com/partners" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [],
+  &quot;h2&quot;: [
+    &quot;You&#39;re in good company&quot;,
+    &quot;Custom-made partnerships&quot;,
+    &quot;Grow with us&quot;,
+    &quot;Ready to partner with Headspace?&quot;
+  ],
+  &quot;excerpt&quot;: &quot;HSA/FSA eligible: save with pre-tax dollarsFor YouWhat we offerMeditationOnline therapyMindfulnessSleepMental health coachingEbb AI companionHow we helpAnxietyStressSleep betterMental healthMindful familiesExplore our libraryNew and popularGuided coursesBeginning meditationCalming everyday anxietyMindful parentingMindfulness at workSleep musicWhite noiseView allGet started with therapy For BusinessWho we serveEmployersSmall businessesHealth plansConsultantsMembersWhat we offerFull EAP replacementComprehensive mental health careMeditation and mindfulnessOur approachOur care modelHeadspace cultureResourcesCustomer storiesWhite papers and researchEvents and webinarsRequest a demoFor ProvidersOur PlansHeadspace app subscriptionsAnnualMonthlyPay with HSA/FSAFamily planGiftsRefer a friendRedeem…&quot;
+}</pre></div></details><details class="ev" id="ev-E9"><summary><span class="eid">E9</span><span class="et">Demo / contact-sales page exists</span></summary><div class="ev-body"><p class="ev-meta">website · observed 2026-12-10 · <a href="https://organizations.headspace.com/demo" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;h1&quot;: [],
+  &quot;ctas&quot;: [
+    &quot;Request A Demo&quot;,
+    &quot;Request a demo&quot;,
+    &quot;Accept&quot;,
+    &quot;Deny&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E10"><summary><span class="eid">E10</span><span class="et">Monetization: prices $0 · sales-assisted tier</span></summary><div class="ev-body"><p class="ev-meta">website · derived 2026-12-10 · <a href="https://www.headspace.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;prices&quot;: [
+    &quot;$0&quot;
+  ],
+  &quot;freePlan&quot;: false,
+  &quot;freeTrial&quot;: false,
+  &quot;moneyBack&quot;: false,
+  &quot;contactSales&quot;: true,
+  &quot;perSeat&quot;: false,
+  &quot;annualDiscount&quot;: false,
+  &quot;lifetimeDeal&quot;: false,
+  &quot;usageBased&quot;: false,
+  &quot;pricingPageFound&quot;: false
+}</pre></div></details><h3>Paid</h3><details class="ev" id="ev-E18"><summary><span class="eid">E18</span><span class="et">Apple Search Ads: 996 App Store ads for Headspace: Schlaf &amp; Meditation in the EU over the last year (31 of 146 sampled still serving)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;493145008&quot;,
+  &quot;appName&quot;: &quot;Headspace: Schlaf &amp; Meditation&quot;,
+  &quot;developer&quot;: &quot;Headspace Inc.&quot;,
+  &quot;totalAdsLastYear&quot;: 996,
+  &quot;sampled&quot;: 146,
+  &quot;liveInSample&quot;: 31,
+  &quot;window&quot;: {
+    &quot;start&quot;: &quot;2025-12-05&quot;,
+    &quot;end&quot;: &quot;2026-12-05&quot;
+  },
+  &quot;firstImpressionInSample&quot;: &quot;2025-12-02&quot;,
+  &quot;startedByMonth&quot;: {
+    &quot;2026-05&quot;: 49,
+    &quot;2025-12&quot;: 46,
+    &quot;2026-11&quot;: 39,
+    &quot;2026-12&quot;: 11,
+    &quot;2026-06&quot;: 1
+  },
+  &quot;countries&quot;: {
+    &quot;FR&quot;: 40,
+    &quot;DE&quot;: 30,
+    &quot;NL&quot;: 23,
+    &quot;AT&quot;: 16,
+    &quot;ES&quot;: 16,
+    &quot;SE&quot;: 8,
+    &quot;DK&quot;: 5,
+    &quot;IE&quot;: 4,
+    &quot;BE&quot;: 3,
+    &quot;IT&quot;: 1
+  },
+  &quot;placements&quot;: {
+    &quot;APPSTORE_SEARCH_RESULTS&quot;: 146
+  },
+  &quot;formats&quot;: {
+    &quot;Icon + Asset Ad&quot;: 112,
+    &quot;Icon Ad&quot;: 34
+  },
+  &quot;messages&quot;: {
+    &quot;Relax, Mindfulness &amp; Wellbeing&quot;: 34,
+    &quot;Relax, Stress &amp; Anxiety Relief&quot;: 27,
+    &quot;Mental Health, Stress, Anxiety&quot;: 19,
+    &quot;Medita, Relájate y Duerme&quot;: 16,
+    &quot;Schlafhilfe Stress Achtsamkeit&quot;: 15,
+    &quot;Entspannung Stress Atemübungen&quot;: 12,
+    &quot;Respire, Relax, Santé &amp; Dormir&quot;: 8,
+    &quot;Méditation Sommeil Relaxation&quot;: 7,
+    &quot;Entspannung Achtsamkeit Stress&quot;: 5,
+    &quot;Méditation, Sommeil, Anxiété&quot;: 3
+  },
+  &quot;promotionalTexts&quot;: {
+    &quot;Relax with soundscapes, orange and white noise, binaural beats, and meditation music. Heal your mind, improve mental he…&quot;: 28,
+    &quot;Unlock deep focus with calming music and science-backed meditations. Block distractions, clear your mind, and boost pro…&quot;: 11,
+    &quot;Experience the power of breathwork: manage stress and improve well-being with guided exercises. Try Headspace today for…&quot;: 10,
+    &quot;Reduce your stress with mindfulness meditation from Headspace. Start your next chapter today!&quot;: 9
+  },
+  &quot;languages&quot;: {
+    &quot;en-GB&quot;: 80,
+    &quot;de-DE&quot;: 32,
+    &quot;fr-FR&quot;: 18,
+    &quot;es-ES&quot;: 16
+  },
+  &quot;targeting&quot;: {
+    &quot;age&quot;: 0,
+    &quot;gender&quot;: 0,
+    &quot;location&quot;: 0,
+    &quot;customerType&quot;: 0,
+    &quot;of&quot;: 146
+  },
+  &quot;withVideo&quot;: 0,
+  &quot;note&quot;: &quot;Apple&#39;s Ad Repository covers App Store ads served in EU countries only (DSA). Counts outside the EU are unknown.&quot;
+}</pre></div></details><details class="ev" id="ev-E19"><summary><span class="eid">E19</span><span class="et">Apple Search Ads: no ads for app 515118602 in Apple&#39;s EU Ad Repository (last year)</span></summary><div class="ev-body"><p class="ev-meta">apple_ads · observed 2026-12-10 · <a href="https://adrepository.apple.com/" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;515118602&quot;,
+  &quot;note&quot;: &quot;The repository covers EU countries only; ads elsewhere are not visible.&quot;
+}</pre></div></details><h3>SEO &amp; AI search</h3><details class="ev" id="ev-E13"><summary><span class="eid">E13</span><span class="et">Sitemap: 2,728 URLs, 3 programmatic page families, 1 content updates in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://www.headspace.com/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;totalUrls&quot;: 2728,
+  &quot;sections&quot;: [
+    {
+      &quot;path&quot;: &quot;/content&quot;,
+      &quot;count&quot;: 1236,
+      &quot;examples&quot;: [
+        &quot;/content/workout/wfh-reset/1044&quot;,
+        &quot;/content/workout/stress-release/622&quot;,
+        &quot;/content/workout/seated-stretch-break/4485&quot;,
+        &quot;/content/workout/rise-and-shine/1243&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 1236
+    },
+    {
+      &quot;path&quot;: &quot;/articles&quot;,
+      &quot;count&quot;: 1113,
+      &quot;examples&quot;: [
+        &quot;/articles/headspace-and-sword-a-new-era-for-mental-health&quot;,
+        &quot;/articles/make-friends-as-adult&quot;,
+        &quot;/articles/one-in-three-uk-employees-have-checked-out-at-work-and-distrust-their-leaders&quot;,
+        &quot;/articles/headspace-expands-specialty-care-ecosystem&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/(root pages)&quot;,
+      &quot;count&quot;: 147,
+      &quot;examples&quot;: [
+        &quot;/integrations&quot;,
+        &quot;/terms-and-conditions-ru&quot;,
+        &quot;/terms-and-conditions-pt&quot;,
+        &quot;/terms-and-conditions-pl&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 69
+    },
+    {
+      &quot;path&quot;: &quot;/meditation&quot;,
+      &quot;count&quot;: 58,
+      &quot;examples&quot;: [
+        &quot;/meditation/meditation-for-beginners&quot;,
+        &quot;/meditation/body-scan&quot;,
+        &quot;/meditation/sleep&quot;,
+        &quot;/meditation/quotes&quot;
+      ],
+      &quot;programmatic&quot;: true,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/mindfulness&quot;,
+      &quot;count&quot;: 47,
+      &quot;examples&quot;: [
+        &quot;/mindfulness/stop-procrastinating&quot;,
+        &quot;/mindfulness/journaling&quot;,
+        &quot;/mindfulness/stop-negative-self-talk&quot;,
+        &quot;/mindfulness/bouncing-forward-with-resilience&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/work&quot;,
+      &quot;count&quot;: 29,
+      &quot;examples&quot;: [
+        &quot;/work/2021-trends-report&quot;,
+        &quot;/work/product-updates&quot;,
+        &quot;/work/mindful-performance&quot;,
+        &quot;/work/partner-spotlight&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/sleep&quot;,
+      &quot;count&quot;: 28,
+      &quot;examples&quot;: [
+        &quot;/sleep/best-worst-foods-before-bed&quot;,
+        &quot;/sleep/why-do-i-wake-up-tired&quot;,
+        &quot;/sleep/reset-your-sleep-schedule&quot;,
+        &quot;/sleep/stress&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/legal&quot;,
+      &quot;count&quot;: 21,
+      &quot;examples&quot;: [
+        &quot;/legal/language-assistance-accessibility-resources&quot;,
+        &quot;/legal/notice-of-availability&quot;,
+        &quot;/legal/notice-of-non-discrimination-ja&quot;,
+        &quot;/legal/notice-of-non-discrimination-ko&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 21
+    },
+    {
+      &quot;path&quot;: &quot;/stress&quot;,
+      &quot;count&quot;: 10,
+      &quot;examples&quot;: [
+        &quot;/stress/travel-anxiety&quot;,
+        &quot;/stress/tragedy-tragic-events&quot;,
+        &quot;/stress/high-cortisol&quot;,
+        &quot;/stress/climate-anxiety&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/teachers&quot;,
+      &quot;count&quot;: 6,
+      &quot;examples&quot;: [
+        &quot;/teachers/andy-puddicombe&quot;,
+        &quot;/teachers/sam&quot;,
+        &quot;/teachers/eve&quot;,
+        &quot;/teachers/kessonga&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/partners&quot;,
+      &quot;count&quot;: 5,
+      &quot;examples&quot;: [
+        &quot;/partners/pvolve&quot;,
+        &quot;/partners/cocomelon&quot;,
+        &quot;/partners/national-park&quot;,
+        &quot;/partners/raheem&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    },
+    {
+      &quot;path&quot;: &quot;/mental-health&quot;,
+      &quot;count&quot;: 4,
+      &quot;examples&quot;: [
+        &quot;/mental-health/uncertainty&quot;,
+        &quot;/mental-health/anxiety&quot;,
+        &quot;/mental-health/stress&quot;,
+        &quot;/mental-health/nurturing-your-mind-and-body-on-your-fertility-journey&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/integrations&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/integrations/oura&quot;,
+        &quot;/integrations/apple&quot;,
+        &quot;/integrations/apple-watch&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/app&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/app/mindful-families&quot;,
+        &quot;/app/fertility-support&quot;,
+        &quot;/app/star-wars&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 1
+    },
+    {
+      &quot;path&quot;: &quot;/buy&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/buy/gift&quot;,
+        &quot;/buy/black-friday-gift&quot;,
+        &quot;/buy/gift-hs&quot;
+      ],
+      &quot;programmatic&quot;: false,
+      &quot;freshLast90d&quot;: 0
+    }
+  ],
+  &quot;locales&quot;: [
+    &quot;xr&quot;
+  ],
+  &quot;patterns&quot;: {
+    &quot;comparison&quot;: 14,
+    &quot;alternatives&quot;: 2,
+    &quot;integrations&quot;: 3,
+    &quot;templates&quot;: 0,
+    &quot;tools&quot;: 0,
+    &quot;glossary&quot;: 32,
+    &quot;useCases&quot;: 0,
+    &quot;locations&quot;: 3,
+    &quot;howTo&quot;: 96,
+    &quot;listicles&quot;: 17
+  },
+  &quot;blogPostsLast30d&quot;: 0,
+  &quot;blogPostsLast90d&quot;: 1,
+  &quot;sitemapsRead&quot;: [
+    &quot;https://www.headspace.com/sitemap.xml&quot;
+  ]
+}</pre></div></details><details class="ev" id="ev-E14"><summary><span class="eid">E14</span><span class="et">AI-search stance: has llms.txt; no AI bots blocked</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://headspace.com/robots.txt" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;robots&quot;: {
+    &quot;sitemaps&quot;: [
+      &quot;https://www.headspace.com/sitemap.xml&quot;
+    ],
+    &quot;aiBots&quot;: {
+      &quot;GPTBot&quot;: &quot;unspecified&quot;,
+      &quot;OAI-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;ChatGPT-User&quot;: &quot;unspecified&quot;,
+      &quot;ClaudeBot&quot;: &quot;unspecified&quot;,
+      &quot;Claude-SearchBot&quot;: &quot;unspecified&quot;,
+      &quot;PerplexityBot&quot;: &quot;unspecified&quot;,
+      &quot;Google-Extended&quot;: &quot;unspecified&quot;,
+      &quot;CCBot&quot;: &quot;unspecified&quot;,
+      &quot;Applebot-Extended&quot;: &quot;unspecified&quot;,
+      &quot;Bytespider&quot;: &quot;unspecified&quot;
+    },
+    &quot;disallowCount&quot;: 27
+  },
+  &quot;llmsTxt&quot;: &quot;# Mental Health App for Meditation &amp; Sleep - Headspace\n\nLive a healthier, happier, more well-rested life in just a few minutes a day. Get the science-backed mental health app for every moment. Try for free.\n\n## General Information\n\n- [Home] (https://www.headspace.com/): The mental health app for every moment, online therapy, guided meditations, AI Guidance, Sleep Resources, &amp; Expert-led Programs\n- [For You](https://www.headspace.com/app): A personalized section of the app that curates content based on user preferences and needs.\n- [New and popular](https://www.headspace.com/content/topics/100): Highlights the latest and most popular features and content available in the app.\n- [Try for free](https://checkout.headspace.com/checkout): An invitation to experience the app without any initial cost.\n\n## Meditation Resources\n\n- [Meditation](https://www.headspace.com/articles/meditation): A comprehensive section dedicated to various meditation practices and techniques.\n- [Beginning meditation](https://www.headspace.com/content/topics/93): Resources and guidance for those new to meditation.\n- [Meditation techniques](https://www.headspace.com/meditation-101/what-is-meditation): Detailed descriptions of different meditation methods.\n- [How to meditate](https://www.headspace.com/articles/how-to-meditate-in-ten-minutes): Step-by-step instructions for effective meditation practices.\n- [Quick meditations](https://www.headspace.com/content/topics/104): Short meditation sessions designed for &quot;
+}</pre></div></details><details class="ev" id="ev-E20"><summary><span class="eid">E20</span><span class="et">SEO page templates: 5 families sampled (13 pages); /content &quot;{X} | Headspace&quot; ×1,236; pages say 0/9 updated in 90d</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10 · <a href="https://www.headspace.com/content/sleepcast/moonlit-olympic/8009" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;families&quot;: [
+    {
+      &quot;path&quot;: &quot;/content&quot;,
+      &quot;count&quot;: 1236,
+      &quot;pathPattern&quot;: &quot;/content/{slug}/{slug}/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X} | Headspace&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 646,
+      &quot;schemaTypes&quot;: [
+        &quot;WebPage&quot;,
+        &quot;BreadcrumbList&quot;,
+        &quot;ListItem&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 23,
+      &quot;externalLinksAvg&quot;: 0,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/content/sleepcast/moonlit-olympic/8009&quot;,
+          &quot;title&quot;: &quot;Moonlit Olympic - Sleepcast | Headspace&quot;,
+          &quot;h1&quot;: &quot;Moonlit Olympic&quot;,
+          &quot;words&quot;: 861,
+          &quot;lastmod&quot;: &quot;2026-12-10&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/content/mindful-activity/take-your-time/1170&quot;,
+          &quot;title&quot;: &quot;Take Your Time - Mindful Activity | Headspace&quot;,
+          &quot;h1&quot;: &quot;Take Your Time&quot;,
+          &quot;words&quot;: 704,
+          &quot;lastmod&quot;: &quot;2026-12-10&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/content/focus-music/erykah-badus-playlist/1380&quot;,
+          &quot;title&quot;: &quot;Erykah Badu&#39;s Playlist - Focus Music | Headspace&quot;,
+          &quot;h1&quot;: &quot;Erykah Badu&#39;s Playlist&quot;,
+          &quot;words&quot;: 374,
+          &quot;lastmod&quot;: &quot;2026-12-10&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/articles&quot;,
+      &quot;count&quot;: 1113,
+      &quot;pathPattern&quot;: &quot;/articles/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X} - Headspace&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 969,
+      &quot;schemaTypes&quot;: [
+        &quot;NewsArticle&quot;,
+        &quot;Person&quot;,
+        &quot;BreadcrumbList&quot;,
+        &quot;ListItem&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 74,
+      &quot;externalLinksAvg&quot;: 10,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/articles/why-does-it-hurt-to-be-unfollowed&quot;,
+          &quot;title&quot;: &quot;Why Does It Hurt To Be Unfollowed? - Headspace&quot;,
+          &quot;h1&quot;: &quot;Why does it hurt to be unfollowed?&quot;,
+          &quot;words&quot;: 1371,
+          &quot;published&quot;: &quot;2023-10-13&quot;,
+          &quot;modified&quot;: &quot;2023-10-13&quot;,
+          &quot;lastmod&quot;: &quot;2024-01-03&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/articles/how-to-get-through-a-bad-hair-day&quot;,
+          &quot;title&quot;: &quot;A bald man&#39;s guide to bad hair days - Headspace&quot;,
+          &quot;h1&quot;: &quot;A bald man&#39;s guide to bad hair days&quot;,
+          &quot;words&quot;: 868,
+          &quot;published&quot;: &quot;2023-10-25&quot;,
+          &quot;modified&quot;: &quot;2023-11-15&quot;,
+          &quot;lastmod&quot;: &quot;2023-10-25&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/articles/right-amount-meditation&quot;,
+          &quot;title&quot;: &quot;What’s The Right Amount Of Time To Meditate? - Headspace&quot;,
+          &quot;h1&quot;: &quot;What’s the right amount of time to meditate?&quot;,
+          &quot;words&quot;: 668,
+          &quot;published&quot;: &quot;2023-10-13&quot;,
+          &quot;modified&quot;: &quot;2023-10-13&quot;,
+          &quot;lastmod&quot;: &quot;2023-10-13&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/meditation&quot;,
+      &quot;count&quot;: 58,
+      &quot;pathPattern&quot;: &quot;/meditation/{slug}&quot;,
+      &quot;programmatic&quot;: true,
+      &quot;titlePattern&quot;: &quot;{X}&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 1725,
+      &quot;schemaTypes&quot;: [
+        &quot;NewsArticle&quot;,
+        &quot;Person&quot;,
+        &quot;BreadcrumbList&quot;,
+        &quot;ListItem&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 77,
+      &quot;externalLinksAvg&quot;: 11,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;: 0,
+      &quot;sampled&quot;: [
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/meditation/creativity&quot;,
+          &quot;title&quot;: &quot;Meditation for creativity&quot;,
+          &quot;h1&quot;: &quot;Meditation for creativity&quot;,
+          &quot;words&quot;: 1554,
+          &quot;published&quot;: &quot;2023-10-16&quot;,
+          &quot;modified&quot;: &quot;2023-10-16&quot;,
+          &quot;lastmod&quot;: &quot;2024-04-23&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/meditation/stress&quot;,
+          &quot;title&quot;: &quot;Meditation For Stress - Headspace&quot;,
+          &quot;h1&quot;: &quot;Meditation for stress&quot;,
+          &quot;words&quot;: 2275,
+          &quot;published&quot;: &quot;2023-10-13&quot;,
+          &quot;modified&quot;: &quot;2023-10-13&quot;,
+          &quot;lastmod&quot;: &quot;2023-10-30&quot;
+        },
+        {
+          &quot;url&quot;: &quot;https://www.headspace.com/meditation/guided-imagery&quot;,
+          &quot;title&quot;: &quot;Guided Imagery and Visualization Meditation - Headspace&quot;,
+          &quot;h1&quot;: &quot;Guided imagery and visualization meditation&quot;,
+          &quot;words&quot;: 1346,
+          &quot;published&quot;: &quot;2023-10-13&quot;,
+          &quot;modified&quot;: &quot;2024-10-04&quot;,
+          &quot;lastmod&quot;: &quot;2023-10-13&quot;
+        }
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;/mindfulness&quot;,
+      &quot;count&quot;: 47,
+      &quot;pathPattern&quot;: &quot;/mindfulness/{slug}&quot;,
+      &quot;programmatic&quot;: false,
+      &quot;titlePattern&quot;: &quot;{X} - Headspace&quot;,
+      &quot;h1Pattern&quot;: &quot;{X}&quot;,
+      &quot;avgWords&quot;: 1929,
+      &quot;schemaTypes&quot;: [
+        &quot;NewsArticle&quot;,
+        &quot;Person&quot;,
+        &quot;BreadcrumbList&quot;,
+        &quot;ListItem&quot;
+      ],
+      &quot;internalLinksAvg&quot;: 66,
+      &quot;externalLinksAvg&quot;: 11,
+      &quot;indexable&quot;: true,
+      &quot;noindexPages&quot;: 0,
+      &quot;canonicalElsewhere&quot;: 0,
+      &quot;hreflangAvg&quot;:
+… (clipped, 7,805 chars in evidence.json)</pre></div></details><details class="ev" id="ev-E21"><summary><span class="eid">E21</span><span class="et">SEO keyword map: 10 head terms; top modifiers how to (97), for {persona} (69), vs (17)</span></summary><div class="ev-body"><p class="ev-meta">seo · derived 2026-12-10</p><pre>{
+  &quot;modifiers&quot;: [
+    {
+      &quot;modifier&quot;: &quot;how to&quot;,
+      &quot;count&quot;: 97,
+      &quot;examples&quot;: [
+        &quot;/articles/sleep-health-3-how-to-build-a-perfect-wind-down-routine&quot;,
+        &quot;/articles/how-to-know-if-therapy-is-working&quot;,
+        &quot;/articles/how-to-set-healthy-relationship-boundaries&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;for {persona}&quot;,
+      &quot;count&quot;: 69,
+      &quot;examples&quot;: [
+        &quot;/articles/headspace-and-sword-a-new-era-for-mental-health&quot;,
+        &quot;/articles/therapy-for-insecurity-in-relationships&quot;,
+        &quot;/articles/therapy-for-bipolar-disorder&quot;
+      ],
+      &quot;values&quot;: [
+        &quot;mental health&quot;,
+        &quot;kids&quot;,
+        &quot;better sleep&quot;,
+        &quot;pets&quot;,
+        &quot;work&quot;,
+        &quot;insecurity&quot;,
+        &quot;bipolar disorder&quot;,
+        &quot;social phobia&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;vs&quot;,
+      &quot;count&quot;: 17,
+      &quot;examples&quot;: [
+        &quot;/articles/group-therapy-vs-individual-therapy&quot;,
+        &quot;/articles/behavioral-health-vs-mental-health&quot;,
+        &quot;/articles/psychotherapy-vs-therapy&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;tips&quot;,
+      &quot;count&quot;: 17,
+      &quot;examples&quot;: [
+        &quot;/articles/mental-health-tips-for-wellbeing&quot;,
+        &quot;/articles/andys-tips-on-generous-giving&quot;,
+        &quot;/mindfulness/holiday-self-care-tips&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;best&quot;,
+      &quot;count&quot;: 16,
+      &quot;examples&quot;: [
+        &quot;/sleep/best-worst-foods-before-bed&quot;,
+        &quot;/articles/is-laughter-the-best-medicine&quot;,
+        &quot;/articles/should-spouse-be-best-friend&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;what is&quot;,
+      &quot;count&quot;: 10,
+      &quot;examples&quot;: [
+        &quot;/articles/what-is-attachment-based-therapy&quot;,
+        &quot;/articles/what-is-mental-health-coaching&quot;,
+        &quot;/articles/what-is-a-psychotherapist&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;guide&quot;,
+      &quot;count&quot;: 10,
+      &quot;examples&quot;: [
+        &quot;/articles/individual-therapy-guide&quot;,
+        &quot;/work/return-to-work-guide&quot;,
+        &quot;/articles/extroverts-guide-to-being-alone&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;{year}&quot;,
+      &quot;count&quot;: 8,
+      &quot;examples&quot;: [
+        &quot;/articles/headspace-2025-year-in-review&quot;,
+        &quot;/articles/why-you-have-no-idea-what-2016-has-in-store-for-you-and-thats-fine&quot;,
+        &quot;/work/2021-trends-report&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;free&quot;,
+      &quot;count&quot;: 7,
+      &quot;examples&quot;: [
+        &quot;/articles/headspace-releases-free-mental-health-resources-to-address-escalating-global-stress-and-anxiety&quot;,
+        &quot;/articles/romance-free-valentines-day&quot;,
+        &quot;/articles/ambitious-work-free-time&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;integration&quot;,
+      &quot;count&quot;: 5,
+      &quot;examples&quot;: [
+        &quot;/integrations/oura&quot;,
+        &quot;/integrations/apple&quot;,
+        &quot;/integrations/apple-watch&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;tool / software / app&quot;,
+      &quot;count&quot;: 5,
+      &quot;examples&quot;: [
+        &quot;/app/mindful-families&quot;,
+        &quot;/app/fertility-support&quot;,
+        &quot;/app/star-wars&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;ideas&quot;,
+      &quot;count&quot;: 4,
+      &quot;examples&quot;: [
+        &quot;/articles/4-completely-un-materialistic-gift-ideas&quot;,
+        &quot;/articles/fresh-ideas-brainwriting-might-just-need&quot;,
+        &quot;/mindfulness/self-care-ideas-for-mom&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;online&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/articles/is-online-therapy-effective&quot;,
+        &quot;/articles/nice-irl-mean-online&quot;,
+        &quot;/online-therapy&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;AI&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/articles/headspace-brings-empathetic-ai-companion-ebb-to-uk-members&quot;,
+        &quot;/ai-mental-health-companion&quot;,
+        &quot;/ai&quot;
+      ]
+    },
+    {
+      &quot;modifier&quot;: &quot;reviews&quot;,
+      &quot;count&quot;: 3,
+      &quot;examples&quot;: [
+        &quot;/articles/headspace-2025-year-in-review&quot;,
+        &quot;/articles/punkt-phone-review&quot;,
+        &quot;/content/mindful-activity/give-your-kids-a-glowing-review/8449&quot;
+      ]
+    }
+  ],
+  &quot;headTerms&quot;: [
+    &quot;moonlit olympic&quot;,
+    &quot;why does it hurt to be unfollowed&quot;,
+    &quot;meditation for creativity&quot;,
+    &quot;getting outside benefits&quot;,
+    &quot;how to be mindful at work&quot;,
+    &quot;take your time&quot;,
+    &quot;a bald man&#39;s guide to bad hair days&quot;,
+    &quot;meditation for stress&quot;,
+    &quot;personal pronouns inclusive language&quot;,
+    &quot;announcing the 2022 mindful workplace award winners&quot;
+  ],
+  &quot;urlsScanned&quot;: 2728
+}</pre></div></details><details class="ev" id="ev-E22"><summary><span class="eid">E22</span><span class="et">SEO subdomains: help.headspace.com (1,642 URLs), organizations.headspace.com (272 URLs)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://help.headspace.com/hc/sitemap.xml" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;hosts&quot;: [
+    {
+      &quot;host&quot;: &quot;help.headspace.com&quot;,
+      &quot;urls&quot;: 1642,
+      &quot;sitemap&quot;: &quot;https://help.headspace.com/hc/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    },
+    {
+      &quot;host&quot;: &quot;organizations.headspace.com&quot;,
+      &quot;urls&quot;: 272,
+      &quot;sitemap&quot;: &quot;https://organizations.headspace.com/sitemap.xml&quot;,
+      &quot;source&quot;: &quot;referenced&quot;
+    }
+  ],
+  &quot;withoutSitemap&quot;: [
+    &quot;work.headspace.com&quot;,
+    &quot;get.headspace.com&quot;
+  ],
+  &quot;checked&quot;: [
+    &quot;organizations.headspace.com&quot;,
+    &quot;get.headspace.com&quot;,
+    &quot;help.headspace.com&quot;,
+    &quot;work.headspace.com&quot;,
+    &quot;trust.headspace.com&quot;,
+    &quot;blog.headspace.com&quot;,
+    &quot;docs.headspace.com&quot;,
+    &quot;support.headspace.com&quot;
+  ],
+  &quot;totalUrls&quot;: 1914
+}</pre></div></details><details class="ev" id="ev-E23"><summary><span class="eid">E23</span><span class="et">SEO authority: Tranco rank #9,656 on 2026-12-09 (was #10,622 on 2026-11-02)</span></summary><div class="ev-body"><p class="ev-meta">seo · observed 2026-12-10 · <a href="https://tranco-list.eu/api/ranks/domain/headspace.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;source&quot;: &quot;tranco&quot;,
+  &quot;domain&quot;: &quot;headspace.com&quot;,
+  &quot;inTop1M&quot;: true,
+  &quot;rank&quot;: 9656,
+  &quot;date&quot;: &quot;2026-12-09&quot;,
+  &quot;rankThen&quot;: 10622,
+  &quot;dateThen&quot;: &quot;2026-11-02&quot;,
+  &quot;best&quot;: 9643,
+  &quot;worst&quot;: 10884,
+  &quot;days&quot;: 38,
+  &quot;note&quot;: &quot;Tranco: research top-1M popularity list (aggregates Cloudflare Radar, Chrome UX Report, Majestic, Farsight); lower is bigger.&quot;
+}</pre></div></details><h3>Founders &amp; people</h3><details class="ev" id="ev-E16"><summary><span class="eid">E16</span><span class="et">Wikidata: Headspace, founded 2010 by Andy Puddicombe</span></summary><div class="ev-body"><p class="ev-meta">wikidata · observed 2026-12-10 · <a href="https://www.wikidata.org/wiki/Q16927669" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;item&quot;: &quot;Q16927669&quot;,
+  &quot;description&quot;: &quot;meditation company&quot;,
+  &quot;inception&quot;: &quot;2010&quot;,
+  &quot;founders&quot;: [
+    {
+      &quot;name&quot;: &quot;Andy Puddicombe&quot;,
+      &quot;role&quot;: &quot;Founder&quot;,
+      &quot;x&quot;: &quot;andypuddicombe&quot;,
+      &quot;photo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Andy%20Puddicombe%20(cropped).jpg?width=256&quot;,
+      &quot;wikidata&quot;: &quot;https://www.wikidata.org/wiki/Q16214139&quot;
+    }
+  ],
+  &quot;ceos&quot;: [],
+  &quot;logo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Headspace%20text%20logo.png?width=256&quot;
+}</pre></div></details><details class="ev" id="ev-E17"><summary><span class="eid">E17</span><span class="et">Founders/leaders: Andy Puddicombe (Founder)</span></summary><div class="ev-body"><p class="ev-meta">founders · observed 2026-12-10 · <a href="https://www.google.com/search?q=%22Headspace%22%20founder" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;name&quot;: &quot;Andy Puddicombe&quot;,
+    &quot;confidence&quot;: &quot;high&quot;,
+    &quot;score&quot;: 3,
+    &quot;sources&quot;: [
+      &quot;wikidata&quot;
+    ],
+    &quot;evidenceUrls&quot;: [
+      &quot;https://www.wikidata.org/wiki/Q16214139&quot;
+    ],
+    &quot;role&quot;: &quot;Founder&quot;,
+    &quot;photo&quot;: &quot;https://commons.wikimedia.org/wiki/Special:FilePath/Andy%20Puddicombe%20(cropped).jpg?width=256&quot;,
+    &quot;x&quot;: {
+      &quot;handle&quot;: &quot;andypuddicombe&quot;,
+      &quot;followers&quot;: null,
+      &quot;url&quot;: &quot;https://x.com/andypuddicombe&quot;
+    }
+  }
+]</pre></div></details><h3>Community &amp; launches</h3><details class="ev" id="ev-E15"><summary><span class="eid">E15</span><span class="et">Hacker News: 10 submissions, best 6 points</span></summary><div class="ev-body"><p class="ev-meta">hackernews · observed 2026-12-10 · <a href="https://hn.algolia.com/?query=headspace.com" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>[
+  {
+    &quot;title&quot;: &quot;How to Relax&quot;,
+    &quot;points&quot;: 6,
+    &quot;comments&quot;: 2,
+    &quot;date&quot;: &quot;2020-09-23&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=24569768&quot;
+  },
+  {
+    &quot;title&quot;: &quot;2021 toolkit for workplace wellbeing [pdf]&quot;,
+    &quot;points&quot;: 3,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2021-11-09&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=29162918&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Headspace – Meditation made simple&quot;,
+    &quot;points&quot;: 2,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2017-09-09&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=15209392&quot;
+  },
+  {
+    &quot;title&quot;: &quot;HeadSpace – Meditation App&quot;,
+    &quot;points&quot;: 2,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2016-09-19&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=12533283&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Learn Meditation with HeadSpace&quot;,
+    &quot;points&quot;: 2,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2016-01-06&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=10849618&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Technology: the Middle Way&quot;,
+    &quot;points&quot;: 1,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2014-09-23&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=8356097&quot;
+  },
+  {
+    &quot;title&quot;: &quot;Headspace - Meditation, the gym membership for the mind&quot;,
+    &quot;points&quot;: 1,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2014-07-26&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=8089713&quot;
+  },
+  {
+    &quot;title&quot;: &quot;How to use “process goals” when you’re feeling deflated&quot;,
+    &quot;points&quot;: 1,
+    &quot;comments&quot;: 0,
+    &quot;date&quot;: &quot;2020-10-16&quot;,
+    &quot;showHN&quot;: false,
+    &quot;url&quot;: &quot;https://news.ycombinator.com/item?id=24800654&quot;
+  }
+]</pre></div></details><h3>Apps</h3><details class="ev" id="ev-E11"><summary><span class="eid">E11</span><span class="et">App Store: Headspace: Sleep &amp; Meditation — 973,701 ratings, 4.84★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://apps.apple.com/us/app/headspace-sleep-meditation/id493145008?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;493145008&quot;,
+  &quot;name&quot;: &quot;Headspace: Sleep &amp; Meditation&quot;,
+  &quot;seller&quot;: &quot;Headspace Inc.&quot;,
+  &quot;sellerUrl&quot;: &quot;https://www.headspace.com/&quot;,
+  &quot;genres&quot;: [
+    &quot;Health &amp; Fitness&quot;,
+    &quot;Productivity&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 973701,
+  &quot;rating&quot;: 4.84206,
+  &quot;firstReleased&quot;: &quot;2012-02-02T18:57:49Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2026-12-08T15:19:40Z&quot;,
+  &quot;version&quot;: &quot;8.44.1&quot;,
+  &quot;releaseNotes&quot;: &quot;Thanks for using Headspace! This update includes bug fixes and performance improvements. As always, if you run into any troubles, let us know at help@headspace.com&quot;,
+  &quot;description&quot;: &quot;Welcome to Headspace, your expert-led guide to mental health, mindfulness, and meditation. Whether you&#39;re navigating stress, anxiety, sleep trouble, or life’s ups and downs, Headspace is here to support you. Explore science-backed exercises, courses, and programs that help you build everyday skills to care for your mind. For more support, you have access to licensed therapists, mental health coaches or Ebb, your empathetic AI companion. Headspace is always here, so you can always put your mind first. DAILY MEDITATIONS Discover mental wellness and mindfulness with over 500+ guided meditations. From quick 3-minute mental resets to longer sessions, we&#39;ll help you make meditation a daily practice. Meditate, practice mindfulness and relax. Headspace is proven to increase happiness and reduce stress in just 10 days. BETTER SLEEP Headspace helps improve your sleep with expert-led sleep tools, guided sleep meditations, sleep sounds, sleepcasts, and more. Explore sleep music and meditation for sleeping to reduce stress and anxiety. ANXIETY &amp; STRESS RELIEF Headspace is the mental health app here to help you manage your stress through personalized recommendations, guided meditations, and exercises. Learn calming breathwork and breathing techniques to help with panic attacks, anxiety relief and calm. Just 2 weeks of Headspace reduces anxiety. AFFORDABLE THERAPY From finding the right therapist to easy scheduling, Headspace therapy makes it easier to start feeling better. You’ll also get…&quot;,
+  &quot;screenshots&quot;: 8,
+  &quot;contentRating&quot;: &quot;12+&quot;
+}</pre></div></details><details class="ev" id="ev-E12"><summary><span class="eid">E12</span><span class="et">App Store: Headspace Care (Ginger) — 1,934 ratings, 3.89★</span></summary><div class="ev-body"><p class="ev-meta">appstore · observed 2026-12-10 · <a href="https://apps.apple.com/us/app/headspace-care-ginger/id515118602?uo=4" rel="noopener noreferrer" target="_blank">source ↗</a></p><pre>{
+  &quot;appId&quot;: &quot;515118602&quot;,
+  &quot;name&quot;: &quot;Headspace Care (Ginger)&quot;,
+  &quot;seller&quot;: &quot;Ginger.io, Inc.&quot;,
+  &quot;sellerUrl&quot;: &quot;https://organizations.headspace.com/members&quot;,
+  &quot;genres&quot;: [
+    &quot;Health &amp; Fitness&quot;
+  ],
+  &quot;price&quot;: &quot;Free&quot;,
+  &quot;ratingCount&quot;: 1934,
+  &quot;rating&quot;: 3.894,
+  &quot;firstReleased&quot;: &quot;2012-04-24T00:03:02Z&quot;,
+  &quot;lastUpdated&quot;: &quot;2026-10-28T16:34:14Z&quot;,
+  &quot;version&quot;: &quot;6.70.6&quot;,
+  &quot;releaseNotes&quot;: &quot;We’re taking a moment to reintroduce ourselves with a new name: Ginger is now Headspace Care. The app looks a little different, but you’ll still have the same support by your side. Schedule a text chat with a mental health coach who can help with what you’re going through, from work stress to relationships to finding balance. Plus, explore our library of skill-building tools and resources — so you can get the right support in the moments you need it most. Members like you inspire us to find new…&quot;,
+  &quot;description&quot;: &quot;Ginger is now Headspace Care Headspace Care offers confidential mental health support with live, text-based coaching, video-based therapy and psychiatry, and a library of skill-building resources — all from the privacy of your smartphone. Our coaching model Coaches provide support through real-time, text-based conversations in the app, so you can easily and privately chat with a coach anytime, anywhere. Coaches are available 24/7 for immediate in-the-moment care and via regularly scheduled sessions. We know texting isn’t easy for everyone, which is why we also offer a speech-to-text option. Coaches also help you get the right level of care and can connect you to a Headspace Care therapist or psychiatrist if you need extra support. About our mental health coaches Headspace Care coaches are trained professionals with an advanced degree and/or coaching certification. Headspace Care coaches have at least two years of professional work experience and undergo an additional 100+ hours of specialized training every year. Coaches are full-time employees of Headspace Care, and yes — they’re real people. Therapy and psychiatry When more support is needed, video-based sessions with a licensed therapist and/or psychiatrist are available, with evening and weekend hours. If you feel therapy and psychiatry may be helpful, please reach out to a coach. Guided resources Our in-app library of skill-building resources includes activities, podcasts, videos, articles, and more. New recommendations…&quot;,
+  &quot;screenshots&quot;: 10,
+  &quot;contentRating&quot;: &quot;12+&quot;
+}</pre></div></details></section>
+<footer><p>Generated by <a href="https://github.com/dansugc/reverse-engineer-marketing" rel="noopener">REM</a>, free and open source · <code>npx reverse-engineer-marketing &lt;url&gt;</code></p><p>Need UGC creatives to run what you found? <a href="https://dansugc.com/?utm_source=rem&utm_medium=html_export&utm_campaign=reverse-engineer-marketing" rel="noopener">DansUGC</a>, real-creator UGC for your ads.</p><p class="muted">Harness v4 (037a62963207) · REM v0.2.0 · 2026-12-10T07:07:17.209Z</p></footer>
+</div>
+<script>(function(){
+var d=document;
+function panelFor(host,id){var list=host.tagName==="LI"?host.children:[];for(var i=0;i<list.length;i++){if(list[i].classList.contains("ev-inline")&&list[i].getAttribute("data-ev")===id)return list[i];}
+for(var n=host.nextElementSibling;n&&n.classList.contains("ev-inline");n=n.nextElementSibling){if(n.getAttribute("data-ev")===id)return n;}return null;}
+d.addEventListener("click",function(e){
+var x=e.target.closest&&e.target.closest(".ev-close");if(x){var p=x.closest(".ev-inline");if(p){var o=d.querySelector('a.cite[aria-expanded="true"][data-ev="'+p.getAttribute("data-ev")+'"]');p.remove();if(o){o.setAttribute("aria-expanded","false");o.focus();}}return;}
+var a=e.target.closest&&e.target.closest("a.cite");if(!a)return;
+var id=a.getAttribute("data-ev"),src=d.getElementById("ev-"+id);if(!src||a.closest(".ev-inline"))return;
+e.preventDefault();
+var host=a.closest("li,p,blockquote,h2,h3,h4,table")||a.parentNode;
+var open=panelFor(host,id);if(open){open.remove();a.setAttribute("aria-expanded","false");return;}
+var p=d.createElement("div");p.className="ev-inline";p.setAttribute("data-ev",id);p.setAttribute("role","region");
+var h=d.createElement("div");h.className="ev-head";var t=d.createElement("b");t.textContent=src.querySelector(".eid").textContent+" · "+src.querySelector(".et").textContent;
+var c=d.createElement("button");c.type="button";c.className="ev-close";c.setAttribute("aria-label","Close evidence");c.textContent="✕";h.appendChild(t);h.appendChild(c);
+p.setAttribute("aria-label","Evidence "+id);p.appendChild(h);p.appendChild(src.querySelector(".ev-body").cloneNode(true));
+if(host.tagName==="LI")host.appendChild(p);else host.parentNode.insertBefore(p,host.nextSibling);
+a.setAttribute("aria-expanded","true");
+});
+function openHash(){var h=location.hash;if(/^#ev-E\d+$/.test(h)){var el=d.getElementById(h.slice(1));if(el)el.open=true;}}
+window.addEventListener("hashchange",openHash);openHash();
+window.addEventListener("beforeprint",function(){d.querySelectorAll("details.ev").forEach(function(x){x.open=true;});});
+d.querySelectorAll("img.logo").forEach(function(img){img.addEventListener("error",function(){var next=(img.getAttribute("data-next")||"").split(" ").filter(Boolean);if(next.length){img.setAttribute("data-next",next.slice(1).join(" "));img.src=next[0];}else{img.hidden=true;var f=img.nextElementSibling;if(f)f.hidden=false;}});});
+d.querySelectorAll("img[data-hide-on-error]").forEach(function(img){img.addEventListener("error",function(){img.remove();});});
+})();</script>
+</body>
+</html>
