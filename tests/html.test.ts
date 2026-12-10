@@ -77,6 +77,12 @@ describe("html escaping", () => {
     expect(markup).toContain('src="https://cdn.example/logo.png"');
   });
 
+  it("renders the notice banner escaped, with only http(s) links", () => {
+    const html = renderHtml(bundle(), { notice: { text: `Moved ${XSS}`, href: "https://dansugc.com/teardowns/evil.example", label: "Read it" } });
+    expect(html).toContain('<aside class="cta"><span>Moved &lt;img');
+    expect(html).toContain('href="https://dansugc.com/teardowns/evil.example"');
+    expect(renderHtml(bundle(), { notice: { text: "x", href: "javascript:alert(1)", label: "y" } })).not.toContain("javascript:alert(1)\"");
+  });
   it("pins the inline script with a CSP hash and allows only https images", () => {
     const html = renderHtml(bundle());
     expect(html).toContain(`content="${CSP}"`);

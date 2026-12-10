@@ -30,6 +30,8 @@ export interface HtmlOptions {
   nav?: { href: string; label: string };
   /** Extra call to action under the report (gallery pages). */
   cta?: { title: string; body: string; href: string; label: string };
+  /** A banner above the header, e.g. "this page moved" with a link to the canonical copy. */
+  notice?: { text: string; href: string; label: string };
 }
 
 // ---------------------------------------------------------------- escaping
@@ -584,8 +586,13 @@ export function renderHtml(bundle: EvidenceBundle, opts: HtmlOptions = {}): stri
     ? `<aside class="cta"><div><b>${escapeHtml(opts.cta.title)}</b><span>${escapeHtml(opts.cta.body)}</span></div><a class="btn" href="${escapeHtml(safeHref(opts.cta.href))}" rel="noopener">${escapeHtml(opts.cta.label)}</a></aside>`
     : "";
 
+  const notice = opts.notice
+    ? `<aside class="cta"><span>${escapeHtml(opts.notice.text)}</span><a class="btn" href="${escapeHtml(safeHref(opts.notice.href))}" rel="noopener">${escapeHtml(opts.notice.label)}</a></aside>`
+    : "";
+
   const body = `<div class="wrap">
 ${opts.nav ? `<a class="nav" href="${escapeHtml(opts.nav.href.startsWith("/") || opts.nav.href.startsWith("../") ? opts.nav.href : safeHref(opts.nav.href))}">← ${escapeHtml(opts.nav.label)}</a>` : ""}
+${notice}
 <header class="hero">${logoHtml(bundle)}<div><h1>How ${escapeHtml(bundle.brand)} does marketing</h1><p class="sub">${escapeHtml(bundle.target?.domain ?? bundle.target?.input ?? "")} · teardown from ${escapeHtml(date)} · public evidence only</p></div></header>
 <p class="summary">${hero}</p>
 <div class="stats">${stats.join("")}</div>
