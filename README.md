@@ -21,7 +21,7 @@ REM is a free, open-source competitor marketing analysis tool. Give it a website
 Not to be confused with the reverse-engineer-marketing *skill* in [marketingskills](https://github.com/coreyhaines31/marketingskills); REM is a standalone collector + MCP server.
 
 > [!TIP]
-> **Found their winning ads? Make your own.** REM is built by [DansUGC](https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing): 5,000+ real-creator UGC reaction clips and custom videos for paid ads and organic, from $5 a clip. Copy the hooks, skip the creator hunt. **[Get UGC for your ads →](https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing)**
+> **Found their winning ads? Make your own.** REM is built by [DansUGC](https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=tip): 7,500+ UGC clips filmed by real creators, ready for paid ads and organic, from $9 a clip. Copy the hooks, skip the creator hunt. **[Browse the clip library →](https://dansugc.com/broll?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=tip)** · [Let your agent buy clips (MCP)](https://dansugc.com/agents?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=tip)
 
 ## What you get
 
@@ -286,10 +286,13 @@ Adding a source: write a collector in `src/sources/` that adds evidence to the s
 
 ## Built by DansUGC
 
-<a href="https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing"><b>DansUGC</b></a> is where the ads in these reports come from: real human creators, real reactions. Browse 5,000+ UGC reaction clips and b-roll, order custom videos from vetted creators, or let the ReelClaw agent assemble and post reels for you. If REM showed you a competitor winning with UGC, that's the shortcut.
+<a href="https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=built-by"><b>DansUGC</b></a> is where the ads in these reports come from: real human creators, real reactions, no AI faces. If REM showed you a competitor winning with UGC, here's the shortcut:
 
-**[Start with DansUGC →](https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing)**
+- **[Clip library](https://dansugc.com/broll?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=built-by)**: 7,500+ reaction clips, app demos and b-roll. $15 a clip on the website, $13 through the MCP without a subscription, $9 with one.
+- **[DansUGC MCP](https://dansugc.com/agents?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=built-by)**: search, preview and buy clips from Claude Code, Codex or any MCP client, next to REM.
+- **[Packages and custom videos](https://dansugc.com/packages?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=built-by)**: themed clip packs, or videos filmed to your brief by vetted creators.
+- **[How DansUGC compares](https://dansugc.com/compare?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=built-by)** with Billo, Insense, UGCdrop and others.
 
 ## License
 
-MIT. Built by [DansUGC](https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing).
+MIT. Built by [DansUGC](https://dansugc.com/?utm_source=github&utm_medium=oss&utm_campaign=reverse-engineer-marketing&utm_content=license).
