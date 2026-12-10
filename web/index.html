@@ -74,7 +74,7 @@ a { color: inherit; }
   display: inline-flex; align-items: center; gap: 6px;
   height: 28px; padding: 0 10px; border-radius: 999px;
   border: 1px solid var(--border); background: var(--surface);
-  font-size: 13px; color: var(--muted); cursor: pointer;
+  font-size: 13px; color: var(--muted); cursor: pointer; text-decoration: none;
   transition: border-color .15s var(--ease), color .15s var(--ease);
 }
 .pill:hover { color: var(--text); border-color: var(--faint); }
@@ -106,6 +106,7 @@ h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.04; letter-spacing: -1.6p
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 48px; padding: 0 20px; border-radius: 11px; border: 0; cursor: pointer;
   background: var(--text); color: var(--bg); font-weight: 600;
+  text-decoration: none;
   transition: transform .12s var(--ease), opacity .15s var(--ease);
 }
 .btn:active { transform: scale(.97); }
@@ -305,6 +306,96 @@ dialog p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translate(-50%, 20px); opacity: 0; background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 10px; font-size: 13px; transition: all .2s var(--ease); z-index: 60; pointer-events: none; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* SEO tab */
+.tabs button:focus-visible, .cite:focus-visible, .chip:focus-visible, .btn:focus-visible, .pill:focus-visible, .seo-sel:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seo { display: grid; gap: 14px; }
+.seo-block { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; min-width: 0; }
+.seo-block > header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.seo-block h3 { margin: 0; font-size: 15px; letter-spacing: -.2px; }
+.seo-block header .sub { color: var(--faint); font-size: 12.5px; }
+.seo-block header .cites { margin-left: auto; display: inline-flex; gap: 2px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; }
+.kpi { border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--bg); }
+.kpi b { display: block; font-size: 20px; letter-spacing: -.5px; font-variant-numeric: tabular-nums; }
+.kpi span { font-size: 12px; color: var(--muted); }
+.callout { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); font-size: 13.5px; }
+.callout.warn { border-color: color-mix(in srgb, var(--warn) 45%, var(--border)); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); }
+.callout .ic { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 12px; background: var(--surface-2); color: var(--muted); }
+.callout.warn .ic { background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
+.callout b { display: block; margin-bottom: 2px; }
+.callout p { margin: 0; color: var(--muted); }
+.fams { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 10px; }
+.fam { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; background: var(--bg); display: grid; gap: 8px; align-content: start; min-width: 0; }
+.fam .path { font: 600 13px "Geist Mono", monospace; word-break: break-all; }
+.fam .count { font-size: 12.5px; color: var(--muted); }
+.fam dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 10px; margin: 0; font-size: 12.5px; }
+.fam dt { color: var(--faint); }
+.fam dd { margin: 0; overflow-wrap: anywhere; }
+.fam .pat { font-family: "Geist Mono", monospace; font-size: 12px; }
+.mini { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--surface-2); color: var(--muted); display: inline-block; margin: 0 3px 3px 0; }
+.mini.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.mini.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.mini.bad { color: var(--err); background: color-mix(in srgb, var(--err) 12%, transparent); }
+.fam details summary, .seo-block details summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+.samples { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.samples li { font-size: 12.5px; border-top: 1px solid var(--border); padding-top: 7px; overflow-wrap: anywhere; }
+.samples a { color: var(--text); font-weight: 550; text-decoration: none; }
+.samples a:hover { color: var(--accent); }
+.samples .m { color: var(--faint); }
+.tablewrap { overflow-x: auto; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; vertical-align: top; }
+.tbl th { font-weight: 600; color: var(--faint); font-size: 11.5px; text-transform: uppercase; letter-spacing: .4px; }
+.tbl td.num, .tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tbl a { color: var(--text); text-decoration: none; overflow-wrap: anywhere; }
+.tbl a:hover { color: var(--accent); }
+.rank { display: inline-block; min-width: 34px; text-align: center; font-weight: 700; font-size: 12px; padding: 1px 6px; border-radius: 6px; background: var(--surface-2); }
+.rank.r1 { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.rank.r3 { background: var(--accent-soft); color: var(--accent); }
+.rank.none { font-weight: 500; color: var(--faint); background: transparent; border: 1px dashed var(--border); }
+.comp { display: inline-block; font-size: 11.5px; color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 0 5px; margin: 0 3px 3px 0; white-space: nowrap; }
+.barlist { display: grid; gap: 7px; }
+.barrow { display: grid; grid-template-columns: minmax(90px, 160px) minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; }
+.barrow .k { font-weight: 550; overflow-wrap: anywhere; }
+.barrow .track { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.barrow .fill { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.barrow .v { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12.5px; }
+.barrow .ex { grid-column: 1 / -1; margin-top: -4px; font-size: 12px; color: var(--faint); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 12px; border: 1px solid var(--border); border-radius: 999px; padding: 1px 9px; color: var(--muted); }
+.tl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.tl figure { margin: 0; border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: var(--bg); }
+.tl figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; margin-bottom: 4px; }
+.tl figcaption b { font-family: "Geist Mono", monospace; font-size: 12px; overflow-wrap: anywhere; }
+.tl figcaption span { color: var(--faint); white-space: nowrap; }
+.tl svg { width: 100%; height: 72px; display: block; overflow: visible; }
+.tl .line { fill: none; stroke: var(--accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.tl .area { fill: var(--accent-soft); }
+.tl .pt { fill: var(--accent); }
+.tl .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); margin-top: 4px; font-variant-numeric: tabular-nums; }
+.bots { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; }
+.bot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); }
+.serp { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.serp li { font-size: 13px; overflow-wrap: anywhere; }
+.serp a { font-weight: 600; color: var(--text); text-decoration: none; }
+.serp a:hover { color: var(--accent); }
+.serp .u { display: block; color: var(--faint); font-size: 12px; }
+.serp p { margin: 2px 0 0; color: var(--muted); }
+.link-btn { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font-size: 13px; font-weight: 550; text-align: left; }
+.link-btn:hover { text-decoration: underline; }
+
+/* Compare */
+.cmp-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; font-size: 13px; color: var(--muted); }
+.seo-sel { height: 32px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); padding: 0 8px; font-size: 13px; max-width: 100%; }
+.delta.up { color: var(--ok); font-weight: 600; }
+.delta.down { color: var(--err); font-weight: 600; }
+.delta.flat { color: var(--faint); }
+.switch { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13.5px; }
+.switch li { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.quote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--border); color: var(--muted); font-size: 13.5px; }
+.quote.after { border-left-color: var(--accent); color: var(--text); }
+.quote small { display: block; font-size: 11px; color: var(--faint); text-transform: uppercase; letter-spacing: .5px; }
+
 [hidden] { display: none !important; }
 @media (max-width: 900px) {
   .run { grid-template-columns: 1fr; }
@@ -373,32 +464,47 @@ dialog p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
       <div class="meta-row"><span>Unknowns</span><b id="mUnknowns">0</b></div>
       <div class="meta-row"><span>Data credits</span><b id="mCredits">–</b></div>
       <div class="meta-row"><span>Harness</span><b id="mHarness" class="mono">–</b></div>
+      <div class="meta-row" id="cmpRow" hidden style="margin-top:8px"><button class="link-btn" id="cmpPrev" type="button">Compare with previous run →</button><b id="cmpCount"></b></div>
     </div>
   </aside>
   <section class="main">
     <div class="toolbar">
-      <div class="tabs" role="tablist" id="tabs" hidden>
-        <button role="tab" data-tab="report" aria-selected="true">Report</button>
-        <button role="tab" data-tab="content" aria-selected="false">Posts &amp; ads<span class="n" id="contentCount"></span></button>
+      <div class="tabs" role="tablist" aria-label="Run views" id="tabs" hidden>
+        <button role="tab" id="tab-report" data-tab="report" aria-controls="report" aria-selected="true">Report</button>
+        <button role="tab" id="tab-content" data-tab="content" aria-controls="contentView" aria-selected="false" tabindex="-1">Posts &amp; ads<span class="n" id="contentCount"></span></button>
+        <button role="tab" id="tab-seo" data-tab="seo" aria-controls="seoView" aria-selected="false" tabindex="-1">SEO<span class="n" id="seoCount"></span></button>
+        <button role="tab" id="tab-compare" data-tab="compare" aria-controls="compareView" aria-selected="false" tabindex="-1" hidden>Compare<span class="n" id="compareCount"></span></button>
       </div>
       <span class="status" id="status"></span>
       <span class="spacer" style="flex:1"></span>
       <span id="valBadge"></span>
       <button class="btn small ghost" id="copyBtn" hidden>Copy Markdown</button>
       <button class="btn small ghost" id="dlBtn" hidden>Download .md</button>
+      <a class="btn small ghost" id="htmlBtn" hidden download title="One self-contained HTML file you can share">Download HTML</a>
       <button class="btn small ghost" id="cancelBtn" hidden>Cancel</button>
       <a class="btn small" href="#/">New</a>
     </div>
     <div class="error" id="error" hidden></div>
     <div class="log" id="log" hidden></div>
-    <article class="report" id="report" hidden></article>
+    <article class="report" id="report" role="tabpanel" aria-labelledby="tab-report" hidden></article>
     <aside class="cta-card" id="cta" hidden>
       <div><b>Seen what's working? Make it yourself.</b><span>Real-creator UGC reaction clips and custom videos for your ads and organic, from $5 a clip. Built by the team behind REM.</span></div>
       <a class="btn small" href="https://dansugc.com/?utm_source=rem&utm_medium=app&utm_campaign=report" target="_blank" rel="noreferrer">Get UGC on DansUGC ↗</a>
     </aside>
-    <section id="contentView" hidden>
+    <section id="contentView" role="tabpanel" aria-labelledby="tab-content" hidden>
       <div class="filters" id="filters"></div>
       <div class="grid" id="grid"></div>
+    </section>
+    <section id="seoView" class="seo" role="tabpanel" aria-labelledby="tab-seo" hidden></section>
+    <section id="compareView" class="seo" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <div class="seo-block">
+        <div class="cmp-bar">
+          <label for="cmpFrom">From</label><select class="seo-sel" id="cmpFrom"></select>
+          <span aria-hidden="true">→</span>
+          <label for="cmpTo">To</label><select class="seo-sel" id="cmpTo"></select>
+        </div>
+      </div>
+      <div id="cmpOut" class="seo" aria-live="polite"></div>
     </section>
     <div class="skeleton" id="skeleton"><i style="width:60%"></i><i></i><i style="width:85%"></i><i style="width:70%"></i><i></i><i style="width:40%"></i></div>
   </section>
@@ -526,7 +632,7 @@ $("#form").addEventListener("submit", async e => {
 
 // ---- Run view -------------------------------------------------------------
 function resetRun(title) {
-  state = { stages: {}, bundle: null, markdown: "", runId: null, jobId: null, engine: null, done: false, logs: [] };
+  state = { stages: {}, bundle: null, markdown: "", runId: null, jobId: null, engine: null, done: false, logs: [], related: [] };
   $("#brand").textContent = title || "…";
   $("#domain").textContent = "";
   $("#logoSlot").replaceChildren();
@@ -536,7 +642,9 @@ function resetRun(title) {
   $("#error").hidden = true;
   $("#skeleton").hidden = false;
   $("#scoreCard").hidden = true; $("#metaCard").hidden = true;
-  $("#copyBtn").hidden = $("#dlBtn").hidden = $("#cancelBtn").hidden = true;
+  $("#copyBtn").hidden = $("#dlBtn").hidden = $("#cancelBtn").hidden = $("#htmlBtn").hidden = true;
+  $("#seoView").hidden = true; $("#seoView").replaceChildren(); $("#seoCount").textContent = "";
+  $("#compareView").hidden = true; $("#cmpOut").replaceChildren(); $("#tab-compare").hidden = true; $("#cmpRow").hidden = true;
   $("#valBadge").innerHTML = "";
   $("#status").textContent = "";
   $("#tabs").hidden = true; $("#contentView").hidden = true; $("#grid").replaceChildren(); filter = "all";
@@ -562,7 +670,11 @@ function renderBundle(b) {
   state.content = b.content || [];
   $("#tabs").hidden = false;
   $("#contentCount").textContent = state.content.length ? String(state.content.length) : "";
+  const seoN = b.evidence.filter(e => e.source === "seo").length;
+  $("#seoCount").textContent = seoN ? String(seoN) : "";
   if (tab === "content") renderContent();
+  if (tab === "seo") renderSeo();
+  loadRelated(b);
   document.title = `${b.brand} · REM`;
   const rows = b.scorecard.filter(c => c.status !== "unknown" || c.strength > 0).sort((a, z) => z.strength - a.strength);
   $("#score").innerHTML = rows.map(c => `
@@ -580,14 +692,30 @@ function renderBundle(b) {
 
 function setTab(t) {
   tab = t;
-  document.querySelectorAll("#tabs [data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => { const on = b.dataset.tab === t; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
   const showReport = t === "report";
   $("#report").hidden = !showReport || !state?.markdown;
-  $("#contentView").hidden = showReport;
-  if (!showReport) { $("#skeleton").hidden = true; renderContent(); }
+  $("#cta").hidden = !showReport || !state?.reportDone;
+  $("#contentView").hidden = t !== "content";
+  $("#seoView").hidden = t !== "seo";
+  $("#compareView").hidden = t !== "compare";
+  if (!showReport) $("#skeleton").hidden = true;
+  if (t === "content") renderContent();
+  else if (t === "seo") renderSeo();
+  else if (t === "compare") renderCompare();
   else if (state && !state.markdown && !state.done) $("#skeleton").hidden = false;
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) setTab(b.dataset.tab); });
+// Arrow keys move between tabs (WAI-ARIA tabs pattern).
+$("#tabs").addEventListener("keydown", e => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const list = [...document.querySelectorAll("#tabs [data-tab]")].filter(b => !b.hidden);
+  const i = list.findIndex(b => b.dataset.tab === tab);
+  const j = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + list.length) % list.length;
+  e.preventDefault();
+  setTab(list[j].dataset.tab);
+  list[j].focus();
+});
 
 function renderContent() {
   const items = state?.content || [];
@@ -739,9 +867,18 @@ function showValidation(v) {
 
 function finishReport(markdown) {
   state.markdown = markdown;
+  state.reportDone = true;
   renderReport(false);
-  $("#cta").hidden = false;
+  $("#cta").hidden = tab !== "report";
   $("#copyBtn").hidden = $("#dlBtn").hidden = false;
+}
+
+/** The shareable single-file HTML is rendered by the server from the saved run. */
+function showHtmlButton() {
+  if (!state.runId) return;
+  const a = $("#htmlBtn");
+  a.href = `/api/runs/${encodeURIComponent(state.runId)}/html`;
+  a.hidden = false;
 }
 
 function appendLog(msg, err) {
@@ -796,6 +933,7 @@ function openJob(jobId, fallbackRunId) {
       renderStages();
     } else if (e.type === "done") {
       state.done = true; $("#cancelBtn").hidden = true; es.close();
+      showHtmlButton();
       if (!state.markdown) $("#skeleton").hidden = true;
     }
   };
@@ -818,6 +956,7 @@ async function openRun(runId) {
     state.engine = data.report?.engine || "none";
     renderStages();
     renderBundle(data.bundle);
+    showHtmlButton();
     if (data.report) {
       finishReport(data.report.markdown);
       showValidation(data.validation);
@@ -846,6 +985,254 @@ $("#dlBtn").addEventListener("click", () => {
   a.download = `${state.runId || "report"}.md`;
   a.click();
 });
+
+// ---- SEO tab ------------------------------------------------------------------
+// Built from evidence titles (prefix contract with the SEO collector). Every value
+// is third-party data: numbers go through num(), text through esc(), links through safeUrl().
+const num = v => (v === null || v === undefined || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+const fmtInt = v => (num(v) == null ? "–" : num(v).toLocaleString("en-US"));
+const arr = v => (Array.isArray(v) ? v : []);
+const fmtDate = iso => { const t = Date.parse(iso); return Number.isFinite(t) ? new Date(t).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : String(iso || ""); };
+function citeBtn(id) { return `<button class="cite" type="button" data-id="${esc(id)}" aria-label="Open evidence ${esc(id)}">${esc(id)}</button>`; }
+/** A titled card; `sub` must already be escaped. */
+function block(title, evs, inner, sub = "") {
+  const ids = [].concat(evs).filter(Boolean).map(e => e.id);
+  return `<section class="seo-block"><header><h3>${esc(title)}</h3>${sub ? `<span class="sub">${sub}</span>` : ""}<span class="cites">${ids.map(citeBtn).join("")}</span></header>${inner}</section>`;
+}
+function pathOf(u) { try { const x = new URL(u); return x.pathname + x.search; } catch { return String(u || ""); } }
+
+function seoItems(b) {
+  const seo = (b.evidence || []).filter(e => e.source === "seo");
+  const take = prefix => { const i = seo.findIndex(e => String(e.title || "").startsWith(prefix)); return i < 0 ? null : seo.splice(i, 1)[0]; };
+  return {
+    templates: take("SEO page templates"), keywords: take("SEO keyword map"), rankings: take("SEO rankings"), timeline: take("SEO timeline"),
+    subdomains: take("SEO subdomains"), sitemap: take("Sitemap"), ai: take("AI-search stance"), serp: take("Top Google results"), rest: seo,
+  };
+}
+
+/** Inline SVG sparkline. Dots are zero-length round-capped strokes so they stay round when the SVG stretches. */
+function spark(points, label) {
+  const pts = arr(points).map(p => ({ d: String(p?.date ?? ""), t: Date.parse(String(p?.date ?? "").length === 7 ? `${p.date}-01` : p?.date), v: num(p?.urls) })).filter(p => p.v != null);
+  if (!pts.length) return "";
+  const time = pts.every(p => Number.isFinite(p.t));
+  const xs = pts.map((p, i) => (time ? p.t : i));
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), vmax = Math.max(...pts.map(p => p.v), 1);
+  const W = 100, H = 40;
+  const X = x => (x1 === x0 ? W / 2 : ((x - x0) / (x1 - x0)) * W);
+  const Y = v => H - 2 - (v / vmax) * (H - 6);
+  const c = pts.map((p, i) => [X(xs[i]).toFixed(2), Y(p.v).toFixed(2)]);
+  const line = c.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join("");
+  const area = c.length > 1 ? `${line}L${c.at(-1)[0]},${H}L${c[0][0]},${H}Z` : "";
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${area ? `<path class="area" d="${area}"/>` : ""}${c.length > 1 ? `<path class="line" d="${line}"/>` : ""}${c.map(([x, y]) => `<path d="M${x},${y}h0" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`;
+}
+
+function barList(rows) {
+  const max = Math.max(1, ...rows.map(r => num(r.v) || 0));
+  return `<div class="barlist">${rows.map(r => `<div class="barrow"><span class="k">${r.k}</span><span class="track"><span class="fill" style="width:${Math.max(2, ((num(r.v) || 0) / max) * 100).toFixed(1)}%"></span></span><span class="v">${fmtInt(r.v)}</span>${r.ex ? `<span class="ex">${r.ex}</span>` : ""}</div>`).join("")}</div>`;
+}
+
+function renderSeo() {
+  const el = $("#seoView");
+  const b = state?.bundle;
+  if (!b) { el.replaceChildren(); return; }
+  const x = seoItems(b);
+  const sm = x.sitemap?.data || {}, tp = x.templates?.data || {};
+  const fams = arr(tp.families), sections = arr(sm.sections);
+  const checks = arr(x.rankings?.data?.checks), hosts = arr(x.subdomains?.data?.hosts);
+  const parts = [];
+
+  // Overview numbers
+  const kpis = [];
+  if (num(sm.totalUrls) != null) kpis.push([fmtInt(sm.totalUrls), "URLs in sitemap"]);
+  if (fams.length) kpis.push([String(fams.length), "page templates"]);
+  else if (x.sitemap) kpis.push([String(sections.filter(s => s?.programmatic).length), "programmatic families"]);
+  if (num(sm.blogPostsLast90d) != null) kpis.push([fmtInt(sm.blogPostsLast90d), "content updates, 90d"]);
+  if (arr(sm.locales).length) kpis.push([String(sm.locales.length), "locales"]);
+  if (hosts.length) kpis.push([String(hosts.length), "hosts in search"]);
+  if (checks.length) kpis.push([`${checks.filter(c => num(c?.rank) != null && c.rank <= 10).length}/${checks.length}`, "checked queries in top 10"]);
+  if (kpis.length) parts.push(block("Overview", [x.sitemap, x.templates], `<div class="kpis">${kpis.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`));
+
+  // Freshness
+  const fr = tp.freshness;
+  if (fr && typeof fr === "object") {
+    const sampled = `${fmtInt(fr.pagesUpdatedLast90d)} of ${fmtInt(fr.pagesWithDates)} sampled pages that show a date were updated in that window`;
+    parts.push(fr.lastmodReset
+      ? block("Freshness", x.templates, `<div class="callout warn" role="note"><span class="ic">!</span><div><b>Sitemap lastmod looks reset</b><p>${fmtInt(fr.sitemapLast90d)} sitemap URLs claim an update in the last 90 days, but only ${esc(sampled)}. Treat sitemap dates as unreliable for this site; judge freshness from the pages.</p></div></div>`)
+      : block("Freshness", x.templates, `<div class="callout" role="note"><span class="ic">i</span><div><b>${fmtInt(fr.sitemapLast90d)} sitemap URLs updated in the last 90 days</b><p>${esc(sampled)}.</p></div></div>`));
+  } else if (num(sm.blogPostsLast90d) != null) {
+    const allFresh = sections.length > 1 && sections.every(s => num(s?.freshLast90d) === num(s?.count)) && num(sm.totalUrls) > 20;
+    parts.push(block("Freshness", x.sitemap, `<div class="callout" role="note"><span class="ic">i</span><div><b>${fmtInt(sm.blogPostsLast30d)} URLs with a sitemap lastmod in the last 30 days, ${fmtInt(sm.blogPostsLast90d)} in 90 days</b><p>${allFresh ? "Every section is marked fresh, which can mean the sitemap stamps lastmod on each build. Spot-check a few pages before trusting it." : "From sitemap lastmod dates."}</p></div></div>`));
+  }
+
+  // Page families: templates (new) or sitemap sections (old)
+  if (fams.length) {
+    parts.push(block("Page families", x.templates, `<div class="fams">${fams.map(f => {
+      const samples = arr(f?.sampled);
+      const idx = f?.indexable === true ? '<span class="mini ok">indexable</span>' : f?.indexable === false ? '<span class="mini bad">noindex</span>' : "";
+      return `<article class="fam">
+        <div><div class="path">${esc(f?.path)}</div><div class="count">${fmtInt(f?.count)} pages</div></div>
+        ${idx || arr(f?.schemaTypes).length ? `<div>${idx}${arr(f?.schemaTypes).map(t => `<span class="mini">${esc(t)}</span>`).join("")}</div>` : ""}
+        <dl>
+          ${f?.titlePattern ? `<dt>Title</dt><dd class="pat">${esc(f.titlePattern)}</dd>` : ""}
+          ${f?.h1Pattern ? `<dt>H1</dt><dd class="pat">${esc(f.h1Pattern)}</dd>` : ""}
+          ${num(f?.avgWords) != null ? `<dt>Words</dt><dd>~${fmtInt(Math.round(f.avgWords))} per page</dd>` : ""}
+          ${num(f?.internalLinksAvg) != null ? `<dt>Internal links</dt><dd>~${fmtInt(Math.round(f.internalLinksAvg))} per page</dd>` : ""}
+        </dl>
+        ${samples.length ? `<details><summary>${samples.length} sampled page${samples.length > 1 ? "s" : ""}</summary><ul class="samples">${samples.slice(0, 10).map(p => `<li>
+          <a href="${esc(safeUrl(p?.url))}" target="_blank" rel="noreferrer">${esc(p?.title || pathOf(p?.url))}</a>
+          ${p?.h1 ? `<div class="m">H1: ${esc(p.h1)}</div>` : ""}
+          <div class="m">${[num(p?.words) != null ? `${fmtInt(p.words)} words` : "", p?.published ? `published ${esc(p.published)}` : "", p?.modified ? `updated ${esc(p.modified)}` : ""].filter(Boolean).join(" · ") || esc(pathOf(p?.url))}</div>
+        </li>`).join("")}</ul></details>` : ""}
+      </article>`;
+    }).join("")}</div>`, `${fams.length} template${fams.length > 1 ? "s" : ""} found by sampling pages`));
+  } else if (sections.length) {
+    const pats = Object.entries(sm.patterns || {}).filter(([, v]) => num(v) > 0).sort((a, z) => num(z[1]) - num(a[1]));
+    parts.push(block("Sitemap sections", x.sitemap, `<div class="tablewrap"><table class="tbl"><thead><tr><th>Section</th><th class="num">URLs</th><th>Type</th><th class="num">Fresh 90d</th><th>Examples</th></tr></thead><tbody>${[...sections].sort((a, z) => (num(z?.count) || 0) - (num(a?.count) || 0)).slice(0, 15).map(s => `<tr>
+        <td class="mono">${esc(s?.path)}</td><td class="num">${fmtInt(s?.count)}</td>
+        <td>${s?.programmatic ? '<span class="mini warn">programmatic</span>' : '<span class="mini">editorial</span>'}</td>
+        <td class="num">${fmtInt(s?.freshLast90d)}</td>
+        <td class="mono" style="font-size:12px;white-space:nowrap">${arr(s?.examples).slice(0, 2).map(esc).join("<br>")}</td></tr>`).join("")}</tbody></table></div>
+      ${pats.length ? `<p class="label" style="margin:14px 0 6px">URL patterns</p><div class="chips">${pats.map(([k, v]) => `<span>${esc(k)} <b>${fmtInt(v)}</b></span>`).join("")}</div>` : ""}`, `${fmtInt(sm.totalUrls)} URLs${arr(sm.locales).length ? ` · locales ${esc(sm.locales.join(", "))}` : ""}`));
+  }
+
+  // Growth timeline
+  const tl = arr(x.timeline?.data?.families);
+  if (tl.length) {
+    parts.push(block("Growth timeline", x.timeline, `<div class="tl">${tl.map(f => {
+      const pts = arr(f?.points).filter(p => num(p?.urls) != null);
+      const first = pts[0], last = pts.at(-1);
+      const label = first ? `${f?.path}: ${fmtInt(first.urls)} URLs in ${first.date} to ${fmtInt(last.urls)} in ${last.date}` : `${f?.path}: no data points`;
+      return `<figure><figcaption><b>${esc(f?.path)}</b><span>${f?.firstSeen ? `first seen ${esc(f.firstSeen)}` : ""}</span></figcaption>
+        ${pts.length ? spark(pts, label) : '<p class="muted" style="font-size:12px;margin:0">No snapshots.</p>'}
+        ${first ? `<div class="axis"><span>${esc(first.date)} · ${fmtInt(first.urls)}</span>${pts.length > 1 ? `<span>${esc(last.date)} · ${fmtInt(last.urls)}</span>` : ""}</div>` : ""}</figure>`;
+    }).join("")}</div>`, "URLs per family over time"));
+  }
+
+  // Keyword map
+  const mods = arr(x.keywords?.data?.modifiers), heads = arr(x.keywords?.data?.headTerms);
+  if (mods.length || heads.length) {
+    parts.push(block("Keyword map", x.keywords, `${mods.length ? barList(mods.slice(0, 12).map(m => ({ k: esc(m?.modifier), v: m?.count, ex: arr(m?.examples).slice(0, 3).map(esc).join(" · ") }))) : ""}
+      ${heads.length ? `<p class="label" style="margin:14px 0 6px">Head terms</p><div class="chips">${heads.slice(0, 20).map(h => `<span>${esc(h)}</span>`).join("")}</div>` : ""}`, "modifiers their URLs target"));
+  }
+
+  // Rankings
+  if (checks.length) {
+    const depth = num(x.rankings.data.depth ?? x.rankings.data.topN ?? x.rankings.data.limit) ?? 10;
+    parts.push(block("Rankings", x.rankings, `<div class="tablewrap"><table class="tbl"><thead><tr><th>Query</th><th>Rank</th><th>Their page</th><th>Who else ranks</th></tr></thead><tbody>${checks.map(c => {
+      const r = num(c?.rank);
+      const rank = r == null ? `<span class="rank none">not in top ${depth}</span>` : `<span class="rank ${r === 1 ? "r1" : r <= 3 ? "r3" : ""}">#${r}</span>`;
+      const comps = arr(c?.competitors).filter(k => k?.domain).sort((a, z) => (num(a.rank) ?? 99) - (num(z.rank) ?? 99)).slice(0, 5);
+      return `<tr><td>${esc(c?.query)}</td><td>${rank}</td><td>${c?.url ? `<a class="mono" style="font-size:12px" href="${esc(safeUrl(c.url))}" target="_blank" rel="noreferrer">${esc(pathOf(c.url))}</a>` : '<span style="color:var(--faint)">–</span>'}</td><td>${comps.map(k => `<span class="comp">${num(k.rank) != null ? `#${num(k.rank)} ` : ""}${esc(k.domain)}</span>`).join("") || '<span style="color:var(--faint)">–</span>'}</td></tr>`;
+    }).join("")}</tbody></table></div>`, `${checks.filter(c => num(c?.rank) != null).length} of ${checks.length} queries found`));
+  }
+
+  // Subdomains
+  if (hosts.length) parts.push(block("Subdomains", x.subdomains, barList(hosts.slice(0, 15).map(h => ({ k: `<span class="mono" style="font-size:12px">${esc(h?.host)}</span>`, v: h?.urls }))), "hosts seen in search, by URLs"));
+
+  // AI crawlers
+  if (x.ai) {
+    const bots = Object.entries(x.ai.data?.robots?.aiBots || {});
+    const llms = x.ai.data?.llmsTxt;
+    const llmsUrl = llms && typeof llms === "object" ? llms.url : null;
+    const label = v => v === "blocked" ? '<span class="mini bad">blocked</span>' : v === "allowed" ? '<span class="mini ok">allowed</span>' : v === "partial" ? '<span class="mini warn">partial</span>' : `<span class="mini">${v === "unspecified" ? "not set" : esc(v)}</span>`;
+    parts.push(block("AI crawlers", x.ai, `<div class="callout" style="margin-bottom:10px"><span class="ic">${llms ? "✓" : "–"}</span><div><b>${llms ? "llms.txt present" : "No llms.txt"}</b><p>${llmsUrl ? `<a href="${esc(safeUrl(llmsUrl))}" target="_blank" rel="noreferrer">${esc(llmsUrl)}</a>` : llms ? "Found at the site root." : "Nothing at /llms.txt when checked."}</p></div></div>
+      ${bots.length ? `<div class="bots">${bots.map(([k, v]) => `<div class="bot"><span class="mono" style="font-size:12px">${esc(k)}</span>${label(v)}</div>`).join("")}</div>` : ""}`, "robots.txt rules per AI bot"));
+  }
+
+  // Top Google results
+  const serp = arr(x.serp?.data);
+  if (serp.length) parts.push(block("Top Google results", x.serp, `<ul class="serp">${serp.slice(0, 10).map(r => `<li><a href="${esc(safeUrl(r?.url))}" target="_blank" rel="noreferrer">${esc(r?.title || r?.url)}</a><span class="u">${esc(r?.url)}</span>${r?.description ? `<p>${esc(r.description)}</p>` : ""}</li>`).join("")}</ul>`, esc(String(x.serp.title || "").replace(/^Top Google results for /, ""))));
+
+  // Anything else the SEO collector added
+  if (x.rest.length) parts.push(block("Other SEO evidence", x.rest, `<ul class="serp">${x.rest.map(e => `<li>${citeBtn(e.id)} ${esc(e.title)}</li>`).join("")}</ul>`));
+
+  const legacy = x.sitemap && !x.templates && !x.keywords && !x.rankings && !x.timeline;
+  if (legacy) parts.push(`<p class="muted" style="font-size:12.5px;margin:0">Page templates, keyword map, rankings and growth timeline come from a newer REM SEO collector. Run this company again to collect them.</p>`);
+  if (!parts.length) {
+    const unk = (b.unknowns || []).filter(u => u.channel === "seo" || u.channel === "geo");
+    parts.push(`<div class="empty">No SEO evidence in this run.${unk.length ? `<br><br>${unk.map(u => `${esc(u.reason)}${u.manualCheck ? ` · <a href="${esc(safeUrl(u.manualCheck))}" target="_blank" rel="noreferrer">check by hand ↗</a>` : ""}`).join("<br>")}` : " The SEO area was skipped or the site could not be read."}</div>`);
+  }
+  el.innerHTML = parts.join("");
+}
+$("#seoView").addEventListener("click", e => { const c = e.target.closest(".cite[data-id]"); if (c) openEvidence([c.dataset.id]); });
+
+// ---- Compare runs ---------------------------------------------------------------
+async function loadRelated(b) {
+  const domain = b.target?.domain;
+  if (!domain) return;
+  try {
+    const runs = await api(`/api/runs?domain=${encodeURIComponent(domain)}`);
+    if (state.bundle !== b) return; // navigated away meanwhile
+    state.related = runs;
+    const ok = runs.length >= 2;
+    $("#tab-compare").hidden = !ok;
+    $("#cmpRow").hidden = !ok;
+    $("#compareCount").textContent = ok ? String(runs.length) : "";
+    $("#cmpCount").textContent = ok ? `${runs.length} runs` : "";
+    if (tab === "compare") renderCompare();
+  } catch { /* compare is optional */ }
+}
+
+function fillCompareSelects() {
+  const runs = state.related; // newest first
+  const has = id => runs.some(r => r.id === id);
+  let to = state.cmp?.to && has(state.cmp.to) ? state.cmp.to : (has(state.runId) ? state.runId : runs[0].id);
+  const ti = runs.findIndex(r => r.id === to);
+  let from = state.cmp?.from && has(state.cmp.from) ? state.cmp.from : (runs[ti + 1] || runs[ti - 1]).id;
+  const opts = runs.map(r => `<option value="${esc(r.id)}">${esc(fmtDate(r.at))}${r.hasReport ? " · report" : ""}${r.id === state.runId ? " (this run)" : ""}</option>`).join("");
+  $("#cmpFrom").innerHTML = opts; $("#cmpTo").innerHTML = opts;
+  $("#cmpFrom").value = from; $("#cmpTo").value = to;
+  state.cmp = { from, to };
+}
+
+let cmpToken = 0;
+async function renderCompare() {
+  const out = $("#cmpOut");
+  if (!state?.related || state.related.length < 2) { out.innerHTML = '<div class="empty">Run this company again later to compare runs.</div>'; return; }
+  fillCompareSelects();
+  const { from, to } = state.cmp;
+  if (from === to) { out.innerHTML = '<div class="empty">Pick two different runs.</div>'; return; }
+  const key = `${from}|${to}`;
+  if (state.cmpKey === key && out.childElementCount) return;
+  const token = ++cmpToken;
+  out.setAttribute("aria-busy", "true");
+  try {
+    const data = await api(`/api/compare?a=${encodeURIComponent(from)}&b=${encodeURIComponent(to)}`);
+    if (token !== cmpToken) return;
+    state.cmpKey = key;
+    out.innerHTML = diffHtml(data.diff);
+  } catch (err) {
+    if (token === cmpToken) out.innerHTML = `<div class="error">${esc(err.message)}</div>`;
+  } finally { if (token === cmpToken) out.removeAttribute("aria-busy"); }
+}
+
+function diffHtml(d) {
+  const parts = [];
+  const f = v => (num(v) == null ? "–" : num(v).toLocaleString("en-US"));
+  const metrics = arr(d.metrics);
+  parts.push(`<section class="seo-block"><header><h3>What changed at ${esc(d.brand)}</h3><span class="sub">${esc(fmtDate(d.from?.generatedAt))} → ${esc(fmtDate(d.to?.generatedAt))}${d.from?.harness !== d.to?.harness ? " · different harness versions" : ""}</span></header>
+    ${metrics.length ? `<div class="tablewrap"><table class="tbl"><thead><tr><th>Metric</th><th class="num">Before</th><th class="num">After</th><th class="num">Change</th></tr></thead><tbody>${metrics.map(m => {
+      const dl = num(m.delta);
+      const cls = dl == null || dl === 0 ? "flat" : dl > 0 ? "up" : "down";
+      const pct = dl != null && num(m.before) > 0 && dl !== 0 ? ` (${dl > 0 ? "+" : ""}${Math.round((dl / m.before) * 100)}%)` : "";
+      return `<tr><td>${esc(m.name)}</td><td class="num">${f(m.before)}</td><td class="num">${f(m.after)}</td><td class="num"><span class="delta ${cls}">${dl == null ? "–" : `${dl > 0 ? "+" : ""}${f(dl)}${pct}`}</span></td></tr>`;
+    }).join("")}</tbody></table></div>` : '<p class="muted" style="margin:0">No metrics collected in both runs.</p>'}</section>`);
+  const ch = arr(d.channels);
+  if (ch.length) parts.push(`<section class="seo-block"><header><h3>Channels that switched</h3></header><ul class="switch">${ch.map(c => `<li><b>${esc(c.channel)}</b><span class="mini">${esc(c.before)}</span><span aria-label="to">→</span><span class="mini ok">${esc(c.after)}</span></li>`).join("")}</ul></section>`);
+  if (d.positioning) parts.push(`<section class="seo-block"><header><h3>Positioning</h3><span class="sub">homepage headline</span></header><div style="display:grid;gap:8px"><p class="quote"><small>Before</small>${esc(d.positioning.before || "–")}</p><p class="quote after"><small>After</small>${esc(d.positioning.after || "–")}</p></div></section>`);
+  const content = arr(d.content);
+  if (content.length) parts.push(`<section class="seo-block"><header><h3>New and no-longer-seen posts &amp; ads</h3><span class="sub">in the collected samples</span></header>${content.map(c => {
+    const label = (PLATFORMS[c.platform] || [c.platform])[0];
+    const added = arr(c.added);
+    return `<details ${content.length <= 2 ? "open" : ""} style="margin-bottom:8px"><summary><b style="color:var(--text)">${esc(label)}</b>: ${added.length} new, ${num(c.removed) || 0} no longer seen</summary>${added.length ? `<ul class="samples">${added.slice(0, 12).map(a => `<li><a href="${esc(safeUrl(a.url))}" target="_blank" rel="noreferrer">${esc(a.title || a.text || pathOf(a.url))}</a>${a.title && a.text ? `<div class="m">${esc(a.text)}</div>` : ""}${a.date ? `<div class="m">${esc(a.date)}</div>` : ""}</li>`).join("")}</ul>` : ""}</details>`;
+  }).join("")}</section>`);
+  if (!metrics.some(m => num(m.delta)) && !ch.length && !d.positioning && !content.length) parts.push('<div class="empty">No measurable changes between these runs.</div>');
+  parts.push('<p class="muted" style="font-size:12.5px;margin:0">Samples differ between runs: "no longer seen" means not in the newer sample, not necessarily deleted.</p>');
+  return parts.join("");
+}
+$("#cmpFrom").addEventListener("change", () => { state.cmp = { from: $("#cmpFrom").value, to: $("#cmpTo").value }; renderCompare(); });
+$("#cmpTo").addEventListener("change", () => { state.cmp = { from: $("#cmpFrom").value, to: $("#cmpTo").value }; renderCompare(); });
+$("#cmpPrev").addEventListener("click", () => { state.cmp = null; state.cmpKey = null; setTab("compare"); $("#tab-compare").focus(); });
 
 // ---- Key dialog -------------------------------------------------------------
 function openKey() { $("#keyInput").value = ""; $("#keyDialog").showModal(); setTimeout(() => $("#keyInput").focus(), 30); }

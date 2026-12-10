@@ -1,0 +1,172 @@
+{
+  "tool": { "name": "reverse-engineer-marketing", "version": "0.2.0" },
+  "harness": { "version": "2", "sha": "f1x7ure" },
+  "target": { "input": "flowstack.example", "kind": "website", "url": "https://flowstack.example", "domain": "flowstack.example", "brand": "Flowstack" },
+  "generatedAt": "2026-11-20T09:30:00.000Z",
+  "brand": "Flowstack",
+  "discovered": { "socials": { "x": "flowstack" }, "people": [], "appStoreIds": [], "playIds": [], "logos": [], "founderHints": [] },
+  "scorecard": [
+    { "channel": "seo", "status": "active", "strength": 3, "signal": "48,210 indexed URLs, 3 programmatic page families, ranks top 3 for 4 of 8 checked queries", "evidence": ["E3", "E4", "E6"] },
+    { "channel": "geo", "status": "likely", "strength": 1, "signal": "llms.txt present; GPTBot allowed, CCBot blocked", "evidence": ["E9"] },
+    { "channel": "paid_google", "status": "active", "strength": 2, "signal": "~40 ads pointing at flowstack.example, 12 shown in last 30d", "evidence": ["E11"] },
+    { "channel": "paid_meta", "status": "none", "strength": 0, "signal": "No Meta ads in library", "evidence": ["E12"] }
+  ],
+  "evidence": [
+    {
+      "id": "E1", "source": "website", "kind": "observation", "observedAt": "2026-11-20T09:29:01.000Z",
+      "title": "Homepage positioning: \"Automate every workflow between your apps\"",
+      "url": "https://flowstack.example/",
+      "data": { "title": "Flowstack | Automate every workflow", "h1": ["Automate every workflow between your apps"], "ctas": ["Start free", "Book a demo"] }
+    },
+    {
+      "id": "E2", "source": "tracking", "kind": "observation", "observedAt": "2026-11-20T09:29:02.000Z",
+      "title": "Ad/attribution pixels: Google Ads, LinkedIn Insight",
+      "url": "https://flowstack.example/",
+      "data": { "pixels": [{ "id": "google_ads", "name": "Google Ads" }, { "id": "linkedin", "name": "LinkedIn Insight" }] }
+    },
+    {
+      "id": "E3", "source": "seo", "kind": "derivation", "observedAt": "2026-11-20T09:29:10.000Z",
+      "title": "Sitemap: 48,210 URLs, 3 programmatic page families, 214 content updates in 90d",
+      "url": "https://flowstack.example/sitemap.xml",
+      "data": {
+        "totalUrls": 48210,
+        "sections": [
+          { "path": "/integrations", "count": 31240, "examples": ["/integrations/slack/notion", "/integrations/gmail/airtable"], "programmatic": true, "freshLast90d": 31240 },
+          { "path": "/templates", "count": 12800, "examples": ["/templates/crm-follow-up", "/templates/invoice-reminder"], "programmatic": true, "freshLast90d": 12800 },
+          { "path": "/compare", "count": 3900, "examples": ["/compare/flowstack-vs-zapier", "/compare/make-vs-n8n"], "programmatic": true, "freshLast90d": 140 },
+          { "path": "/blog", "count": 270, "examples": ["/blog/what-is-workflow-automation"], "programmatic": false, "freshLast90d": 31 }
+        ],
+        "locales": ["de", "fr", "es"],
+        "patterns": { "comparison": 3900, "alternatives": 120, "integrations": 31240, "templates": 12800, "tools": 0, "glossary": 0, "useCases": 0, "locations": 0, "howTo": 40, "listicles": 12 },
+        "blogPostsLast30d": 9,
+        "blogPostsLast90d": 31
+      }
+    },
+    {
+      "id": "E4", "source": "seo", "kind": "derivation", "observedAt": "2026-11-20T09:29:20.000Z",
+      "title": "SEO page templates: 3 programmatic families (/integrations, /templates, /compare)",
+      "url": "https://flowstack.example/sitemap.xml",
+      "data": {
+        "families": [
+          {
+            "path": "/integrations/{app}/{app}", "count": 31240,
+            "titlePattern": "Connect {App A} to {App B} | Flowstack", "h1Pattern": "{App A} + {App B} integrations",
+            "avgWords": 640, "schemaTypes": ["SoftwareApplication", "FAQPage", "BreadcrumbList"], "internalLinksAvg": 84, "indexable": true,
+            "sampled": [
+              { "url": "https://flowstack.example/integrations/slack/notion", "title": "Connect Slack to Notion | Flowstack", "h1": "Slack + Notion integrations", "words": 702, "published": "2024-03-02", "modified": "2026-11-18" },
+              { "url": "https://flowstack.example/integrations/gmail/airtable", "title": "Connect Gmail to Airtable | Flowstack", "h1": "Gmail + Airtable integrations", "words": 588, "modified": "2026-11-18" },
+              { "url": "https://flowstack.example/integrations/hubspot/sheets", "title": "<img src=x onerror=alert('seo')> Connect HubSpot", "h1": "HubSpot + Google Sheets integrations", "words": 630 }
+            ]
+          },
+          {
+            "path": "/templates/{slug}", "count": 12800,
+            "titlePattern": "{Use case} template | Flowstack", "h1Pattern": "{Use case} automation template",
+            "avgWords": 410, "schemaTypes": ["HowTo"], "internalLinksAvg": 36, "indexable": true,
+            "sampled": [
+              { "url": "https://flowstack.example/templates/crm-follow-up", "title": "CRM follow-up template | Flowstack", "h1": "CRM follow-up automation template", "words": 433, "published": "2025-06-10", "modified": "2026-11-18" },
+              { "url": "https://flowstack.example/templates/invoice-reminder", "title": "Invoice reminder template | Flowstack", "h1": "Invoice reminder automation template", "words": 389 }
+            ]
+          },
+          {
+            "path": "/compare/{a}-vs-{b}", "count": 3900,
+            "titlePattern": "{A} vs {B}: which is better in 2026?", "h1Pattern": "{A} vs {B}",
+            "avgWords": 1850, "schemaTypes": [], "internalLinksAvg": 22, "indexable": false,
+            "sampled": [
+              { "url": "https://flowstack.example/compare/flowstack-vs-zapier", "title": "Flowstack vs Zapier: which is better in 2026?", "h1": "Flowstack vs Zapier", "words": 2210, "published": "2025-01-14", "modified": "2026-09-30" }
+            ]
+          }
+        ],
+        "freshness": { "sitemapLast90d": 44180, "pagesWithDates": 4, "pagesUpdatedLast90d": 3, "lastmodReset": true }
+      }
+    },
+    {
+      "id": "E5", "source": "seo", "kind": "derivation", "observedAt": "2026-11-20T09:29:21.000Z",
+      "title": "SEO keyword map: 6 modifiers across 48,210 URLs",
+      "data": {
+        "modifiers": [
+          { "modifier": "integration", "count": 31240, "examples": ["slack notion integration", "gmail airtable integration"] },
+          { "modifier": "template", "count": 12800, "examples": ["crm follow-up template", "invoice reminder template"] },
+          { "modifier": "vs", "count": 3900, "examples": ["flowstack vs zapier", "make vs n8n"] },
+          { "modifier": "alternative", "count": 120, "examples": ["zapier alternative"] },
+          { "modifier": "how to", "count": 40, "examples": ["how to automate invoices"] },
+          { "modifier": "best", "count": 12, "examples": ["best workflow automation tools"] }
+        ],
+        "headTerms": ["workflow automation", "integrations", "no-code automation", "zapier alternative"]
+      }
+    },
+    {
+      "id": "E6", "source": "seo", "kind": "observation", "observedAt": "2026-11-20T09:29:30.000Z",
+      "title": "SEO rankings: 4 of 6 checked queries rank in the top 10",
+      "url": "https://www.google.com/search?q=slack+notion+integration",
+      "data": {
+        "checks": [
+          { "query": "slack notion integration", "rank": 1, "url": "https://flowstack.example/integrations/slack/notion", "competitors": [{ "domain": "zapier.com", "rank": 2 }, { "domain": "make.com", "rank": 4 }] },
+          { "query": "zapier alternative", "rank": 3, "url": "https://flowstack.example/compare/flowstack-vs-zapier", "competitors": [{ "domain": "g2.com", "rank": 1 }, { "domain": "n8n.io", "rank": 2 }] },
+          { "query": "crm follow-up template", "rank": 2, "url": "https://flowstack.example/templates/crm-follow-up", "competitors": [{ "domain": "hubspot.com", "rank": 1 }] },
+          { "query": "workflow automation", "rank": null, "competitors": [{ "domain": "zapier.com", "rank": 1 }, { "domain": "ibm.com", "rank": 2 }, { "domain": "asana.com", "rank": 3 }] },
+          { "query": "gmail airtable integration", "rank": 6, "url": "https://flowstack.example/integrations/gmail/airtable", "competitors": [{ "domain": "zapier.com", "rank": 1 }, { "domain": "airtable.com", "rank": 2 }] },
+          { "query": "no-code automation", "rank": null, "competitors": [] }
+        ]
+      }
+    },
+    {
+      "id": "E7", "source": "seo", "kind": "observation", "observedAt": "2026-11-20T09:29:40.000Z",
+      "title": "SEO timeline: /integrations grew from 1,200 to 31,240 URLs since 2024",
+      "url": "https://web.archive.org/web/*/flowstack.example/integrations/*",
+      "data": {
+        "families": [
+          { "path": "/integrations", "firstSeen": "2023-11-02", "points": [{ "date": "2024-01", "urls": 1200 }, { "date": "2024-07", "urls": 6400 }, { "date": "2025-01", "urls": 14800 }, { "date": "2025-07", "urls": 22100 }, { "date": "2026-01", "urls": 28900 }, { "date": "2026-11", "urls": 31240 }] },
+          { "path": "/templates", "firstSeen": "2025-05-20", "points": [{ "date": "2025-07", "urls": 900 }, { "date": "2026-01", "urls": 7300 }, { "date": "2026-11", "urls": 12800 }] },
+          { "path": "/compare", "points": [{ "date": "2026-11", "urls": 3900 }] }
+        ]
+      }
+    },
+    {
+      "id": "E8", "source": "seo", "kind": "observation", "observedAt": "2026-11-20T09:29:41.000Z",
+      "title": "SEO subdomains: 4 hosts in search results",
+      "data": { "hosts": [{ "host": "flowstack.example", "urls": 48210 }, { "host": "help.flowstack.example", "urls": 1320 }, { "host": "community.flowstack.example", "urls": 860 }, { "host": "de.flowstack.example", "urls": 410 }] }
+    },
+    {
+      "id": "E9", "source": "seo", "kind": "observation", "observedAt": "2026-11-20T09:29:42.000Z",
+      "title": "AI-search stance: llms.txt present; 2 AI bots blocked",
+      "url": "https://flowstack.example/robots.txt",
+      "data": {
+        "robots": { "sitemaps": ["https://flowstack.example/sitemap.xml"], "aiBots": { "GPTBot": "allowed", "OAI-SearchBot": "allowed", "ChatGPT-User": "unspecified", "ClaudeBot": "allowed", "PerplexityBot": "unspecified", "Google-Extended": "unspecified", "CCBot": "blocked", "Bytespider": "blocked" }, "disallowCount": 4 },
+        "llmsTxt": { "url": "https://flowstack.example/llms.txt", "bytes": 4210, "links": 38 }
+      }
+    },
+    {
+      "id": "E10", "source": "seo", "kind": "observation", "observedAt": "2026-11-20T09:29:43.000Z",
+      "title": "Top Google results for site:flowstack.example",
+      "url": "https://www.google.com/search?q=site:flowstack.example",
+      "data": [
+        { "title": "Flowstack | Automate every workflow", "url": "https://flowstack.example/", "description": "Connect 6,000+ apps and automate workflows without code." },
+        { "title": "Slack + Notion integrations | Flowstack", "url": "https://flowstack.example/integrations/slack/notion", "description": "Send Slack messages to Notion databases in minutes." },
+        { "title": "Flowstack vs Zapier: which is better in 2026?", "url": "https://flowstack.example/compare/flowstack-vs-zapier", "description": "An honest comparison of pricing, task limits and integrations." }
+      ]
+    },
+    {
+      "id": "E11", "source": "google_ads", "kind": "observation", "observedAt": "2026-11-20T09:29:50.000Z",
+      "title": "Google ads: ~40 ads pointing at flowstack.example (12 shown in last 30d), formats text",
+      "url": "https://adstransparency.google.com/?domain=flowstack.example",
+      "data": { "estimate": 40, "shownLast30d": 12, "formats": ["text"] }
+    },
+    {
+      "id": "E12", "source": "meta_ads", "kind": "observation", "observedAt": "2026-11-20T09:29:51.000Z",
+      "title": "Meta ads: 0 ads in library",
+      "url": "https://www.facebook.com/ads/library/?q=flowstack",
+      "data": { "totalInLibrary": 0, "activeNow": 0, "launchedLast30d": 0 }
+    }
+  ],
+  "unknowns": [
+    { "channel": "paid_tiktok", "reason": "TikTok has no global ad library API", "manualCheck": "https://library.tiktok.com/ads?region=all&adv_name=Flowstack" },
+    { "channel": "lifecycle", "reason": "Email tools are invisible from the browser" }
+  ],
+  "sources": [],
+  "credits": { "scrapecreators": 12 },
+  "content": [
+    { "id": "g1", "platform": "google_ads", "kind": "ad", "url": "https://adstransparency.google.com/advertiser/AR1/creative/CR1", "title": "Flowstack: the Zapier alternative", "text": "Unlimited tasks on every plan. Start free.", "date": "2026-11-12", "status": "active" },
+    { "id": "g2", "platform": "google_ads", "kind": "ad", "url": "https://adstransparency.google.com/advertiser/AR1/creative/CR2", "title": "Automate Slack + Notion", "text": "Connect in 2 minutes. No code.", "date": "2026-11-02", "status": "active" }
+  ],
+  "identity": { "logos": [], "founders": [] }
+}
