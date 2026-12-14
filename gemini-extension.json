@@ -1,0 +1,15 @@
+{
+  "name": "reverse-engineer-marketing",
+  "version": "0.2.1",
+  "description": "Open-source CLI and MCP server. Paste a website or app store URL and get the public evidence behind its marketing: ads, social, SEO, pixels, founders, funnel.",
+  "mcpServers": {
+    "reverse-engineer-marketing": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "reverse-engineer-marketing",
+        "mcp"
+      ]
+    }
+  }
+}

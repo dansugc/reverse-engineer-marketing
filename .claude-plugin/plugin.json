@@ -1,0 +1,19 @@
+{
+  "name": "reverse-engineer-marketing",
+  "version": "0.2.1",
+  "description": "Open-source CLI and MCP server. Paste a website or app store URL and get the public evidence behind its marketing: ads, social, SEO, pixels, founders, funnel.",
+  "author": {
+    "name": "DansUGC",
+    "url": "https://dansugc.com"
+  },
+  "homepage": "https://github.com/dansugc/reverse-engineer-marketing",
+  "repository": "https://github.com/dansugc/reverse-engineer-marketing",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "competitor-analysis",
+    "ad-library",
+    "seo",
+    "mcp"
+  ]
+}

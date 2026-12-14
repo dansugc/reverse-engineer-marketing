@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "reverse-engineer-marketing": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "reverse-engineer-marketing",
+        "mcp"
+      ],
+      "env": {
+        "SCRAPECREATORS_API_KEY": "${SCRAPECREATORS_API_KEY:-}"
+      }
+    }
+  }
+}
