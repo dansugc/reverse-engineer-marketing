@@ -2,6 +2,15 @@
 
 All notable changes to this project. Versions follow [semver](https://semver.org); the harness has its own version in `harness/manifest.json`.
 
+## 0.2.1
+
+Listing files for MCP registries and agent marketplaces. No change to what the tool collects.
+
+### Added
+
+- `mcpName` in `package.json` (`io.github.dansugc/reverse-engineer-marketing`) and a `server.json`, so this version can be published to the Official MCP Registry.
+- `glama.json` (Glama listing owner), `.mcp.json` (project MCP config), `.claude-plugin/plugin.json` (installable as a Claude Code plugin, with the skill in `skills/`) and `gemini-extension.json` (Gemini CLI extension).
+
 ## 0.2.0
 
 First release published to npm, so `npx reverse-engineer-marketing` works.

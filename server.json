@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.dansugc/reverse-engineer-marketing",
+  "title": "Reverse Engineer Marketing",
+  "description": "Collect the public marketing evidence behind any URL: ads, social, SEO, pixels, founders, funnel",
+  "repository": {
+    "url": "https://github.com/dansugc/reverse-engineer-marketing",
+    "source": "github"
+  },
+  "version": "0.2.1",
+  "websiteUrl": "https://github.com/dansugc/reverse-engineer-marketing",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "reverse-engineer-marketing",
+      "version": "0.2.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "SCRAPECREATORS_API_KEY",
+          "description": "Optional. Unlocks ad libraries, social stats, founders and Reddit.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}

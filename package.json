@@ -1,6 +1,7 @@
 {
   "name": "reverse-engineer-marketing",
-  "version": "0.2.0",
+  "version": "0.2.1",
+  "mcpName": "io.github.dansugc/reverse-engineer-marketing",
   "description": "Reverse engineer any company's marketing from one link: paid ads, organic social, SEO, founders, funnel. Evidence-backed CLI + MCP server for your agent.",
   "license": "MIT",
   "type": "module",
