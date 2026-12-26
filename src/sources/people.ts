@@ -197,14 +197,15 @@ function dedupe(list: Founder[]): Founder[] {
 export async function collectCommunity(ctx: Ctx): Promise<void> {
   const { store, found, target } = ctx;
   const brand = found.brandName ?? target.brand ?? "";
-  if (!ctx.sc) {
-    store.unknown({ channel: "community", reason: "SCRAPECREATORS_API_KEY not set — Reddit/Product Hunt skipped", manualCheck: `https://www.reddit.com/search/?q=${encodeURIComponent(target.domain ?? brand)}` });
+  const client = ctx.sc ?? ctx.gs;
+  if (!client) {
+    store.unknown({ channel: "community", reason: "SCRAPECREATORS_API_KEY or GROUNDSOCIAL_API_KEY not set — Reddit/Product Hunt skipped", manualCheck: `https://www.reddit.com/search/?q=${encodeURIComponent(target.domain ?? brand)}` });
     await collectReddit(ctx);
     return;
   }
   const [, ph] = await Promise.all([
     collectReddit(ctx).catch(err => ctx.log(`  ! reddit: ${err instanceof Error ? err.message : err}`)),
-    ctx.sc.can(2) ? ctx.sc.get<any>("/v1/google/search", { query: `site:producthunt.com/products ${brand}` }).catch(() => null) : null,
+    client.can(2) ? client.get<any>("/v1/google/search", { query: `site:producthunt.com/products ${brand}` }).catch(() => null) : null,
   ]);
   const n = (x: unknown) => String(x ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
   // Search is fuzzy ("Cal AI" also returns Cal.com): keep pages whose slug or title contains the brand.

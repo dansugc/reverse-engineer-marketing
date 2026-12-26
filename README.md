@@ -52,6 +52,7 @@ That works with **no API keys**: website, tracking pixels (including pixels hidd
 
 ```bash
 export SCRAPECREATORS_API_KEY=...   # ad libraries, social stats, founders, Reddit (~25–50 credits per run)
+# or, for Reddit + Product Hunt only: export GROUNDSOCIAL_API_KEY=...   (~10–15 credits per run)
 export ANTHROPIC_API_KEY=...        # the written strategy report from the CLI
 npx reverse-engineer-marketing calai.app
 
@@ -96,7 +97,7 @@ The rail shows the brand logo, the founders (photo, role, LinkedIn/X audience, c
 | OpenAI-compatible | `REM_OPENAI_BASE_URL`, `REM_OPENAI_API_KEY`, `REM_OPENAI_MODEL` (OpenRouter, local Ollama, any `/v1/chat/completions` server) | per token at your provider, free locally |
 | Evidence only | no AI | free |
 
-Subscription engines run the CLI you're already logged into. REM strips every API key it knows about (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `OPENAI_API_KEY`, `REM_OPENAI_API_KEY`, `SCRAPECREATORS_API_KEY`) from their environment so your plan is used, not an API key, and runs them in a scratch folder with your MCP servers and hooks disabled. The server listens on `127.0.0.1` only and rejects other hosts and origins. Your Scrape Creators key (top-right pill) is saved to `~/.config/reverse-engineer-marketing/config.json` (mode 600).
+Subscription engines run the CLI you're already logged into. REM strips every API key it knows about (`ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `OPENAI_API_KEY`, `REM_OPENAI_API_KEY`, `SCRAPECREATORS_API_KEY`, `GROUNDSOCIAL_API_KEY`) from their environment so your plan is used, not an API key, and runs them in a scratch folder with your MCP servers and hooks disabled. The server listens on `127.0.0.1` only and rejects other hosts and origins. Your Scrape Creators key (top-right pill) is saved to `~/.config/reverse-engineer-marketing/config.json` (mode 600).
 
 ## What it finds
 
