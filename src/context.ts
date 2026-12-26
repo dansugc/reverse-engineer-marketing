@@ -1,5 +1,6 @@
 import type { ContentItem, EvidenceStore } from "./evidence.js";
 import type { LogoCandidate } from "./sources/html.js";
+import type { Groundsocial } from "./sources/groundsocial.js";
 import type { ScrapeCreators } from "./sources/scrapecreators.js";
 import type { Target } from "./target.js";
 
@@ -31,6 +32,8 @@ export interface Ctx {
   target: Target;
   store: EvidenceStore;
   sc: ScrapeCreators | null;
+  /** Optional Groundsocial client (GROUNDSOCIAL_API_KEY); the Reddit collector falls back to it when `sc` is null. */
+  gs: Groundsocial | null;
   found: Discovered;
   content: ContentItem[];
   log: (msg: string) => void;

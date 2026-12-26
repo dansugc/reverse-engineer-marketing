@@ -109,7 +109,7 @@ const cleanup = (dir: string) => rmSync(dir, { recursive: true, force: true });
  * user's logged-in plan, and a report writer never needs the others (Codex's read-only
  * sandbox can still run `env`).
  */
-export const SECRET_ENV = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "REM_OPENAI_API_KEY", "SCRAPECREATORS_API_KEY", "SCRAPE_CREATORS_API_KEY"] as const;
+export const SECRET_ENV = ["ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "REM_OPENAI_API_KEY", "SCRAPECREATORS_API_KEY", "SCRAPE_CREATORS_API_KEY", "GROUNDSOCIAL_API_KEY"] as const;
 
 export function subprocessEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
   const out = { ...env };

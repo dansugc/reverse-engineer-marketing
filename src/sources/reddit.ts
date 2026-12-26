@@ -4,6 +4,7 @@
 // that rank on Google for the brand (the Reddit-SEO surface).
 import { addContent, type Ctx } from "../context.js";
 import { clip } from "../http.js";
+import type { RedditClient } from "./groundsocial.js";
 
 const SELF_PROMO = /\b(?:i|we) (?:just )?(?:built|made|created|launched|developed|shipped)\b|\bmy (?:app|startup|tool|side ?project|product|saas)\b|\bfeedback on my\b|\bshow ?off\b/i;
 const norm = (s: unknown) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -84,11 +85,11 @@ export async function collectReddit(ctx: Ctx): Promise<void> {
   const brand = found.brandName ?? target.brand ?? target.domain ?? "";
   const domain = target.domain;
   const q = encodeURIComponent(brand);
-  if (!ctx.sc) {
-    store.unknown({ channel: "reddit_marketing", reason: "SCRAPECREATORS_API_KEY not set — Reddit not checked", manualCheck: `https://www.reddit.com/search/?q=${q}` });
+  const sc: RedditClient | null = ctx.sc ?? ctx.gs;
+  if (!sc) {
+    store.unknown({ channel: "reddit_marketing", reason: "SCRAPECREATORS_API_KEY or GROUNDSOCIAL_API_KEY not set — Reddit not checked", manualCheck: `https://www.reddit.com/search/?q=${q}` });
     return;
   }
-  const sc = ctx.sc;
   const ownGuess = found.socials.reddit ?? brand.replace(/[^A-Za-z0-9_]/g, "");
   const founderKeys = found.founderHints.map(h => norm(h.name.split(/\s+/).pop())).filter(k => k.length >= 5);
   const label = domain?.split(".")[0];

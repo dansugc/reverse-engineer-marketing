@@ -2,6 +2,12 @@
 
 All notable changes to this project. Versions follow [semver](https://semver.org); the harness has its own version in `harness/manifest.json`.
 
+## Unreleased
+
+### Added
+
+- Optional `GROUNDSOCIAL_API_KEY`: when Scrape Creators isn't configured, the Reddit collector and the Product Hunt check run on Groundsocial instead (`src/sources/groundsocial.ts` maps its Reddit Listing JSON to the shapes the collector already reads). Scrape Creators still takes precedence when both keys are set.
+
 ## 0.2.0
 
 First release published to npm, so `npx reverse-engineer-marketing` works.

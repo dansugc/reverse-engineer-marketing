@@ -9,6 +9,7 @@ import { collectPaid } from "./sources/paid.js";
 import type { LogoCandidate } from "./sources/html.js";
 import { rankLogos } from "./sources/identity.js";
 import { collectCommunity, collectFounders, mergeFounders, type Founder } from "./sources/people.js";
+import { groundsocialFromEnv } from "./sources/groundsocial.js";
 import { scrapeCreatorsFromEnv } from "./sources/scrapecreators.js";
 import { collectSeo } from "./sources/seo.js";
 import { collectSocial } from "./sources/social.js";
@@ -54,7 +55,7 @@ export interface EvidenceBundle {
   evidence: Evidence[];
   unknowns: Unknown[];
   sources: SourceRun[];
-  credits: { scrapecreators: number | null };
+  credits: { scrapecreators: number | null; groundsocial?: number | null };
   /** Posts, videos, ads and threads to review (not sent to the LLM). */
   content: ContentItem[];
   /** Brand logo (best first, UI falls through on load errors) and ranked founders. */
@@ -67,8 +68,9 @@ export async function reverseEngineer(input: string, opts: RunOptions = {}): Pro
   const target = parseTarget(input);
   const store = new EvidenceStore();
   const sc = scrapeCreatorsFromEnv(opts.maxCredits ?? Number(process.env.REM_MAX_CREDITS ?? 50));
+  const gs = sc ? null : groundsocialFromEnv(opts.maxCredits ?? Number(process.env.REM_MAX_CREDITS ?? 50));
   const log = opts.log ?? (() => {});
-  const ctx: Ctx = { target, store, sc, log, content: [], found: { socials: { ...opts.handles }, people: [], appStoreIds: [], playIds: [], logos: [], founderHints: [] } };
+  const ctx: Ctx = { target, store, sc, gs, log, content: [], found: { socials: { ...opts.handles }, people: [], appStoreIds: [], playIds: [], logos: [], founderHints: [] } };
   const want = (a: Area) => !opts.only?.length || opts.only.includes(a);
   const stage = opts.onStage ?? (() => {});
   const timed = async (name: "website" | Area, labels: string[], fn: () => Promise<void>) => {
@@ -140,7 +142,7 @@ export async function reverseEngineer(input: string, opts: RunOptions = {}): Pro
     evidence: store.items,
     unknowns: store.unknowns,
     sources: store.runs,
-    credits: { scrapecreators: sc ? sc.spent : null },
+    credits: { scrapecreators: sc ? sc.spent : null, groundsocial: gs ? gs.spent : null },
     content: ctx.content,
     identity: {
       logo: logos[0]?.url,

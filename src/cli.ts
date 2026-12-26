@@ -94,7 +94,7 @@ async function main(argv: string[]): Promise<number> {
 
   const t0 = Date.now();
   const bundle = await reverseEngineer(cmd, { only, handles, maxCredits: args["max-credits"] ? Number(args["max-credits"]) : undefined, log, geoCheck });
-  log(`✓ ${bundle.evidence.length} evidence items, ${bundle.unknowns.length} unknowns in ${((Date.now() - t0) / 1000).toFixed(1)}s${bundle.credits.scrapecreators != null ? ` (${bundle.credits.scrapecreators} credits)` : ""}`);
+  log(`✓ ${bundle.evidence.length} evidence items, ${bundle.unknowns.length} unknowns in ${((Date.now() - t0) / 1000).toFixed(1)}s${bundle.credits.scrapecreators != null ? ` (${bundle.credits.scrapecreators} credits)` : bundle.credits.groundsocial != null ? ` (${bundle.credits.groundsocial} Groundsocial credits)` : ""}`);
 
   if (args.json) {
     process.stdout.write(`${JSON.stringify(bundle, null, 2)}\n`);
@@ -149,11 +149,13 @@ function openBrowser(url: string): void {
 
 function doctor(): number {
   const sc = Boolean(process.env.SCRAPECREATORS_API_KEY || process.env.SCRAPE_CREATORS_API_KEY);
+  const gs = Boolean(process.env.GROUNDSOCIAL_API_KEY);
   const ai = Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
   const row = (ok: boolean, name: string, what: string) => console.log(`${ok ? "✓" : "·"} ${name.padEnd(24)} ${what}`);
   console.log(`reverse-engineer-marketing v${VERSION} · node ${process.version}\n`);
   row(true, "free sources", "website, pixels + GTM, SEO/sitemaps, AI-crawler stance, Wayback history, App Store/Play, Hacker News");
   row(sc, "SCRAPECREATORS_API_KEY", sc ? "Meta/Google/LinkedIn ad libraries, TikTok/IG/YouTube/X/LinkedIn stats, founders, Reddit, Product Hunt" : "not set — paid/social/founders become manual-check links (https://scrapecreators.com)");
+  row(gs, "GROUNDSOCIAL_API_KEY", gs ? (sc ? "set, unused: Scrape Creators takes precedence" : "Reddit marketing and Reddit threads ranking on Google") : "optional — Reddit without Scrape Creators (https://groundsocial.dev)");
   row(ai, "ANTHROPIC_API_KEY", ai ? `written strategy report (${process.env.REM_MODEL ?? "claude-opus-5"})` : "not set — use --engine claude-code / codex / openai-compatible, or MCP where your agent writes the strategy");
   const oa = Boolean(process.env.REM_OPENAI_BASE_URL && process.env.REM_OPENAI_API_KEY && process.env.REM_OPENAI_MODEL);
   row(oa, "REM_OPENAI_*", oa ? `OpenAI-compatible report writer (${process.env.REM_OPENAI_MODEL})` : "not set — optional OpenRouter / Ollama / any OpenAI-compatible report writer");
